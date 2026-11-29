@@ -1,6 +1,5 @@
 ---
 title: "Polos discretos: módulo y fase"
-asignatura: sistemas-control
 tipo: herramienta
 tema: Tema 2
 orden: 30

@@ -1,6 +1,5 @@
 {
-	"layout": "subject.njk",
-	"tags": ["subjects"],
+	"layout": "recurso.njk",
 	"noindex": true,
 	"permalink": "/subjects/{{ asignatura }}/{{ page.fileSlug }}/"
 }

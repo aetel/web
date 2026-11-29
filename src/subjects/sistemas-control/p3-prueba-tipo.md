@@ -1,6 +1,5 @@
 ---
 title: "Práctica 3: guía de la prueba (conceptos, pistas y trampas)"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Laboratorio · Práctica 3"
 orden: 172

@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: 'Raspberry Pi WIFI, vehículo controlado a distancia'
 description: >-
   Hola, gracias a Ricardo Hernández, a Óscar Canencia en AETEL y en la semana de

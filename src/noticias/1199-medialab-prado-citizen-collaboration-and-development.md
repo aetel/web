@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: 'Medialab Prado: Citizen Collaboration and Development'
 description: >-
   The success and impact of Open Source projects has been often exaggerated and

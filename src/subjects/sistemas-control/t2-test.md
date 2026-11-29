@@ -1,6 +1,5 @@
 ---
 title: "Test del Tema 2"
-asignatura: sistemas-control
 tipo: test
 tema: Tema 2
 orden: 50
@@ -10,4 +9,4 @@ keywords: [test, preguntas, repaso, autoevaluación]
 
 Pulsa una opción: se marca en verde si es correcta y aparece la explicación.
 
-<div data-widget="quiz" data-src="/assets/data/quiz/sc-t2.json"></div>
+<div data-widget="quiz" data-src="/subjects/sistemas-control/quiz/t2.json" data-id="sc-t2"></div>

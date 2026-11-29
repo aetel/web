@@ -1,6 +1,5 @@
 ---
 title: "Calculadora del PLL y del árbol de reloj"
-asignatura: sbm
 tipo: herramienta
 tema: "Bloque 1"
 orden: 20

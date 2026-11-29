@@ -1,0 +1,6 @@
+/* Alta: formulario más bajo que el base */
+.aetel-form iframe { min-height: 420px; }
+
+@media (max-width: 700px) {
+	.aetel-form { margin: 1.5rem 0 2.5rem; }
+}

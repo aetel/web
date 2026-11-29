@@ -1,0 +1,13 @@
+/* Formulario de Dolibarr incrustado (iframe). Base de alta, pedido y curso. */
+.aetel-form {
+	width: 100%;
+	margin: 2rem 0 3rem;
+	overflow: hidden;
+}
+
+.aetel-form iframe {
+	display: block;
+	width: 100%;
+	min-height: 600px;
+	border: 0;
+}

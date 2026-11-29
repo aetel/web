@@ -1,7 +1,5 @@
 import ical from "node-ical";
-
-const ICS_DEFECTO = "https://calendar.google.com/calendar/ical/c_7f1977e13f5ed4f84210c8d6ca4c8d35d7221b022cb02c20f70935043bac9414%40group.calendar.google.com/public/basic.ics";
-const CURSOS_DEFECTO = "https://erp-app.aetel.org/custom/externalaccess/public/cursos_json.php";
+import { CURSOS_URL, ICS_URL } from "../../config/urls.js";
 
 const ZONA = "Europe/Madrid";
 const MESES_VENTANA = 12;
@@ -45,7 +43,7 @@ function textoFecha(s, e, allDay) {
 
 // evento_id de Dolibarr -> curso/sesión.
 async function cargarCursos() {
-	const url = process.env.AETEL_CURSOS_URL || CURSOS_DEFECTO;
+	const url = CURSOS_URL;
 	const mapa = [];
 
 	try {
@@ -140,7 +138,7 @@ function mapear(ev, s, e, mapa) {
 }
 
 export default async function () {
-	const url = process.env.AETEL_ICS_URL || ICS_DEFECTO;
+	const url = ICS_URL;
 	let datos;
 
 	try {

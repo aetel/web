@@ -1,0 +1,22 @@
+// Widgets de la asignatura Sistemas de Control.
+import { TEMA2_WIDGETS } from "./tema2.js";
+import { EJERCICIOS_WIDGETS } from "./ejercicios.js";
+import { DISCRETO_WIDGETS } from "./discreto.js";
+import { LAZO_WIDGETS } from "./lazo.js";
+import { P3_WIDGETS } from "./p3_rp.js";
+import { P4_WIDGETS } from "./p4_barrido.js";
+import { P4_PRUEBA_WIDGETS } from "./p4_prueba.js";
+import { ANATOMIA_WIDGETS } from "./anatomia.js";
+import { JUEGO_WIDGETS } from "./juego.js";
+
+export const SISTEMAS_CONTROL_WIDGETS = {
+	...TEMA2_WIDGETS,
+	...EJERCICIOS_WIDGETS,
+	...DISCRETO_WIDGETS,
+	...LAZO_WIDGETS,
+	...P3_WIDGETS,
+	...P4_WIDGETS,
+	...P4_PRUEBA_WIDGETS,
+	...ANATOMIA_WIDGETS,
+	...JUEGO_WIDGETS
+};

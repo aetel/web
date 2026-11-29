@@ -1,6 +1,5 @@
 ---
 title: "Productor y consumidor con cola de mensajes (CMSIS-RTOS2)"
-asignatura: sbm
 tipo: ejercicio
 tema: "Bloque 2"
 orden: 70

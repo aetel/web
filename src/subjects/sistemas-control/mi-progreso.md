@@ -1,6 +1,5 @@
 ---
 title: "Mi progreso"
-asignatura: sistemas-control
 tipo: herramienta
 tema: General
 orden: 999

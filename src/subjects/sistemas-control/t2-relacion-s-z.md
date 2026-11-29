@@ -1,6 +1,5 @@
 ---
 title: "De s a z: relación entre polos continuos y discretos"
-asignatura: sistemas-control
 tipo: herramienta
 tema: Tema 2
 orden: 35

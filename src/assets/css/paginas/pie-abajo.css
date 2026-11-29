@@ -1,0 +1,3 @@
+/* Footer al suelo en páginas cortas */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > footer, body > .site-footer { margin-top: auto; }

@@ -10,5 +10,8 @@
 {{ content | safe }}
 </main>
 {% include "partials/footer.njk" %}
+{# Front matter: css: [url...] (va en <head>), js: [url | { src, module }] (al final del body) #}
+{% for s in js %}{% if s.src %}<script src="{{ s.src }}"{% if s.module %} type="module"{% else %} defer{% endif %}></script>{% else %}<script src="{{ s }}" defer></script>{% endif %}
+{% endfor %}
 </body>
 </html>

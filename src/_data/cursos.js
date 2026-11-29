@@ -1,4 +1,4 @@
-const URL_DEFECTO = "https://erp-app.aetel.org/custom/externalaccess/public/cursos_json.php";
+import { CURSOS_URL } from "../../config/urls.js";
 
 let cache = null;
 
@@ -8,7 +8,7 @@ export default async function () {
 	if (cache) {
 		return cache;
 	}
-	const url = process.env.AETEL_CURSOS_URL || URL_DEFECTO;
+	const url = CURSOS_URL;
 	try {
 		const res = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { Accept: "application/json" } });
 		if (!res.ok) {

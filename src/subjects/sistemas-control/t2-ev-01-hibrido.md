@@ -1,6 +1,5 @@
 ---
 title: "Ejercicio 1: sistema híbrido, ganancias y rango de K"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Tema 2 · Ejercicios en grupo"
 orden: 110

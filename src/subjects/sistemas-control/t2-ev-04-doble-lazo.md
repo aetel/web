@@ -1,6 +1,5 @@
 ---
 title: "Ejercicio 4: doble lazo con entrada rampa"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Tema 2 · Ejercicios en grupo"
 orden: 140

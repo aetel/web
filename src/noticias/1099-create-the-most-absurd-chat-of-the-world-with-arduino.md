@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Create the most absurd chat of the world with Arduino
 description: >-
   Are you bored and looking for some entertainment? Would you like to fastly

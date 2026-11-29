@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Amplificador de audio Mugen híbrido 100W
 description: >-
   Aquí tenéis un ejemplo de cómo está quedando nuestro amplificador de 100W

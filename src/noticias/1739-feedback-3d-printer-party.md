@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Feedback de la 3D Printer Party
 description: >-
   Crónica de la 3D Printer Party 2023: contactos con CREA, UPCT MAKERS, UPM

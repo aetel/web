@@ -3,6 +3,9 @@ layout: base.njk
 title: Eventos — AETEL
 description: Próximos eventos de AETEL.
 lang: es
+css:
+  - /assets/css/paginas/pie-abajo.css
+  - /assets/css/paginas/eventos.css
 ---
 <section class="hero"><div class="container">
   <p class="breadcrumb"><a href="/">Inicio</a> / Eventos</p>
@@ -29,19 +32,3 @@ lang: es
   <p><a href="https://calendar.google.com/calendar?cid=Y183ZjE5NzdlMTNmNWVkNGY4NDIxMGM4ZDZjYTRjOGQzNWQ3MjIxYjAyMmNiMDJjMjBmNzA5MzUwNDNiYWM5NDE0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20" rel="noopener">Añadir el calendario a Google Calendar</a></p>
   <p>Crónica de eventos pasados (Sphera, 3D Printer Party, viajes IEEE…) en <a href="/noticias/">Noticias</a>.</p>
 </div></section>
-
-<style>
-	/* Footer al suelo en páginas cortas */
-	body { min-height: 100vh; display: flex; flex-direction: column; }
-	body > footer, body > .site-footer { margin-top: auto; }
-	/* Menos hueco entre el título y la lista */
-	.hero + .section-eventos { padding-top: 1rem; }
-	.hero:has(+ .section-eventos) { padding-bottom: 1rem; }
-	.eventos { list-style: none; padding: 0; margin: 0 0 1.5rem; }
-	.evento { margin: 0; padding: 1rem 0; border-bottom: 1px solid rgba(128, 128, 128, .25); }
-	.evento:first-child { padding-top: 0; }
-	.evento h3 { margin: 0 0 .25rem; }
-	.evento p { margin: 0 0 .25rem; }
-	.evento-desc { white-space: pre-line; }
-	.evento .btn { margin-top: .4rem; }
-</style>

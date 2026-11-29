@@ -1,6 +1,5 @@
 ---
 title: "Barra horizontal controlada con el joystick"
-asignatura: sbm
 tipo: ejercicio
 tema: "Bloque 2"
 orden: 90

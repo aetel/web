@@ -1,0 +1,4 @@
+.hero + .section-curso { padding-top: 1rem; }
+.hero:has(+ .section-curso) { padding-bottom: 1rem; }
+
+.aetel-form { margin: 1rem 0 2rem; }

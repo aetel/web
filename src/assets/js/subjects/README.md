@@ -21,15 +21,15 @@ quiz/              motor de tests (estáticos y dinámicos usan el mismo)
   expr.js            evaluador de expresiones de las plantillas (sel, si, f, pt…)
   figuras.js         figuras en canvas generadas por código: step2, sistemas3, polos_resp, bloques (lazo continuo/discreto con perturbación),
                      script, lugar (lugar de las raíces), curvasRP (c(t) y e(t)), polos (plano s/z), captura (medida con ruido)
-widgets/           un fichero por asignatura / tema
+widgets/           una carpeta por asignatura (mismo id que src/subjects/<id>/)
   index.js           registro nombre -> widget (incluye "figura" para pintar una figura en una página)
   progreso.js        panel "Mi progreso"
-  sbm.js             microprocesadores
-  control/           sistemas de control: tema2, ejercicios, discreto, lazo, anatomia, juego, p3_rp (práctica 3), p4_barrido, p4_prueba (práctica 4)
+  sbm/               microprocesadores (index.js)
+  sistemas-control/  index.js reúne: tema2, ejercicios, discreto, lazo, anatomia, juego, p3_rp (práctica 3), p4_barrido, p4_prueba (práctica 4)
 ```
 
 Figuras en una página: `<div data-widget="figura" data-fig='{"tipo":"lugar","dominio":"z","num":[...],"den":[...],"Kmax":100,"marcas":[...]}'></div>`.
 Figuras en un test: campo `figura` (en la pregunta) o `figuraExp` (al revelar la explicación) con valores `"=expresión"` evaluados con los parámetros de la plantilla.
 
-Datos de los tests (assets/data/quiz): un test estático es una lista de preguntas con `correcta`; uno dinámico es `{ titulo, numero, preguntas: [plantillas] }`.
+Datos de los tests (src/subjects/<id>/quiz/, URL /subjects/<id>/quiz/…): un test estático es una lista de preguntas con `correcta`; uno dinámico es `{ titulo, numero, preguntas: [plantillas] }`.
 Ambos se montan con el mismo widget (`quiz` / `quiz-dinamico`) y pueden mezclarse en un mismo fichero.

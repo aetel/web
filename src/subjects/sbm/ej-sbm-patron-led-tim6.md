@@ -1,6 +1,5 @@
 ---
 title: "Patrón periódico en LD2 con el Timer 6 a 42 MHz"
-asignatura: sbm
 tipo: ejercicio
 tema: "Bloque 1"
 orden: 50

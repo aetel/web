@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Crea al chat más absurdo del mundo con Arduino
 description: >-
   ¿Te aburres y quieres entretenerte con lo que sea? ¿Quieres crear rápidamente

@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: La experiencia IEEEXtreme 9.0
 description: >-
   -Empezamos en 10 minutos, va ser una larga noche. Estoy nervioso. -¿Es tu

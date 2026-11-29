@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: AETEL’s Gamer Meeting
 description: >-
   Summer, with all those relaxing moments and lots of heat, has finally come.

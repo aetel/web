@@ -1,6 +1,5 @@
 ---
 title: "Ejercicio 7: identificación desde gráfica y análisis de error continuo y discreto"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Tema 2 · Ejercicios en grupo"
 orden: 170

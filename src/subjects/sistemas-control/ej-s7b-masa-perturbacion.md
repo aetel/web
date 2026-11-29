@@ -1,6 +1,5 @@
 ---
 title: "Control de posición de una masa con perturbación (S7b ej. 7)"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: Tema 2
 orden: 80

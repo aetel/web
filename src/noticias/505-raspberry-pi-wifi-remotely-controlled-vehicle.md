@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: 'Raspberry Pi WIFI, remotely controlled vehicle'
 description: >-
   Hello, thanks to Ricardo Hernández, Oscar Canencia from AETEL and the Semana

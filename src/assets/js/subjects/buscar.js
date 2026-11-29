@@ -6,7 +6,8 @@ const fa = document.getElementById("buscar-asig");
 const ft = document.getElementById("buscar-tipo");
 const out = document.getElementById("buscar-res");
 const boxes = document.getElementById("subjects-boxes");
-const TIPOS = { apunte: "Teoría", herramienta: "Herramienta", ejercicio: "Ejemplo resuelto", test: "Test" };
+// Etiquetas de tipo: salen de _data/tipos.json (la página las pasa en data-tipos).
+const TIPOS = Object.fromEntries(JSON.parse(q.closest(".buscador").dataset.tipos).map((t) => [t.id, t.singular]));
 let docs = [];
 
 function score(d, terms) {

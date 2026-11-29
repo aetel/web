@@ -1,0 +1,18 @@
+{
+	"asignatura": "sistemas-control",
+	"tags": ["recursos"],
+	"info": {
+		"orden": 1,
+		"nombre": "Sistemas de Control",
+		"descripcion": "Análisis temporal de sistemas continuos y discretos: error en régimen permanente, polos dominantes, respuesta sobreamortiguada, crítica y subamortiguada.",
+		"apuntes": [
+			{
+				"id": "resumen-t2",
+				"titulo": "Resumen Tema 2 (ilustrado)",
+				"pdf": "docs/Resumen_T2_ilustrado.pdf",
+				"tex": "docs/Resumen_T2_tex.zip"
+			}
+		],
+		"descargas": []
+	}
+}

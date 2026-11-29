@@ -1,6 +1,5 @@
 ---
 title: "Test: reloj, PLL y timers"
-asignatura: sbm
 tipo: test
 tema: "Bloque 1"
 orden: 40
@@ -10,4 +9,4 @@ keywords: [test, reloj, PLL, timer, prescaler, frecuencia, interrupción, repaso
 
 Usa las herramientas de la asignatura para comprobar tus cuentas después de intentarlo a mano.
 
-<div data-widget="quiz" data-src="/assets/data/quiz/sbm-reloj-timers.json"></div>
+<div data-widget="quiz" data-src="/subjects/sbm/quiz/reloj-timers.json" data-id="sbm-reloj-timers"></div>

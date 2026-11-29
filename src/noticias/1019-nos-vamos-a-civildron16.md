@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Nos vamos a CIVILDRON’16
 description: >-
   Como bien dice el título hemos aprovechado el parón que hay entre

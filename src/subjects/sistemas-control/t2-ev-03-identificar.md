@@ -1,6 +1,5 @@
 ---
 title: "Ejercicio 3: obtener la FdeT a partir de la respuesta al escalón"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Tema 2 · Ejercicios en grupo"
 orden: 130

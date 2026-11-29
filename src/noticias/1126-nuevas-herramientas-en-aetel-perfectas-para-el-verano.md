@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Nuevas herramientas en AETEL (Perfectas para el verano)
 description: >-
   La familia de AETEL crece. Tanto en socios, como incrementando las

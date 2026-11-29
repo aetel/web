@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Configurar stm32f3 para Tau Labs Flying F3
 description: >-
   En este tutorial configuraremos la placa de desarrollo stm32f3 para poder

@@ -1,6 +1,5 @@
 ---
 title: "Práctica 3: test de la prueba (preguntas tipo)"
-asignatura: sistemas-control
 tipo: test
 tema: "Laboratorio · Práctica 3"
 orden: 47
@@ -12,4 +11,4 @@ Pon a prueba lo que has visto en la [guía de la prueba](/subjects/sistemas-cont
 
 Cada pregunta tiene parámetros aleatorios (ganancias, amplitudes, unidades, orden de las opciones), y la explicación y las figuras se calculan con los mismos números. Pulsa *Nuevo intento* para generar otras variantes. Tus resultados se guardan en este navegador y suman XP.
 
-<div data-widget="quiz-dinamico" data-src="/assets/data/quiz/p3-prueba-tipo.json" data-id="p3-prueba-tipo"></div>
+<div data-widget="quiz-dinamico" data-src="/subjects/sistemas-control/quiz/p3-prueba-tipo.json" data-id="p3-prueba-tipo"></div>

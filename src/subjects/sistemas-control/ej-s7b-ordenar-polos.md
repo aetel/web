@@ -1,6 +1,5 @@
 ---
 title: "Ordenar sistemas por ωd y tₛ (S7b ej. 5 y 6)"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: Tema 2
 orden: 70

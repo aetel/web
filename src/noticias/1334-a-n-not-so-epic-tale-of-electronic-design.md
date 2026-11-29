@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: A(n) (not so) epic tale of electronic design
 description: >-
   Sometimes I amaze myself. Even for good. The ability us engineering stundets

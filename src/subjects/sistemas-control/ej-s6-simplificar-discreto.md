@@ -1,6 +1,5 @@
 ---
 title: "Simplificar M(z) y calcular tₛ (S6 ej. 1 y 2)"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: Tema 2
 orden: 60

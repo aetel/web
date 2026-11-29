@@ -6,3 +6,5 @@
 {% endif %}
 <link rel="icon" href="/assets/img/favicon-32.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/style.css">
+{% for href in css %}<link rel="stylesheet" href="{{ href }}">
+{% endfor %}

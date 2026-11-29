@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Visita guiada al Fab Lab de la UPM
 description: >-
   El día 26 de septiembre los miembros de AETEL visitaremos las instalaciones

@@ -1,0 +1,22 @@
+{
+	"asignatura": "sbm",
+	"tags": ["recursos"],
+	"info": {
+		"orden": 2,
+		"nombre": "Sistemas Basados en Microprocesadores",
+		"descripcion": "Periféricos del STM32F429 en la placa Nucleo-144: reloj y PLL, timers, interrupciones, GPIO, USART, I2C, SPI y CMSIS-RTOS2.",
+		"apuntes": [],
+		"descargas": [
+			{
+				"titulo": "tim_param_calc.c",
+				"url": "docs/tim_param_calc.c",
+				"desc": "Calcula PSC y ARR en el propio micro a partir del reloj real del timer."
+			},
+			{
+				"titulo": "tim_param_calc.h",
+				"url": "docs/tim_param_calc.h",
+				"desc": "Cabecera con tim_config(), tim_calc() y tim_get_clock()."
+			}
+		]
+	}
+}

@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: '“El Aprendiz de Ingeniero”, II Feria de Ingeniería'
 description: >-
   Esta semana del 21 al 27 de Septiembre la Escuela Técnica Superior de

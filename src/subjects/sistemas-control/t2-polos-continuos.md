@@ -1,6 +1,5 @@
 ---
 title: "Polos continuos y respuesta transitoria"
-asignatura: sistemas-control
 tipo: herramienta
 tema: Tema 2
 orden: 20

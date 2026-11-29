@@ -1,11 +1,17 @@
 ---
 layout: base.njk
+css:
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css
+  - /assets/css/subjects.css
+js:
+  - src: https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
+  - src: /assets/js/subjects/loader.js
+    module: true
 ---
 {# Layout de cada pagina de asignatura. Campos de front matter:
-   title, asignatura (id de _data/subjects.json), tipo (apunte|herramienta|ejercicio|test),
+   title, asignatura (id de la carpeta src/subjects/<id>/), tipo (apunte|herramienta|ejercicio|test),
    tema, orden, resumen, keywords[], refs[{doc, pagina, texto}] #}
-{% set asig = null %}
-{% for a in subjects %}{% if a.id == asignatura %}{% set asig = a %}{% endif %}{% endfor %}
+{% set asig = asignaturas | porId(asignatura) %}
 <section class="hero">
 	<div class="container">
 		<p class="breadcrumb"><a href="/subjects/">Recursos</a> › <a href="/subjects/{{ asignatura }}/">{{ asig.nombre }}</a>{% if tema %} › {{ tema }}{% endif %}</p>
@@ -32,6 +38,3 @@ layout: base.njk
 		{% endif %}
 	</div>
 </section>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script type="module" src="/assets/js/subjects/loader.js"></script>

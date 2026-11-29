@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Do you want to use your Nokia Screen with Tiva C Series?
 description: >-
   Do you have a Nokia 5110 Screen but you don’t know how to use it or you know

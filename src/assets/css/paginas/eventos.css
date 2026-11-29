@@ -1,0 +1,10 @@
+/* Menos hueco entre el título y la lista */
+.hero + .section-eventos { padding-top: 1rem; }
+.hero:has(+ .section-eventos) { padding-bottom: 1rem; }
+.eventos { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.evento { margin: 0; padding: 1rem 0; border-bottom: 1px solid rgba(128, 128, 128, .25); }
+.evento:first-child { padding-top: 0; }
+.evento h3 { margin: 0 0 .25rem; }
+.evento p { margin: 0 0 .25rem; }
+.evento-desc { white-space: pre-line; }
+.evento .btn { margin-top: .4rem; }

@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: LightWand Kosmonaut V1. Lightpainting with Arduino taken a step further
 description: >-
   ¿What is Lightpainting? The origin of the Lightpainting technique is linked to

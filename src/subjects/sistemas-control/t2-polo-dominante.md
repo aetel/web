@@ -1,6 +1,5 @@
 ---
 title: "Polo dominante y simplificación"
-asignatura: sistemas-control
 tipo: herramienta
 tema: Tema 2
 orden: 40

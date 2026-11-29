@@ -1,6 +1,5 @@
 ---
 title: "Reloj, PLL y timers del STM32F429"
-asignatura: sbm
 tipo: apunte
 tema: "Bloque 1"
 orden: 10

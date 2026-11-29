@@ -1,6 +1,5 @@
 ---
 title: "Práctica 4: guía de la prueba (conceptos, pistas y trampas)"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Laboratorio · Práctica 4"
 orden: 55

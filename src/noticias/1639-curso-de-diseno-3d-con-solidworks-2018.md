@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Curso de Diseño 3D con SolidWorks 2018
 description: >-
   La Asociación de Electrónica de Teleco va a realizar un taller de diseño y

@@ -1,6 +1,5 @@
 ---
 title: "Práctica 4: análisis de sistemas de control en régimen transitorio"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Laboratorio · Práctica 4"
 orden: 180

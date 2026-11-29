@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: 'Fab Lab UPM: guided visit'
 description: >-
   The 26 of September the members of AETEL will visit the facilities for digital

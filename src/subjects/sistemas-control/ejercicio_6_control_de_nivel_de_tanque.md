@@ -1,6 +1,5 @@
 ---
 title: "Ejercicio 6: control de nivel de tanque, perturbaciones y diseño discreto"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Tema 2 · Ejercicios en grupo"
 orden: 160

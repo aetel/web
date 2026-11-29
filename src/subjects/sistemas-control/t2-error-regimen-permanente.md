@@ -1,6 +1,5 @@
 ---
 title: "Error en régimen permanente y tipo de sistema"
-asignatura: sistemas-control
 tipo: herramienta
 tema: Tema 2
 orden: 10

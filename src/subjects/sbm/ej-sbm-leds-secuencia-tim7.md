@@ -1,6 +1,5 @@
 ---
 title: "Secuencia de LEDs con el Timer 7 a 100 MHz"
-asignatura: sbm
 tipo: ejercicio
 tema: "Bloque 1"
 orden: 60

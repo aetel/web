@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Sketchup 2014
 description: >-
   Consigue algo bueno rápido Hay una razón que hace de SketchUp sinónimo de

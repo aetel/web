@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: '«The Apprentice Engineer», II Engineering Fair'
 description: >-
   From the 21st to 27th of September, the II Fair of Engineering «The Apprentice

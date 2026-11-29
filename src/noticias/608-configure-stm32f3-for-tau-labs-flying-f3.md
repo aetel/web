@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Configure STM32F3 for Tau Labs Flying F3
 description: >-
   In this tutorial we’ll configure a stm32f3 development board to control its

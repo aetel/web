@@ -1,6 +1,5 @@
 ---
 title: "Monta tu lazo: regulador, actuador, planta y sensor"
-asignatura: sistemas-control
 tipo: herramienta
 tema: Tema 2
 orden: 38

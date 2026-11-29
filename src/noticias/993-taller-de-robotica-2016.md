@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Taller de Robótica 2016
 description: >-
   ¡Ya está aquí! ¡Ya llegó el momento esperado! El taller de robótica de la

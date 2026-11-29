@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Taller de Arduino para principiantes
 description: >-
   La asociación de electrónica de telecomunicaciones va a realizar un taller de

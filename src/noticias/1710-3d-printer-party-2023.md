@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: 3D Printer Party 2023
 description: >-
   AETEL y APIDE llevan a los estudiantes a la 3D Printer Party 2023 en León: más

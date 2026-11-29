@@ -3,6 +3,11 @@ layout: base.njk
 title: ¡Hazte miembro! — AETEL
 description: Cómo hacerte miembro de AETEL en dos sencillos pasos.
 lang: es
+css:
+  - /assets/css/paginas/formulario.css
+  - /assets/css/paginas/unete.css
+js:
+  - /assets/js/paginas/iframe-altura.js
 ---
 
 <section class="hero"><div class="container">
@@ -27,6 +32,7 @@ lang: es
   <div class="aetel-form">
     <iframe
       id="aetel-alta-frame"
+      data-form-embed
       src="https://erp-app.aetel.org/custom/externalaccess/public/alta.php?embed=1"
       title="Formulario de inscripción en AETEL"
       loading="lazy"
@@ -99,39 +105,3 @@ lang: es
   <h2>¡Te esperamos en AETEL!</h2>
 
 </div></section>
-
-<style>
-  .aetel-form {
-    width: 100%;
-    margin: 2rem 0 3rem;
-    overflow: hidden;
-  }
-
-  .aetel-form iframe {
-    display: block;
-    width: 100%;
-    min-height: 420px;
-    border: 0;
-  }
-
-  @media (max-width: 700px) {
-    .aetel-form {
-      margin: 1.5rem 0 2.5rem;
-    }
-  }
-</style>
-
-<script>
-  // El formulario avisa de su altura para que el iframe no tenga barra de desplazamiento propia.
-  (function () {
-    var frame = document.getElementById('aetel-alta-frame');
-    window.addEventListener('message', function (e) {
-      if (e.origin !== 'https://erp-app.aetel.org' || e.source !== frame.contentWindow) {
-        return;
-      }
-      if (e.data && e.data.aetelFormHeight) {
-        frame.style.height = e.data.aetelFormHeight + 'px';
-      }
-    });
-  })();
-</script>

@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Concurso de Diseño de Proyectos Hardware
 description: >-
   AETEL tiene el placer de anunciar un Concurso de Diseño de Proyectos Hardware.

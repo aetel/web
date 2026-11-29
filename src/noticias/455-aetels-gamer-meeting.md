@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: AETEL’s Gamer Meeting
 description: >-
   El verano, con sus momentos de relax y mucho calor, nos acompaña. Un refresco

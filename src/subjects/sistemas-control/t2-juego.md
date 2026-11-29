@@ -1,6 +1,5 @@
 ---
 title: "Polos Quest: el juego del Tema 2"
-asignatura: sistemas-control
 tipo: herramienta
 tema: Tema 2
 orden: 300

@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Recogida de piezas de Prusa 2 de manos de Obijuan
 description: >-
   Hemos recibido por parte de Obijuan las piezas impresas necesarias para montar

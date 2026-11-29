@@ -1,6 +1,5 @@
 ---
 title: "Ejercicio 5: respuesta de un sistema discreto con polos complejos y retardo"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Tema 2 · Ejercicios en grupo"
 orden: 150

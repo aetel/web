@@ -1,6 +1,5 @@
 ---
 title: "Test de modelado e identificación"
-asignatura: sistemas-control
 tipo: test
 tema: "Laboratorio · Práctica 1 y 2"
 orden: 50
@@ -10,4 +9,4 @@ keywords: [test, modelado, identificación, ganancia, constante de tiempo, valid
 
 Pulsa una opción: se marca en verde si es correcta y aparece la explicación. Las gráficas se generan por código a partir de los datos de cada pregunta.
 
-<div data-widget="quiz" data-src="/assets/data/quiz/sc-modelado.json" data-id="sc-modelado"></div>
+<div data-widget="quiz" data-src="/subjects/sistemas-control/quiz/modelado.json" data-id="sc-modelado"></div>

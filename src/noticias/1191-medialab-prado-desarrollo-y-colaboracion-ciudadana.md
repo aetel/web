@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: 'Medialab Prado: Desarrollo y Colaboración Ciudadana'
 description: >-
   El mérito e impacto de los proyectos Open Source ha sido a menudo exagerado y

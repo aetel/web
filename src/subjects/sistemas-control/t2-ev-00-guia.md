@@ -1,6 +1,5 @@
 ---
 title: "Guía de los ejercicios evaluables: qué significa cada fórmula"
-asignatura: sistemas-control
 tipo: apunte
 tema: "Tema 2 · Ejercicios en grupo"
 orden: 100

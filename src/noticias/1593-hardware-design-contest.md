@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Hardware Design Contest
 description: >-
   AETEL is pleased to present a Hardware Design Contest. The aim of the contest

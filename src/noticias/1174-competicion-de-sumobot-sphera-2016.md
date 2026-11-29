@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Competición de SumoBot Sphera 2016
 description: >-
   Volvemos a Sphera con una competición de SumoBot. Este año con 2 modos:

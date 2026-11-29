@@ -1,6 +1,5 @@
 ---
 title: "Juego de la pelota: timer virtual y joystick"
-asignatura: sbm
 tipo: ejercicio
 tema: "Bloque 2"
 orden: 80

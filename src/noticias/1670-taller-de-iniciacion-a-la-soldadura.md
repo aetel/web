@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Taller de Iniciación a la soldadura
 description: >-
   La asociación de electrónica de telecomunicaciones (AETEL) va a realizar un

@@ -1,6 +1,5 @@
 ---
 title: "Práctica 3: del tipo del sistema al error (estudio asistido)"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Laboratorio · Práctica 3"
 orden: 171

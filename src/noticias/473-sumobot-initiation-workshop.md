@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Sumobot Initiation Workshop
 description: >-
   October 20 is the registration deadline for our Sumobot Initiation Workshop,

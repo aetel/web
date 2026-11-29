@@ -1,6 +1,5 @@
 ---
 title: "Ejercicio 2: cinta transportadora, perturbación y valor de la salida"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Tema 2 · Ejercicios en grupo"
 orden: 120

@@ -1,6 +1,5 @@
 ---
 title: "Práctica 3: análisis de sistemas de control en régimen permanente"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Laboratorio · Práctica 3"
 orden: 170

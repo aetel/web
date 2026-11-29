@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: CURSO DE EAGLE 2015
 description: >-
   Contenidos del curso: Presentación de la interfaz Creación de esquemáticos

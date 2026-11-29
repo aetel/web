@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Un relato (no tan) épico de diseño electrónico
 description: >-
   En ocasiones me sorprendo a mi mismo. A veces incluso para bien. La capacidad

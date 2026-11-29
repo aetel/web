@@ -1,6 +1,5 @@
 ---
 title: "Calculadora de timers: PSC, ARR y configuración"
-asignatura: sbm
 tipo: herramienta
 tema: "Bloque 1"
 orden: 30

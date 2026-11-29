@@ -1,6 +1,5 @@
 ---
 title: "Práctica 4: de los polos a la respuesta (estudio asistido)"
-asignatura: sistemas-control
 tipo: ejercicio
 tema: "Laboratorio · Práctica 4"
 orden: 180

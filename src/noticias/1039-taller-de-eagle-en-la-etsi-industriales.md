@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Taller de EAGLE en la ETSI Industriales
 description: >-
   Este miércoles a las 12:30 en la Escuela Técnica Superior de Ingenieros

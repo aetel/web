@@ -1,0 +1,6 @@
+[
+	{ "id": "apunte", "etiqueta": "Teoría", "singular": "Teoría", "titulo": "Teoría" },
+	{ "id": "herramienta", "etiqueta": "Herramientas", "singular": "Herramienta", "titulo": "Herramientas interactivas" },
+	{ "id": "ejercicio", "etiqueta": "Ejemplos", "singular": "Ejemplo resuelto", "titulo": "Ejemplos resueltos" },
+	{ "id": "test", "etiqueta": "Tests", "singular": "Test", "titulo": "Autoevaluación" }
+]

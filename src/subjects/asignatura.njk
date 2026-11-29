@@ -1,0 +1,57 @@
+---
+layout: base.njk
+pagination:
+  data: asignaturas
+  size: 1
+  alias: a
+permalink: "/subjects/{{ a.id }}/"
+noindex: true
+css:
+  - /assets/css/subjects.css
+eleventyComputed:
+  title: "{{ a.nombre }}"
+---
+<section class="hero">
+	<div class="container">
+		<p class="breadcrumb"><a href="/subjects/">Material para el estudio</a></p>
+		<h1>{{ a.nombre }}</h1>
+		<p class="lede">{{ a.descripcion }}</p>
+	</div>
+</section>
+<section class="section">
+	<div class="container">
+		<div class="grid tema-grid" style="margin-top:1.5rem">
+		{% for g in collections.recursos | deAsignatura(a.id) | agruparTemas(tipos) %}
+			<div class="card tema-card">
+				<h3>{{ g.nombre }}</h3>
+				{% for t in g.tipos %}
+				<h4>{{ t.titulo }}</h4>
+				<ul>
+				{% for p in t.items %}
+					<li><a href="{{ p.url }}"{% if p.data.resumen %} title="{{ p.data.resumen | escape }}"{% endif %}>{{ p.data.title }}</a>{% set sub = p | subtema %}{% if sub %}<span class="tag">{{ sub }}</span>{% endif %}</li>
+				{% endfor %}
+				</ul>
+				{% endfor %}
+			</div>
+		{% endfor %}
+		</div>
+		<p>
+		{% if a.apuntes.length %}
+		<h2>Documentos</h2>
+		<ul class="simple-list">
+		{% for d in a.apuntes %}
+			<li>{{ d.titulo }}: <a href="{{ d.pdf }}" target="_blank" rel="noopener">PDF</a> · <a href="{{ d.tex }}" download>fuentes TeX</a></li>
+		{% endfor %}
+		</ul>
+		{% endif %}
+		
+		{% if a.descargas.length %}
+		<h2>Material de Descarga</h2>
+		<ul class="simple-list">
+		{% for d in a.descargas %}
+			<li><a href="{{ d.url }}" download>{{ d.titulo }}</a>{% if d.desc %}: {{ d.desc }}{% endif %}</li>
+		{% endfor %}
+		</ul>
+		{% endif %}
+	</div>
+</section>

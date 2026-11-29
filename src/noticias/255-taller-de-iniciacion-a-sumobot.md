@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Taller de Iniciación a Sumobot
 description: >-
   Hasta el próximo 20 de octubre, inclusive, estará abierto el plazo de

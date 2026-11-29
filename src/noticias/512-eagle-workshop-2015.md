@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: EAGLE WORKSHOP 2015
 description: >-
   Workshop contents: Interface presentation Schematic creation Creation and

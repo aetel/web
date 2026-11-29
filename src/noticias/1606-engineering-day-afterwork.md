@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: ENGINEERING DAY – AFTERWORK
 description: >-
   El 5 de octubre, a partir de las 17h, celebraremos el Engineering day

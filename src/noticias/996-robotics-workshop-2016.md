@@ -1,5 +1,4 @@
 ---
-layout: post.njk
 title: Robotics Workshop 2016
 description: >-
   It’s here! The moment is now! AETEL’s Robotics Workshop has just kicked off.
