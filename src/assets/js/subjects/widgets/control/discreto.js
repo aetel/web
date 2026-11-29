@@ -1,11 +1,5 @@
 // Relacion entre polos continuos y discretos: z = e^(sT).
-import { C, f2, el, slider, canvas, layout, plot, drawPlane, rows } from "./core.js";
-
-// Respuesta al escalon de wn²/((s-σ)²+ω²). Con ω ≈ 0 es el polo doble (critico).
-export function stepS(sg, w, t) {
-	const e = Math.exp(sg * t);
-	return w < 0.05 ? 1 - e * (1 - sg * t) : 1 - e * (Math.cos(w * t) - sg / w * Math.sin(w * t));
-}
+import { C, f2, el, slider, canvas, layout, plot, drawPlane, rows, stepS } from "../../lib/core.js";
 
 // Polo discreto equivalente. phi se pliega a [0, π]; alias = ωT supera π.
 export function poloZ(sg, w, T) {
@@ -113,4 +107,4 @@ function mapaSZ(root) {
 	return update;
 }
 
-export const SZ_WIDGETS = { "mapa-sz": mapaSZ };
+export const DISCRETO_WIDGETS = { "mapa-sz": mapaSZ };

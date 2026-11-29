@@ -1,5 +1,5 @@
 // Lazo realimentado por cajas: regulador F, actuador A, planta G y sensor H, en continuo o discreto (ZOH).
-import { C, f2, conv, padd, roots, simulate, simDisc, plot, drawPlane, el, number, rows, canvas, layout } from "./core.js";
+import { C, f2, conv, padd, roots, simulate, simDisc, plot, drawPlane, el, number, rows, canvas, layout, select } from "../../lib/core.js";
 
 // ---------- polinomios y funciones de transferencia ----------
 export const trim = (p, eps = 1e-12) => {
@@ -231,12 +231,7 @@ export function analiza(cfg, opc = {}) {
 function caja(parent, titulo, opciones, defecto, params, onInput) {
 	const box = el("div", "wg-box", parent);
 	el("div", "wg-box-t", box).textContent = titulo;
-	const sel = el("select", "", box);
-	opciones.forEach(([v, t]) => {
-		el("option", "", sel).textContent = t;
-		sel.lastChild.value = v;
-	});
-	sel.value = defecto;
+	const sel = select(box, "", opciones, defecto);
 	const ps = {};
 	for (const [id, label, valor, para, paso] of params) {
 		const w = el("div", "wg-par", box);
@@ -247,7 +242,7 @@ function caja(parent, titulo, opciones, defecto, params, onInput) {
 			ps[k].w.hidden = !ps[k].para.includes(sel.value);
 		}
 	};
-	sel.addEventListener("change", () => {
+	sel.on(() => {
 		vis();
 		onInput();
 	});
@@ -282,19 +277,9 @@ export const EJEMPLOS = [
 
 function lazoWidget(root) {
 	const { controls, view } = layout(root);
-	const modo = el("select", "", el("label", "wg-label", controls, "Tiempo"));
-	[["c", "Continuo (s)"], ["d", "Discreto (z, con ZOH)"]].forEach(([v, t]) => {
-		el("option", "", modo).textContent = t;
-		modo.lastChild.value = v;
-	});
-	modo.addEventListener("change", update);
+	const modo = select(controls, "Tiempo", [["c", "Continuo (s)"], ["d", "Discreto (z, con ZOH)"]], "c", update);
 	const Tm = number(controls, "Periodo de muestreo T [s] (discreto)", 0.1, update);
-	const ej = el("select", "", el("label", "wg-label", controls, "Ejemplo precargado"));
-	EJEMPLOS.forEach(([t], i) => {
-		el("option", "", ej).textContent = t;
-		ej.lastChild.value = i;
-	});
-	ej.addEventListener("change", () => {
+	const ej = select(controls, "Ejemplo precargado", EJEMPLOS.map(([t], i) => [i, t]), 0, () => {
 		const e = EJEMPLOS[+ej.value][1];
 		modo.value = e.modo;
 		Tm.value = e.T;

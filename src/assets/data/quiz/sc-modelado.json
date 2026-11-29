@@ -1,0 +1,138 @@
+{
+ "titulo": "Modelado e identificación (prácticas 1 y 2)",
+ "preguntas": [
+  {
+   "bloque": "1 · Modelado e identificación",
+   "pregunta": "Un motor excitado con 2 V da, en régimen permanente y con ruido, una salida que oscila alrededor de 1000 rpm (la última muestra vale 1048). ¿Qué ganancia usarías?",
+   "opciones": [
+    "500 rpm/V",
+    "524 rpm/V",
+    "1000 rpm/V",
+    "2000 rpm/V"
+   ],
+   "correcta": 0,
+   "explicacion": "Se usa el valor medio del régimen permanente (≈ 1000 rpm), no una muestra suelta ruidosa: K = 1000 rpm / 2 V = 500 rpm/V.",
+   "figura": {
+    "tipo": "captura",
+    "alto": 300,
+    "K": 1000,
+    "tau": 0.02,
+    "tmax": 0.4,
+    "ruido": 22,
+    "semilla": 7,
+    "ultimo": 1048,
+    "titulo": "Régimen permanente con ruido (escalón de 2 V)"
+   }
+  },
+  {
+   "bloque": "1 · Modelado e identificación",
+   "pregunta": "Respuesta al escalón de 2 V: valor final 1443 rpm; la curva pasa por 912 rpm en t = 20 ms. Modelo K/(τs+1). ¿Cuánto vale τ?",
+   "opciones": [
+    "20 ms",
+    "12 ms",
+    "40 ms",
+    "63 ms"
+   ],
+   "correcta": 0,
+   "explicacion": "En t = τ la salida alcanza el 63,2 % del valor final: 0,632·1443 = 912 rpm. Eso ocurre a 20 ms.",
+   "figura": {
+    "tipo": "captura",
+    "alto": 300,
+    "K": 1443.1,
+    "tau": 0.02,
+    "tmax": 0.1,
+    "ruido": 0,
+    "semilla": 3,
+    "puntos": [
+     0,
+     0.02,
+     0.06,
+     0.1
+    ],
+    "titulo": "Respuesta al escalón de 2 V"
+   }
+  },
+  {
+   "bloque": "1 · Modelado e identificación",
+   "pregunta": "G(s) = 2/(0,5s + 1) y a(t) = 0,5·u(t). Se escribe c(t) = (V + W·e^(Xt))·Y. ¿Qué valores corresponden?",
+   "opciones": [
+    "V = 2, W = −2, X = −2, Y = 0,5",
+    "V = 0, W = 2, X = 0,5, Y = a(t)",
+    "V = 1, W = 1, X = −0,5, Y = 2",
+    "V = 2, W = 2, X = 2, Y = 0,5"
+   ],
+   "correcta": 0,
+   "explicacion": "c(t) = K·A·(1 − e^(−t/τ)) = 0,5·(2 − 2·e^(−2t)). La exponencial debe decaer: X = −1/τ = −2, no positiva."
+  },
+  {
+   "bloque": "1 · Modelado e identificación",
+   "pregunta": "Motor M₁ (K = 1 rad/s/V, τ = 1 s) y motor M₂ (K = 2 rad/s/V, τ = 2 s), ambos con la misma tensión en escalón. ¿Qué frase es correcta?",
+   "opciones": [
+    "M₁ alcanza antes la velocidad final y su velocidad final es menor",
+    "M₁ alcanza más tarde la velocidad final y es menor",
+    "M₁ alcanza antes la velocidad final y es mayor",
+    "M₁ alcanza más tarde la velocidad final y es mayor"
+   ],
+   "correcta": 0,
+   "explicacion": "El tiempo de establecimiento crece con τ (menor en M₁) y la velocidad final es K·V (menor en M₁)."
+  },
+  {
+   "bloque": "1 · Modelado e identificación",
+   "pregunta": "Motor de cinta K = 2 rad/s/V, τ = 1 s, excitado con 0,5 V. En t = 5 s una carga reduce la velocidad un 40 %. ¿Qué velocidad tiene después?",
+   "opciones": [
+    "0,6 rad/s",
+    "0,4 rad/s",
+    "1 rad/s",
+    "0,5 rad/s"
+   ],
+   "correcta": 0,
+   "explicacion": "A t = 5 s (5τ) ya está en el valor final: 2·0,5 = 1 rad/s. Un descenso del 40 % deja 0,6 rad/s."
+  },
+  {
+   "bloque": "1 · Modelado e identificación",
+   "pregunta": "Sistema 2/(0,5s + 1) en lazo cerrado unitario (ganancia 2/3), r = 6·u(t), y una perturbación p = −u(t − 4) que resta a la salida. ¿Cuánto vale la salida en t = 8 s?",
+   "opciones": [
+    "≈ 4,33 rad (un 8,3 % más que sin perturbación)",
+    "4 rad (no cambia)",
+    "3,67 rad",
+    "6 rad"
+   ],
+   "correcta": 0,
+   "explicacion": "Sin perturbación c = 6·2/3 = 4. Con p = −1, la perturbación suma +1 a la salida de la planta: c = (2·6 + 1)/3 = 13/3 = 4,33 rad. Para t = 8 s ya está asentado (τ_lc = 0,17 s).",
+   "figura": {
+    "tipo": "bloques",
+    "alto": 280,
+    "G": "2/(0.5s+1)",
+    "H": "1",
+    "entrada": "r(t) = 6u(t)",
+    "pert": "p(t) = −u(t−4)",
+    "pertSigno": "−",
+    "senales": true
+   }
+  },
+  {
+   "bloque": "1 · Modelado e identificación",
+   "pregunta": "Comparas la captura real del motor (curva ruidosa) con la simulación del modelo (curva limpia): coinciden en forma, valor final y constante de tiempo. ¿Qué concluyes?",
+   "opciones": [
+    "El modelo es válido: el ruido de medida es normal y no invalida la comparación",
+    "El modelo es incorrecto por el ruido",
+    "El modelo es incorrecto porque no empieza en k = 0",
+    "No se puede concluir nada"
+   ],
+   "correcta": 0,
+   "explicacion": "Lo que se compara es el comportamiento medio: ganancia y constante de tiempo. El ruido del sensor y un desplazamiento inicial del eje de tiempo no invalidan el modelo.",
+   "figura": {
+    "tipo": "captura",
+    "alto": 300,
+    "K": 1443,
+    "tau": 0.02,
+    "tmax": 0.14,
+    "ruido": 38,
+    "semilla": 11,
+    "retardo": 0.006,
+    "modelo": true,
+    "titulo": "Captura real (rojo) y modelo simulado (azul)"
+   }
+  }
+ ]
+}

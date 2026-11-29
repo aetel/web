@@ -2,21 +2,12 @@
 // Cada pregunta es una plantilla: estatica o dinamica (parametros aleatorios, figuras generadas). Ver generador.js.
 // Tipos: opcion (por defecto), numerica (respuesta escrita) y completar (una lista desplegable por fila).
 // Los resultados se guardan por plantilla en la memoria global (progreso.js).
-import { el, canvas } from "./core.js";
+import { el, canvas, mezcla } from "../lib/core.js";
 import { instancia } from "./generador.js";
 import { dibujaFigura } from "./figuras.js";
-import { leer, guardar, darXp, darLogro } from "./progreso.js";
-import { rich, typeset } from "./rich.js";
-import { Grupos } from "./grupos.js";
-
-function mezcla(a) {
-	const r = a.slice();
-	for (let i = r.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[r[i], r[j]] = [r[j], r[i]];
-	}
-	return r;
-}
+import { leer, guardar, darXp, darLogro } from "../lib/progreso.js";
+import { rich, typeset } from "../lib/rich.js";
+import { Grupos } from "../lib/grupos.js";
 
 // Admite coma decimal, fracciones a/b y la palabra infinito
 export function leeNumero(txt) {
@@ -164,11 +155,20 @@ export function quiz(root) {
 			const exp = el("div", "wg-exp", box);
 			rich(exp, q.explicacion);
 			exp.hidden = true;
+			// figura de la explicacion: se dibuja al revelarla (oculta no tiene ancho)
+			const figExp = q.figuraExp ? canvas(exp, q.figuraExp.alto || 300) : null;
+			if (figExp) {
+				figExp.classList.add("wg-fig");
+				redib.push(() => !exp.hidden && dibujaFigura(figExp, q.figuraExp));
+			}
 			let hecho = false;
 			const fin = (bien) => {
 				hecho = true;
 				box.dataset.estado = bien ? "ok" : "ko";
 				exp.hidden = false;
+				if (figExp) {
+					dibujaFigura(figExp, q.figuraExp);
+				}
 				registra(tid, bien);
 			};
 			if (q.tipo === "numerica") {

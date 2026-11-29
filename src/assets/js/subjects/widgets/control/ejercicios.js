@@ -1,6 +1,5 @@
 // Widgets de los ejercicios 6 (tanque) y 7 (identificacion y error) del Tema 2.
-import { C, f2, simDisc, simulate, plot, el, slider, select, rows, canvas, layout } from "./core.js";
-import { stepS } from "./sz.js";
+import { C, f2, simDisc, simulate, plot, el, slider, select, rows, canvas, layout, stepS } from "../../lib/core.js";
 
 // ---------- Ejercicio 6 ----------
 const G0 = 3;
@@ -174,4 +173,4 @@ function ej7(root) {
 	return update;
 }
 
-export const EJ67_WIDGETS = { "ej6-tanque": ej6, "ej7-identificacion": ej7 };
+export const EJERCICIOS_WIDGETS = { "ej6-tanque": ej6, "ej7-identificacion": ej7 };

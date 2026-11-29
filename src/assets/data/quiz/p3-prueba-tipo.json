@@ -1,0 +1,648 @@
+{
+ "titulo": "Prueba de la práctica 3 · régimen permanente (preguntas tipo)",
+ "numero": 12,
+ "preguntas": [
+  {
+   "id": "p3-motor",
+   "bloque": "1 · Salida y error en régimen permanente con perturbación",
+   "params": {
+    "u": [
+     0,
+     1
+    ],
+    "g0": [
+     1,
+     2,
+     3,
+     4,
+     9
+    ],
+    "kf": [
+     1,
+     2
+    ],
+    "KG": "=si(u==0,g0,g0*1000)",
+    "K0": "=g0*kf",
+    "KFt": "=pt(kf)+si(u==0,' (V/rpm)',' (mV/rpm)')",
+    "r": [
+     500,
+     1000,
+     2000
+    ],
+    "p": [
+     0,
+     50,
+     100,
+     200
+    ],
+    "que": [
+     0,
+     1
+    ],
+    "c": "=(K0*r-p)/(1+K0)",
+    "e": "=(r+p)/(1+K0)"
+   },
+   "figura": {
+    "tipo": "bloques",
+    "alto": 280,
+    "F": "KF",
+    "G": "KG\n0.05s + 1",
+    "H": "KH",
+    "capF": "F(s)",
+    "capG": "Sistema motorizado\nG(s)",
+    "capH": "H(s)",
+    "salida": "c(t)",
+    "entrada": "r(t)",
+    "pert": "p(t)",
+    "senales": true,
+    "displayError": true,
+    "tituloEntrada": "Velocidad angular\ndeseada (rpm)",
+    "tituloSalida": "Velocidad angular\ncontrolada (rpm)"
+   },
+   "pregunta": "Dado el diagrama de bloques de la figura, que representa el control en lazo cerrado de un sistema motorizado y considerando una perturbación (sustractiva, a la salida de la planta).\n\nDatos:\n- KG = {KG} (rpm/V)\n- KF = {KFt}\n- KH = 1\n- p(t) = {p}·u(t) (rpm)\n- r(t) = {r}·u(t) (rpm)\n\nCalcula {si(que==0,'la salida del sistema de control','el error')} en régimen permanente, en rpm.",
+   "tipo": "numerica",
+   "respuesta": "si(que==0,c,e)",
+   "tolerancia": 0.01,
+   "unidad": "rpm",
+   "explicacion": "**Qué se comprueba:** aplicar la teoría de errores (sistema tipo 0 ante escalón) con superposición y cuidando las unidades.\n\n**1. Ganancia de la cadena abierta:** K₀ = KF·KG·KH. {si(u==1,'Ojo con las unidades: KF está en mV/rpm y KG en rpm/V, así que KF = '+pt(kf)+' mV/rpm = '+pt(kf/1000,4)+' V/rpm. ','')}K₀ = {pt(kf*si(u==0,1,0.001),4)}·{KG}·1 = {pt(K0)}. Es adimensional: rpm/rpm.\n\n**2. Superposición:** error por la referencia R/(1+K₀) = {r}/{pt(1+K0)} = {f(r/(1+K0),2)} rpm; error por la perturbación P/(1+K₀) = {p}/{pt(1+K0)} = {f(p/(1+K0),2)} rpm (la perturbación resta a la salida, así que **suma** error). Error total: **{f(e,2)} rpm**.\n\n**3. Salida:** con H = 1, c = r − e = {r} − {f(e,2)} = **{f(c,2)} rpm**.\n\n**Trampas:** no convertir mV a V; olvidar que la perturbación también produce error; dar la salida cuando piden el error (o al revés); omitir las unidades."
+  },
+  {
+   "id": "p3-rampa-tipo1",
+   "bloque": "2 · Tipo del sistema y entrada rampa",
+   "params": {
+    "KG": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "S": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "p": [
+     0.25,
+     0.5,
+     0.75,
+     1
+    ],
+    "e": "=S/KG"
+   },
+   "restricciones": [
+    "abs(e*20-round(e*20))<1e-9"
+   ],
+   "figura": {
+    "tipo": "bloques",
+    "alto": 280,
+    "F": "KF",
+    "G": "KG\n0.05s² + s",
+    "H": "KH",
+    "capF": "F(s)",
+    "capG": "Sistema motorizado\nG(s)",
+    "capH": "H(s)",
+    "tipoEntrada": "rampa",
+    "pert": "p(t)",
+    "pertSigno": "−",
+    "senales": true,
+    "tituloEntrada": "Posición angular\ndeseada (rad)",
+    "tituloSalida": "Posición angular\ncontrolada (rad)"
+   },
+   "pregunta": "Dado el diagrama de bloques de la figura, que representa el control en lazo cerrado de un sistema de posición con una perturbación.\n\nDatos:\n- KG = {KG} (rad/s/V)\n- KF = 1 (V/rad)\n- KH = 1\n- p(t) = {p}·u(t) (rad)\n- r(t) = {S}·t·u(t) (rad)\n\nCalcula el error en régimen permanente, en rad.",
+   "tipo": "numerica",
+   "respuesta": "e",
+   "tolerancia": 0.01,
+   "unidad": "rad",
+   "explicacion": "**Qué se comprueba:** reconocer el **tipo** del sistema (número de integradores de la cadena abierta) y usar la constante de error que toca.\n\nLa planta G(s) = KG/(s(0,05s+1)) tiene un integrador (el denominador es s·(…)): la cadena abierta es de **tipo 1**. Ante rampa el error es finito: e = S/Kᵥ, con Kᵥ = lim s·CA(s) = KF·KG·KH = {KG}·1·1 = {KG} s⁻¹. e = {S}/{KG} = **{f(e,3)} rad**.\n\n**La perturbación no suma:** es un escalón que entra a la salida de la planta, y la cadena abierta tiene un integrador, así que su error en régimen permanente es P/(1+∞) = 0. Con un integrador el error ante escalón (de referencia o de perturbación) es 0; lo único que queda es el de la rampa.\n\n**Trampas:** sumar el error de la perturbación ({p} rad) o tratar el sistema como tipo 0 (error ∞); dividir por 1+Kᵥ; olvidar las unidades."
+  },
+  {
+   "id": "p3-constantes",
+   "bloque": "3 · Constantes de error: qué cálculo hacer",
+   "params": {
+    "caso": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "R": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "S": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "K": [
+     1,
+     2,
+     3,
+     4,
+     0.5
+    ],
+    "v1": "=R/(1+K)",
+    "v2": "=S/K",
+    "v3": "=R/K",
+    "v4": "=S/(1+K)"
+   },
+   "restricciones": [
+    "abs(v1-v2)>0.01 && abs(v1-v3)>0.01 && abs(v1-v4)>0.01 && abs(v2-v3)>0.01 && abs(v2-v4)>0.01 && abs(v3-v4)>0.01"
+   ],
+   "pregunta": "{si(caso==0,'Calcula el error en régimen permanente ante una entrada escalón de amplitud '+f(R,0)+' de un sistema realimentado cuya cadena abierta es de tipo 0 con una ganancia estática de '+f(K,1)+'.',si(caso==1,'Calcula el error en régimen permanente ante una entrada rampa de pendiente '+f(S,0)+' de un sistema realimentado cuya cadena abierta es de tipo 0 con una ganancia estática de '+f(K,1)+'.',si(caso==2,'Calcula el error en régimen permanente ante una entrada rampa de pendiente '+f(S,0)+' de un sistema realimentado cuya cadena abierta es de tipo 1 con una ganancia de orden 1 (K₁) igual a '+f(K,1)+'.','Calcula el error en régimen permanente ante una entrada escalón de amplitud '+f(R,0)+' de un sistema realimentado cuya cadena abierta es de tipo 1 con una ganancia de orden 1 (K₁) igual a '+f(K,1)+'.')))}",
+   "elegir": {
+    "mal": 3
+   },
+   "opciones": [
+    {
+     "t": "0",
+     "ok": "caso==3"
+    },
+    {
+     "t": "Infinito",
+     "ok": "caso==1"
+    },
+    {
+     "t": "{f(v1,3)}",
+     "ok": "caso==0"
+    },
+    {
+     "t": "{f(v2,3)}",
+     "ok": "caso==2"
+    },
+    {
+     "t": "{f(v3,3)}",
+     "ok": "0"
+    },
+    {
+     "t": "{f(v4,3)}",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** elegir la fórmula según el **tipo** (integradores de la cadena abierta) y la **entrada**.\n\n| Tipo | Escalón R | Rampa S |\n|---|---|---|\n| 0 | R/(1+Kₚ) | ∞ |\n| 1 | 0 | S/Kᵥ |\n| 2 | 0 | 0 |\n\n{si(caso==0,'Tipo 0 ante escalón: e = R/(1+Kₚ) = '+f(R,0)+'/(1+'+f(K,1)+') = '+f(v1,3)+'.',si(caso==1,'Tipo 0 ante rampa: el error crece sin límite (∞). La salida sigue una rampa de pendiente menor que la de la entrada y la diferencia aumenta.',si(caso==2,'Tipo 1 ante rampa: e = S/Kᵥ = '+f(S,0)+'/'+f(K,1)+' = '+f(v2,3)+'.','Tipo 1 ante escalón: el integrador anula el error, e = 0.')))}\n\n**Trampas:** usar 1+K en la rampa (la fórmula es S/K); creer que K grande da error nulo en tipo 0 (solo da error pequeño); confundir «ganancia estática» (tipo 0, Kₚ) con «ganancia de orden 1» (tipo 1, Kᵥ)."
+  },
+  {
+   "id": "p3-curvas",
+   "bloque": "4 · Leer curvas y displays (valores finales)",
+   "tipo": "completar",
+   "params": {
+    "K0": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "tau": [
+     0.25,
+     0.5,
+     1
+    ],
+    "R": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "cA": [
+     0,
+     1
+    ],
+    "tmax": "=techo(8*tau/(1+K0)*5)/5"
+   },
+   "figura": {
+    "tipo": "curvasRP",
+    "alto": 300,
+    "K0": "=K0",
+    "tau": "=tau",
+    "R": "=R",
+    "tmax": "=tmax",
+    "curvas": [
+     {
+      "que": "=si(cA==0,'c','e')",
+      "nombre": "Curva A"
+     },
+     {
+      "que": "=si(cA==0,'e','c')",
+      "nombre": "Curva B"
+     }
+    ]
+   },
+   "pregunta": "Dado un sistema de control con regulador de ganancia {K0}, planta de primer orden de ganancia 1 y constante de tiempo {tau} s, sensor unitario y entrada en escalón, y las curvas adjuntas, completa las palabras que faltan en las frases posteriores. Uno de los visores muestra la salida c(t) y el otro el error e(t) = r(t) − v(t).",
+   "valores": [
+    "la salida c(t)",
+    "el error e(t)",
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "filas": [
+    {
+     "t": "La «Curva A» se corresponde con",
+     "ok": "{si(cA==0,'la salida c(t)','el error e(t)')}"
+    },
+    {
+     "t": "La «Curva B» se corresponde con",
+     "ok": "{si(cA==0,'el error e(t)','la salida c(t)')}"
+    },
+    {
+     "t": "El escalón de entrada tiene amplitud",
+     "ok": "{R}"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** relacionar los valores inicial y final de c(t) y e(t) con la teoría de errores.\n\n**Pistas:** (1) La salida **empieza en 0** (el sistema parte del reposo) y sube. El error **empieza en R** (c(0) = 0, así que e = r − 0) y baja. (2) Con sensor unitario, c(t) + e(t) = R en todo instante. (3) En régimen permanente: e = R/(1+K₀) y c = R·K₀/(1+K₀), con K₀ = {K0}: e∞ = {f(R/(1+K0),3)}, c∞ = {f(R*K0/(1+K0),3)}. (4) El valor inicial del error da la amplitud del escalón: R = {R}.\n\n**Truco:** el cociente de los valores finales c∞/e∞ es igual a K₀ = {K0}."
+  },
+  {
+   "id": "p3-displays",
+   "bloque": "4 · Leer curvas y displays (valores finales)",
+   "tipo": "completar",
+   "params": {
+    "caso": [
+     0,
+     1
+    ],
+    "KG": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "K": [
+     1,
+     2
+    ],
+    "R": [
+     1,
+     2,
+     3
+    ],
+    "P": [
+     0,
+     1,
+     2
+    ],
+    "tau": [
+     0.5,
+     1,
+     2
+    ],
+    "K0": "=KG*K",
+    "c": "=(K0*R-P)/(1+K0)",
+    "e": "=(R+P)/(1+K0)",
+    "a": "=K*e",
+    "e0": "=R/(1+K0)",
+    "c0": "=K0*R/(1+K0)"
+   },
+   "restricciones": [
+    "abs(c-e)>0.001 && abs(a-e)>0.001 && abs(a-c)>0.001"
+   ],
+   "figura": {
+    "tipo": "bloques",
+    "alto": 280,
+    "F": "=pt(K)",
+    "G": "=pt(KG)+'/('+si(tau==1,'',pt(tau))+'s+1)'",
+    "H": "1",
+    "capF": "Controlador",
+    "capG": "Planta",
+    "capH": "Sensor",
+    "tipoEntrada": "=si(caso==0,'escalon','rampa')",
+    "pert": "p(t)",
+    "pertSigno": "−",
+    "senales": true,
+    "displayError": true
+   },
+   "pregunta": "Dado el siguiente modelo de un sistema de control y sabiendo que {si(caso==0,'el escalón de entrada tiene amplitud '+f(R,0)+' y el de perturbación amplitud '+f(P,0),'la rampa de entrada tiene pendiente '+f(R,0)+' y el escalón de perturbación amplitud '+f(P,0))}, completa las palabras que faltan en las frases posteriores atendiendo al régimen permanente de la respuesta en el tiempo.",
+   "valores": [
+    "Infinito",
+    "0",
+    "{f(e,3)}",
+    "{f(a,3)}",
+    "{f(c,3)}",
+    "{f(e0,3)}",
+    "{f(c0,3)}"
+   ],
+   "filas": [
+    {
+     "t": "El valor de e(∞) será",
+     "ok": "{si(caso==0,f(e,3),'Infinito')}"
+    },
+    {
+     "t": "El valor de a(∞) será",
+     "ok": "{si(caso==0,f(a,3),'Infinito')}"
+    },
+    {
+     "t": "El valor de c(∞) será",
+     "ok": "{si(caso==0,f(c,3),'Infinito')}"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** (1) saber qué señal es cada visor (e es el error en el sumador, a la salida del regulador, c la salida) y (2) distinguir el caso finito del infinito.\n\n{si(caso==0,'**Escalón sobre tipo 0:** K₀ = KF·KG = '+f(K0,2)+'. e∞ = (R+P)/(1+K₀) = ('+f(R,0)+'+'+f(P,0)+')/'+f(1+K0,2)+' = '+f(e,3)+'. a∞ = K·e∞ = '+f(K,0)+'·'+f(e,3)+' = '+f(a,3)+' (la señal del regulador es la ganancia del regulador por el error). c∞ = (K₀·R − P)/(1+K₀) = '+f(c,3)+'. Con H = 1 se cumple c = r − e: '+f(R,0)+' − '+f(e,3)+' = '+f(c,3)+'.','**Rampa sobre tipo 0:** la cadena abierta no tiene integradores, así que el error ante rampa es ∞ (Kᵥ = 0). Como a = K·e, también diverge; y c = r·… tiende a ∞ porque crece con la rampa (con pendiente K₀/(1+K₀)·S, menor que la de la entrada). Los tres valores son Infinito.')}\n\n**Trampas:** olvidar la perturbación (da {f(e0,3)} para e), o contestar «0» para a(∞) pensando que la salida del regulador se anula."
+  },
+  {
+   "id": "p3-realimentacion",
+   "bloque": "6 · Conceptos: tipo, realimentación y ganancia estática",
+   "params": {
+    "q": [
+     0,
+     1
+    ],
+    "k": [
+     2,
+     3,
+     0.5
+    ],
+    "R": [
+     1,
+     2,
+     4,
+     5
+    ]
+   },
+   "pregunta": "En un sistema de control como el planteado en la Práctica 3, realimentado unitariamente, con un controlador {si(q==0,'integral','proporcional')} y ante entrada escalón de amplitud R = {R} sin perturbación, si la realimentación dejara de ser unitaria y se multiplicara por {pt(k)}…",
+   "opciones": [
+    {
+     "t": "El error en régimen permanente aumentaría",
+     "ok": "q==1 && k<1"
+    },
+    {
+     "t": "El error en régimen permanente disminuiría",
+     "ok": "q==1 && k>1"
+    },
+    {
+     "t": "El error en régimen permanente se mantendría invariante",
+     "ok": "q==0"
+    },
+    {
+     "t": "Faltan datos para conocer el comportamiento del error en régimen permanente",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** cómo depende el error de la ganancia de la cadena abierta según el tipo, y qué es «el error» (e = r − v, la señal del sumador).\n\n{si(q==0,'Con **regulador integral** el sistema es de tipo 1: la cadena abierta tiene un integrador y e∞ = 0 ante escalón, **valga lo que valga** la ganancia del sensor (mientras el sistema siga siendo estable). El integrador sigue integrando hasta que e = 0, es decir, v = r. Lo que sí cambia es la salida: con H = '+pt(k)+', c = r/H = '+f(R/k,3)+'. Trampa: confundir el error e = r − v con la diferencia r − c.','Con **regulador proporcional** (tipo 0) el error es e = R/(1+K₀) con K₀ = K·G(0)·H. Multiplicar H por '+pt(k)+' multiplica K₀ por '+pt(k)+', así que el error '+si(k>1,'disminuye','aumenta')+'. No hace falta conocer K₀ para saber el sentido: solo que K₀ > 0.')}"
+  },
+  {
+   "id": "p3-promocion",
+   "bloque": "6 · Conceptos: tipo, realimentación y ganancia estática",
+   "params": {
+    "q": [
+     0,
+     1
+    ]
+   },
+   "pregunta": "{si(q==0,'¿Cómo afecta al error en régimen permanente de velocidad (entrada rampa) la promoción a Tipo 2 de un sistema de Tipo 1 mediante un regulador integral?','¿Cómo afecta al error en régimen permanente ante escalón la promoción a Tipo 1 de un sistema de Tipo 0 mediante un regulador integral?')}",
+   "opciones": [
+    {
+     "t": "El error se anula",
+     "ok": "q==0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "El error pasa de un valor finito a cero",
+     "ok": "q==1",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "El error se duplica",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "El error pasa a infinito",
+     "ok": "0"
+    },
+    {
+     "t": "El error no cambia",
+     "ok": "0"
+    },
+    {
+     "t": "El error pasa de cero a un valor finito",
+     "ok": "0",
+     "mostrar": "q==1"
+    }
+   ],
+   "elegir": {
+    "mal": 3
+   },
+   "explicacion": "**Qué se comprueba:** que cada integrador añadido a la cadena abierta sube un escalón en la tabla de errores.\n\n| Tipo | Escalón | Rampa | Parábola |\n|---|---|---|---|\n| 0 | R/(1+Kₚ) | ∞ | ∞ |\n| 1 | 0 | S/Kᵥ | ∞ |\n| 2 | 0 | 0 | A/Kₐ |\n\n{si(q==0,'Pasar de tipo 1 a tipo 2 convierte el error de velocidad finito S/Kᵥ en **cero**: la salida sigue a la rampa sin error. El precio es otro: el error ante parábola pasa a ser finito y el sistema es más difícil de estabilizar.','Pasar de tipo 0 a tipo 1 anula el error ante escalón (antes era R/(1+Kₚ)) y el de la rampa pasa de ∞ a un valor finito S/Kᵥ. El precio: el régimen transitorio se alarga y aparece riesgo de oscilación.')}"
+  },
+  {
+   "id": "p3-ganancia-estatica",
+   "bloque": "6 · Conceptos: tipo, realimentación y ganancia estática",
+   "params": {
+    "dom": [
+     0,
+     1
+    ],
+    "pto": "=si(dom==0,'s = 0','z = 1')",
+    "sis": "=si(dom==0,'continuo','discreto')"
+   },
+   "pregunta": "La ganancia estática de un sistema {sis} de función de transferencia {si(dom==0,'G(s)','G(z)')} es:",
+   "opciones": [
+    {
+     "t": "El valor de la función de transferencia en {pto}: el cociente salida/entrada en régimen permanente ante un escalón (si el sistema es estable)",
+     "ok": "1"
+    },
+    {
+     "t": "La ganancia por la que se multiplica el error",
+     "ok": "0"
+    },
+    {
+     "t": "El valor de la función de transferencia cuando {si(dom==0,'s → ∞','z → ∞')}",
+     "ok": "0"
+    },
+    {
+     "t": "El valor máximo de la respuesta ante escalón unitario",
+     "ok": "0"
+    },
+    {
+     "t": "La pendiente de la salida ante una rampa",
+     "ok": "0"
+    }
+   ],
+   "elegir": {
+    "mal": 3
+   },
+   "explicacion": "**Qué se comprueba:** la definición de ganancia estática (y de «ganancia significativa»), que es la base de todo el cálculo de errores.\n\nLa ganancia estática es **G en {pto}**: la relación entre la salida y la entrada cuando todo se ha asentado y la entrada es un escalón (por el teorema del valor final). Por ejemplo, para G(s) = K/(τs + 1) vale K. Si la cadena abierta es CA y el lazo es unitario, la ganancia estática de CA es Kₚ, y de ella sale el error ante escalón: R/(1+Kₚ).\n\n**Trampas:** confundirla con la ganancia del regulador («por la que se multiplica el error»), que es solo un factor de la cadena abierta; o con el valor de pico."
+  },
+  {
+   "id": "p3-disc-rampa",
+   "bloque": "5 · Sistema discreto con regulador integral",
+   "params": {
+    "q": [
+     0,
+     1
+    ],
+    "Ki": [
+     0.05,
+     0.1,
+     0.2
+    ],
+    "g": [
+     2,
+     3
+    ],
+    "S": [
+     1,
+     2
+    ],
+    "P": [
+     1,
+     2
+    ],
+    "tp": [
+     3,
+     5
+    ],
+    "Kv": "=Ki*g/0.05",
+    "e0": "=S/Kv"
+   },
+   "restricciones": [
+    "abs(e0*20-round(e0*20))<1e-9"
+   ],
+   "figura": {
+    "tipo": "bloques",
+    "alto": 280,
+    "discreto": true,
+    "F": "=pt(Ki)+'/(z−1)'",
+    "G": "=pt(g)+'/(0.5s+1)'",
+    "H": "1",
+    "capF": "Regulador",
+    "capG": "Planta",
+    "capH": "Sensor",
+    "tipoEntrada": "rampa",
+    "pert": "p(t)",
+    "pertSigno": "−",
+    "senales": true
+   },
+   "pregunta": "Dado el siguiente modelo de un sistema realimentado con una perturbación de amplitud {P} a partir del instante t = {tp} s y una rampa de entrada de pendiente {S}, elige la opción correcta en relación con el régimen permanente de la respuesta temporal (obviando los transitorios). Dato: periodo de muestreo T = 50 ms.",
+   "opciones": [
+    {
+     "t": "En el visor «Scope» hay una rampa de pendiente {S} desplazada un valor constante de {f(e0,2)}: la perturbación no afecta en régimen permanente",
+     "ok": "q==0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "En el visor «Scope» hay una rampa menos un escalón de amplitud {P} a partir del instante t = {tp}",
+     "ok": "0"
+    },
+    {
+     "t": "En el visor «Scope» hay una rampa cuya pendiente decae {P} unidades a partir del instante t = {tp}",
+     "ok": "0"
+    },
+    {
+     "t": "En el visor «Scope» hay una rampa menos un escalón de amplitud {f(e0,2)} a partir del instante t = {tp}",
+     "ok": "0"
+    },
+    {
+     "t": "Ninguna de las demás opciones es correcta",
+     "ok": "q==1"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** (1) el efecto de una perturbación cuando el integrador está en el regulador y (2) el error constante ante rampa de un sistema de tipo 1.\n\n**Tipo del sistema:** el regulador tiene un polo en z = 1 (integrador), así que la cadena abierta es de tipo 1.\n\n**Perturbación:** entra después del integrador y su error en RP es P/(1+∞) = 0. Pasado el transitorio, **no** deja ningún escalón en la salida: no hay un escalón de {P} ni cambio de pendiente a partir de t = {tp}.\n\n**Rampa:** Kᵥ = lim (z−1)·CA(z)/T = Kᵢ·G(0)/T = {pt(Ki)}·{g}/0,05 = {f(Kv,2)} s⁻¹, y el error es S/Kᵥ = {S}/{f(Kv,2)} = **{f(e0,2)}**. La salida es una rampa de pendiente {S} con ese desfase constante de régimen permanente (se alcanza al acabar el transitorio) y la perturbación **no lo modifica**. Por eso «un escalón de {f(e0,2)} a partir de t = {tp}» es falsa: el desfase no aparece en t = {tp}, es el que la respuesta tiene en régimen permanente con o sin perturbación.\n\n**Cuando falta la opción correcta:** si ninguna describe esta situación, la respuesta es «ninguna de las demás». No elijas la que se parece: léelas literalmente."
+  },
+  {
+   "id": "p3-tabla-escalon",
+   "bloque": "7 · Valores de las tablas de la práctica",
+   "tipo": "numerica",
+   "params": {
+    "K": [
+     0.5,
+     1,
+     1.5,
+     2,
+     2.33,
+     3
+    ],
+    "R": [
+     2,
+     4,
+     5
+    ],
+    "P": [
+     0.5,
+     1,
+     2
+    ],
+    "que": [
+     0,
+     1,
+     2
+    ],
+    "K0": "=3*K",
+    "e1": "=R/(1+K0)",
+    "e2": "=(R+P)/(1+K0)",
+    "res": "=sel(que,e1,e2,R-e2)"
+   },
+   "pregunta": "Sistema de control continuo con regulador proporcional de ganancia K = {pt(K)}, motor G(s) = 3/(0,5s+1) y realimentación unitaria, con una entrada escalón de amplitud R = {R} rad/s en t = 0 y una perturbación sustractiva en forma de escalón de amplitud {pt(P)} rad/s a partir de t = 5 s. ¿Cuánto vale {sel(que,'el error en régimen permanente justo antes de la perturbación (t → 5 s)','el error en régimen permanente tras la perturbación (t → ∞)','la salida en régimen permanente tras la perturbación (t → ∞)')} (rad/s)?",
+   "respuesta": "res",
+   "tolerancia": 0.01,
+   "unidad": "rad/s",
+   "explicacion": "**Qué se comprueba:** el método de la tabla de la práctica: K₀ = K·G(0) = {pt(K)}·3 = {pt(K0)}. Antes de la perturbación, e = R/(1+K₀) = {R}/{pt(1+K0)} = {f(e1,3)}. Con la perturbación se **suma** el error P/(1+K₀) = {f(P/(1+K0),3)}: e∞ = {f(e2,3)}. La salida es c = r − e = {R} − {f(e2,3)} = {f(R-e2,3)} (con H = 1).\n\n**Truco:** la perturbación aparece después de t = 5 s, pero el sistema se asienta mucho antes (τ_lc = 0,5/(1+K₀) = {f(0.5/(1+K0),3)} s), así que la teoría de RP es aplicable en t → 5 s."
+  },
+  {
+   "id": "p3-tabla-pendiente",
+   "bloque": "7 · Valores de las tablas de la práctica",
+   "tipo": "numerica",
+   "params": {
+    "K": [
+     1,
+     2,
+     2.33,
+     4
+    ],
+    "S": [
+     1,
+     2,
+     3
+    ],
+    "K0": "=3*K",
+    "pen": "=K0*S/(1+K0)"
+   },
+   "pregunta": "Mismo sistema (motor G(s) = 3/(0,5s+1), realimentación unitaria) con regulador proporcional K = {pt(K)} y entrada rampa de pendiente {S} rad/s². El error en régimen permanente es infinito, pero la salida sí crece con una pendiente finita. ¿Cuánto vale la pendiente de la salida (rad/s²)?",
+   "respuesta": "pen",
+   "tolerancia": 0.01,
+   "unidad": "rad/s²",
+   "explicacion": "**Qué se comprueba:** que «error infinito» no significa «salida infinita con cualquier pendiente»: la salida crece con pendiente S_c = K₀·S/(1+K₀) = Kₚ/(1+Kₚ)·S, siempre menor que la de la entrada.\n\nK₀ = {pt(K)}·3 = {pt(K0)} ⇒ S_c = {pt(K0)}·{S}/{pt(1+K0)} = **{f(pen,3)}**. La diferencia de pendientes (S − S_c = {f(S-pen,3)}) es la que hace crecer el error con el tiempo; por eso el error es ∞ y, a la vez, la pendiente de la salida es finita."
+  },
+  {
+   "id": "p3-tabla-integral",
+   "bloque": "7 · Valores de las tablas de la práctica",
+   "tipo": "numerica",
+   "params": {
+    "Ki": [
+     0.02,
+     0.03333,
+     0.05,
+     0.1
+    ],
+    "g": [
+     2,
+     3,
+     4
+    ],
+    "S": [
+     1,
+     2
+    ],
+    "Tm": [
+     20,
+     50,
+     100
+    ],
+    "Kv": "=Ki*g/(Tm/1000)",
+    "e": "=S/Kv"
+   },
+   "restricciones": [
+    "Kv>0.5"
+   ],
+   "pregunta": "Regulador discreto integral F(z) = {pt(Ki,5)}/(z − 1) con ZOH y planta continua de ganancia estática {g} (primer orden), periodo de muestreo T = {Tm} ms y realimentación unitaria. Con entrada rampa de pendiente {S}, ¿cuánto vale el error en régimen permanente (en unidades de la entrada)?",
+   "respuesta": "e",
+   "tolerancia": 0.02,
+   "unidad": "",
+   "explicacion": "**Qué se comprueba:** el error de un sistema discreto de tipo 1 ante rampa.\n\nLa cadena abierta es F(z)·BG(z) con el polo de F en z = 1 (tipo 1). Kᵥ = lim_(z→1) (z−1)·CA(z)/T = Kᵢ·BG(1)/T, y BG(1) es la ganancia estática de la planta ({g}). Kᵥ = {pt(Ki,5)}·{g}/{pt(Tm/1000,3)} = {f(Kv,3)} s⁻¹. **e = S/Kᵥ = {S}/{f(Kv,3)} = {f(e,3)}**.\n\n**Truco:** en discreto el periodo T aparece dividiendo: el mismo integrador con un T menor es un Kᵥ mayor."
+  }
+ ]
+}

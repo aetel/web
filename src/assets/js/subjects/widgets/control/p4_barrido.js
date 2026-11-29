@@ -1,6 +1,6 @@
 // Practica 4 (RT): barrido de ganancia con rastro de polos y animacion.
 // Planta p31: G(s) = 20/((s+1)(s+20)) y su version discreta. Planta p33: G'(s) = 10/(s(s+1)(s+10)) y su ZOH a T = 0,1 s.
-import { C, f2, roots, padd, simulate, simDisc, plot, drawPlane, el, slider, rows, canvas, layout } from "./core.js";
+import { C, f2, roots, padd, simulate, simDisc, plot, drawPlane, el, slider, select, rows, canvas, layout } from "../../lib/core.js";
 import { zoh, trim, peval, medir } from "./lazo.js";
 
 const T = 0.1;
@@ -103,18 +103,8 @@ function barrido(root) {
 	let raf = null;
 	let tray = [];
 	let ext = { x: 2, y: 2 };
-	const sPl = el("select", "", el("label", "wg-label", controls, "Planta"));
-	Object.entries(PLANTAS).forEach(([k, v]) => {
-		el("option", "", sPl).textContent = v.nombre;
-		sPl.lastChild.value = k;
-	});
-	const sModo = el("select", "", el("label", "wg-label", controls, "Tiempo"));
-	[["c", "Continuo"], ["d", "Discreto (ZOH, T = 0,1 s)"]].forEach(([v, t]) => {
-		el("option", "", sModo).textContent = t;
-		sModo.lastChild.value = v;
-	});
-	sPl.value = pl;
-	sModo.value = d ? "d" : "c";
+	const sPl = select(controls, "Planta", Object.entries(PLANTAS).map(([k, v]) => [k, v.nombre]), pl);
+	const sModo = select(controls, "Tiempo", [["c", "Continuo"], ["d", "Discreto (ZOH, T = 0,1 s)"]], d ? "d" : "c");
 	const slot = el("div", "", controls);
 	const fila = el("div", "wg-row", controls);
 	const bAnim = el("button", "wg-opt", fila);
@@ -257,8 +247,8 @@ function barrido(root) {
 		};
 		raf = requestAnimationFrame(paso);
 	});
-	sPl.addEventListener("change", monta);
-	sModo.addEventListener("change", monta);
+	sPl.on(monta);
+	sModo.on(monta);
 	monta();
 	return update;
 }

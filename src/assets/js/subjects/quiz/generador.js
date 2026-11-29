@@ -1,17 +1,9 @@
 // Convierte una plantilla de pregunta (JSON con parametros aleatorios y expresiones) en una instancia concreta.
 // Una pregunta estatica (opciones como cadenas + "correcta") tambien es una plantilla valida.
 import { calcula, interpola } from "./expr.js";
+import { mezcla } from "../lib/util.js";
 
 const elige = (a, rnd) => a[Math.floor(rnd() * a.length)];
-
-function mezcla(a, rnd) {
-	const r = a.slice();
-	for (let i = r.length - 1; i > 0; i--) {
-		const j = Math.floor(rnd() * (i + 1));
-		[r[i], r[j]] = [r[j], r[i]];
-	}
-	return r;
-}
 
 // params: { nombre: [lista] | {elegir:[..]} | {rango:[min,max,paso]} | "=expresion" | constante }
 export function muestrea(params, rnd = Math.random) {
@@ -86,7 +78,7 @@ function opciones(q, env, rnd) {
 function construye(q, env, rnd) {
 	const base = {
 		id: q.id, bloque: q.bloque, tipo: q.tipo || "opcion", pregunta: interpola(q.pregunta, env),
-		explicacion: interpola(q.explicacion || "", env), figura: q.figura ? evaluaFigura(q.figura, env) : null, imagen: q.imagen || null
+		explicacion: interpola(q.explicacion || "", env), figura: q.figura ? evaluaFigura(q.figura, env) : null, figuraExp: q.figuraExp ? evaluaFigura(q.figuraExp, env) : null, imagen: q.imagen || null
 	};
 	if (base.tipo === "numerica") {
 		const v = calcula(String(q.respuesta).replace(/^=/, ""), env);

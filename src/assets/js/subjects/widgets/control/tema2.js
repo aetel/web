@@ -1,5 +1,5 @@
 // Widgets de Sistemas de Control (Tema 2): herramientas generales y ejercicios en grupo.
-import { C, f2, conv, padd, roots, simulate, simDisc, measure, plot, drawPlane, el, slider, select, rows, canvas, layout, number } from "./core.js";
+import { C, f2, conv, padd, roots, simulate, simDisc, measure, plot, drawPlane, el, slider, select, rows, canvas, layout, number } from "../../lib/core.js";
 
 // ---------- polos continuos ----------
 function polosS(root) {
@@ -462,7 +462,7 @@ function ej5(root) {
 	return update;
 }
 
-export const SIST_CONT_WIDGETS = {
+export const TEMA2_WIDGETS = {
 	"polos-s": polosS,
 	"polos-z": polosZ,
 	"dominante": dominante,

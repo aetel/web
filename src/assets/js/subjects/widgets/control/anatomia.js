@@ -1,6 +1,5 @@
 // "Anatomia de la respuesta": animacion del escalon con el valor final, el pico, el sobreimpulso y el tiempo de establecimiento.
-import { C, f2, simDisc, plot, el, slider, rows, canvas, layout } from "./core.js";
-import { stepS } from "./sz.js";
+import { C, f2, simDisc, plot, el, slider, rows, canvas, layout, stepS, select } from "../../lib/core.js";
 
 const T = 0.1;
 
@@ -44,11 +43,7 @@ export function respuesta(d, a, b) {
 function anatomia(root) {
 	const { controls, view } = layout(root);
 	let raf = null;
-	const sModo = el("select", "", el("label", "wg-label", controls, "Tiempo"));
-	[["c", "Continuo: polo p = σ ± jω"], ["d", "Discreto: polo p = r·e^(±jφ), T = 0,1 s"]].forEach(([v, t]) => {
-		el("option", "", sModo).textContent = t;
-		sModo.lastChild.value = v;
-	});
+	const sModo = select(controls, "Tiempo", [["c", "Continuo: polo p = σ ± jω"], ["d", "Discreto: polo p = r·e^(±jφ), T = 0,1 s"]], "c", redibuja);
 	const gc = el("div", "", controls);
 	const sA = slider(gc, "Parte real σ (cuánto se apaga)", -8, -0.3, 0.1, -2, redibuja);
 	const sB = slider(gc, "Parte imaginaria ω (cuánto oscila)", 0, 12, 0.1, 5, redibuja);
@@ -183,7 +178,6 @@ function anatomia(root) {
 		};
 		raf = requestAnimationFrame(paso);
 	});
-	sModo.addEventListener("change", redibuja);
 	redibuja();
 	return dibuja;
 }

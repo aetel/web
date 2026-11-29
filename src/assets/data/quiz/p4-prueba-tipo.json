@@ -1,6 +1,6 @@
 {
- "titulo": "Prueba de la práctica 4 · variantes de los tipos de pregunta",
- "numero": 11,
+ "titulo": "Prueba de la práctica 4 · variantes de los tipos de pregunta (2025 y 2026)",
+ "numero": 28,
  "preguntas": [
   {
    "id": "t1-tp",
@@ -74,8 +74,161 @@
    "explicacion": "G(s) = {P}/((s+{p1})(s+{p2})), así que M(s) = F·G/(1+F·G) tiene por ecuación característica s² + {S}s + {P}·(1+{F}) = s² + {S}s + {Q} = 0. Discriminante D = {S}² − 4·{Q} = {D}. {si(D>=0,'D ≥ 0: los polos son reales (−'+f((S-sqrt(D))/2,3)+' y −'+f((S+sqrt(D))/2,3)+'), la salida sube sin oscilar y no hay primer máximo: no existe tiempo de pico, aunque la fórmula π/ω tentaría a dar un número.','D < 0: polos complejos −'+f(S/2,3)+' ± j'+f(w,3)+'; el tiempo de pico es π/ω = π/'+f(w,3)+' = '+f(pi/w,3)+' s.')}"
   },
   {
+   "id": "t8-tp-g0",
+   "bloque": "1 · Lazo cerrado con planta de dos polos reales",
+   "params": {
+    "p1": [
+     1,
+     2,
+     5,
+     10
+    ],
+    "p2": [
+     10,
+     15,
+     20,
+     30
+    ],
+    "g0": [
+     0.5,
+     1.5,
+     2,
+     3,
+     4
+    ],
+    "F": [
+     1,
+     1,
+     1,
+     2
+    ],
+    "S": "=p1+p2",
+    "P": "=p1*p2",
+    "L": "=g0*F",
+    "Q": "=P*(1+L)",
+    "D": "=S*S-4*Q",
+    "w": "=sqrt(abs(D))/2",
+    "Q0": "=P*(1+F)",
+    "D0": "=S*S-4*Q0",
+    "w0": "=sqrt(abs(D0))/2",
+    "um": "=(p1-p2)^2/(4*p1*p2)"
+   },
+   "restricciones": [
+    "p1<p2",
+    "abs(D)>1",
+    "abs(L-um)>0.05",
+    "D>=0 || exp(-pi*(S/2)/w)>0.01"
+   ],
+   "pregunta": "Considera una planta continua canónica G(s) con dos polos reales en s = −{p1} y s = −{p2} y con ganancia significativa igual a {g0}. Se controla en lazo cerrado con realimentación unitaria (H(s) = 1) y un regulador con FdeT F(s) = {F}. Calcula el tiempo de pico de la respuesta al escalón.",
+   "elegir": {
+    "mal": 3
+   },
+   "opciones": [
+    {
+     "t": "No existe tiempo de pico para este sistema",
+     "ok": "D>=0"
+    },
+    {
+     "t": "{f(pi/w,2)} s",
+     "ok": "D<0",
+     "mostrar": "D<0"
+    },
+    {
+     "t": "{f(pi/w0,2)} s",
+     "ok": "0",
+     "mostrar": "D0<0 && (D>=0 || abs(pi/w0-pi/w)>0.005)"
+    },
+    {
+     "t": "{f(pi/sqrt(Q),2)} s",
+     "ok": "0"
+    },
+    {
+     "t": "{f(2*pi/w,2)} s",
+     "ok": "0",
+     "mostrar": "D<0"
+    },
+    {
+     "t": "{f(pi/(S/2),2)} s",
+     "ok": "0"
+    },
+    {
+     "t": "{f(pi/sqrt(P),2)} s",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "«Ganancia significativa» es G(0), la ganancia estática. Con dos polos reales: G(s) = {g0}·{P}/((s+{p1})(s+{p2})) = {g0*P}/((s+{p1})(s+{p2})), porque en s = 0 el denominador vale {P} y eso hay que compensarlo para que G(0) = {g0}. Con F = {F}: 1 + F·G = 0 ⇒ s² + {S}s + {P}·(1 + {f(L,2)}) = s² + {S}s + {f(Q,2)} = 0. Discriminante D = {S}² − 4·{f(Q,2)} = {f(D,2)}. {si(D<0,'D < 0: polos complejos, −'+f(S/2,2)+' ± j'+f(w,3)+'. Hay oscilación, y el primer máximo llega en tₚ = π/ω = π/'+f(w,3)+' = '+f(pi/w,3)+' s.','D ≥ 0: polos reales ('+f((-S+sqrt(D))/2,2)+' y '+f((-S-sqrt(D))/2,2)+'): la salida sube sin oscilar y no hay primer máximo, así que no existe tiempo de pico.')} Regla para no calcular de más: el pico aparece cuando g₀·F supera (p₁−p₂)²/(4·p₁·p₂) = {f(um,3)}; aquí g₀·F = {f(L,2)}. Error típico: olvidar la ganancia significativa (suponer G(0) = 1) {si(D0<0,'da '+f(pi/w0,2)+' s.','daría una respuesta sin pico.')}"
+  },
+  {
+   "id": "t16-m2",
+   "bloque": "1b · Sistema de orden 2 continuo: tipo de respuesta y Mp",
+   "tipo": "completar",
+   "params": {
+    "caso": [
+     0,
+     0,
+     1,
+     2
+    ],
+    "sg": [
+     2,
+     3,
+     4,
+     5,
+     10
+    ],
+    "w": [
+     3,
+     4,
+     6,
+     8,
+     12,
+     20
+    ],
+    "b": "=2*sg",
+    "c": "=si(caso==0,sg^2+w^2,si(caso==1,sg^2,sg^2-(0.6*sg)^2))",
+    "D": "=b*b-4*c",
+    "mp": "=si(caso==0,100*exp(-pi*sg/w),0)",
+    "mpw1": "=100*exp(-pi*sg/sqrt(c))",
+    "mpw2": "=100*exp(-sg/(sqrt(abs(c-sg^2))+1))",
+    "am": "=sel(caso,'subamortiguado','críticamente amortiguado','sobreamortiguado')",
+    "po": "=sel(caso,'complejos','reales iguales','reales distintos')"
+   },
+   "restricciones": [
+    "caso!=2 || sg>=5",
+    "caso!=0 || (abs(mp-mpw1)>1.5 && abs(mp-mpw2)>1.5 && mp>0.5 && mp<95)"
+   ],
+   "pregunta": "Sea un sistema de control continuo realimentado con función de transferencia M(s) = K_M/(s² + {b}s + {c}). Completa el párrafo: El sistema es [ ] con polos [ ]. Ante entrada escalón unidad el máximo sobreimpulso es aproximadamente [ ] %. Nota: usa la aproximación |ln(0,05)| ≈ π.",
+   "valores": [
+    "subamortiguado",
+    "críticamente amortiguado",
+    "sobreamortiguado",
+    "complejos",
+    "reales iguales",
+    "reales distintos",
+    "{f(mp,1)}",
+    "{f(mpw1,1)}",
+    "{f(mpw2,1)}",
+    "0"
+   ],
+   "filas": [
+    {
+     "t": "El sistema es",
+     "ok": "{am}"
+    },
+    {
+     "t": "con polos",
+     "ok": "{po}"
+    },
+    {
+     "t": "Máximo sobreimpulso (%)",
+     "ok": "{f(mp,1)}"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** clasificar un sistema de orden 2 mirando solo el denominador s² + bs + c, y sacar Mₚ.\n\n**Truco:** el discriminante b² − 4c decide: aquí {b}² − 4·{c} = {D}. {si(D<0,'D < 0: polos complejos −'+f(sg,2)+' ± j'+f(w,2)+' (σ = b/2, ω = √(c − σ²)). Subamortiguado, y Mₚ = e^(−πσ/ω) = e^(−π·'+f(sg,2)+'/'+f(w,2)+') = '+f(mp,1)+' %.',si(D==0,'D = 0: polo real doble en s = −'+f(sg,2)+' (parte imaginaria 0). Críticamente amortiguado: sin oscilación, Mₚ = 0.','D > 0: polos reales distintos en −'+f(sg-0.6*sg,2)+' y −'+f(sg+0.6*sg,2)+'. Sobreamortiguado: sin oscilación, Mₚ = 0.'))}\n\n**Trampas:** el sobreimpulso solo depende del cociente σ/ω; no depende de K_M (que solo escala el valor final). Usar ω_n = √c en lugar de ω = √(c − σ²) da {f(mpw1,1)} %."
+  },
+  {
    "id": "t2-k",
-   "bloque": "2 · Rango de ganancias en discreto (código Matlab)",
+   "bloque": "2 · Rango de ganancias (código Matlab, continuo y discreto)",
    "tipo": "completar",
    "params": {
     "a": [
@@ -152,6 +305,163 @@
    "explicacion": "En discreto se mira el módulo y la fase de los polos. Un polo doble real (dos raíces iguales, sin parte imaginaria) es amortiguamiento crítico: K = {KcR}. Un par complejo con |p| < 1 está dentro del círculo unidad: subamortiguado (K = {KsR}, |p| = {f(sqrt(a*b+kg*KsR),4)}). Un par con |p| > 1 está fuera: inestable (K = {KiR}, |p| = {f(sqrt(a*b+kg*KiR),4)}). Con la planta G(z)=kg/((z−a)(z−b)), kg = {f(kg,5)}: ecuación característica z² − {f(a+b,3)}z + {f(a*b+kg*KsR,4)} = 0 (para K = {KsR}); crítico en K = (a−b)²/(4kg) y límite de estabilidad en |p| = 1, es decir K = (1−ab)/kg = {f(Kl,3)}. El valor crítico se ha redondeado a tres decimales, de ahí que no salga exactamente doble."
   },
   {
+   "id": "t7-k3",
+   "bloque": "2 · Rango de ganancias (código Matlab, continuo y discreto)",
+   "tipo": "completar",
+   "params": {
+    "v": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "a": "=sel(v,5,2,4,3)",
+    "b": "=sel(v,15,10,12,20)",
+    "KG": "=sel(v,10,5,6,8)",
+    "S": "=a+b",
+    "P": "=a*b",
+    "k1": "=sel(v,5,1.1,4,3.1)",
+    "k2": "=sel(v,7.889,1.806,6.732,5.212)",
+    "k3": "=sel(v,70,9,29,30)",
+    "k4": "=sel(v,250,82,218,293)",
+    "Klim": "=S*P/KG",
+    "sb": "=sel(v,'2,2571','0,9449','1,8057','1,4395')",
+    "wl": "=sel(v,'8,660','4,472','6,928','7,746')",
+    "r1": "=sel(v,'-15.3164 + 0.0000i  -3.8316 + 0.0000i  -0.8520 + 0.0000i','-10.0677 + 0.0000i  -1.5883 + 0.0000i  -0.3439 + 0.0000i','-12.2381 + 0.0000i  -3.1367 + 0.0000i  -0.6252 + 0.0000i','-20.0724 + 0.0000i  -2.4163 + 0.0000i  -0.5113 + 0.0000i')",
+    "r2": "=sel(v,'-15.4858 + 0.0000i  -2.2571 + 0.0000i  -2.2571 + 0.0000i','-10.1101 + 0.0000i  -0.9449 + 0.0000i  -0.9449 + 0.0000i','-12.3887 + 0.0000i  -1.8057 + 0.0000i  -1.8057 + 0.0000i','-20.1210 + 0.0000i  -1.4395 + 0.0000i  -1.4395 + 0.0000i')",
+    "r3": "=sel(v,'-17.9939 + 0.0000i  -1.0031 - 6.1560i  -1.0031 + 6.1560i','-10.5038 + 0.0000i  -0.7481 - 1.9299i  -0.7481 + 1.9299i','-13.3851 + 0.0000i  -1.3074 - 3.3601i  -1.3074 + 3.3601i','-20.6579 + 0.0000i  -1.1710 - 3.2010i  -1.1710 + 3.2010i')",
+    "r4": "=sel(v,'-21.8152 + 0.0000i  0.9076 - 10.6665i  0.9076 + 10.6665i','-12.9106 + 0.0000i  0.4553 - 5.6169i  0.4553 + 5.6169i','-17.5212 + 0.0000i  0.7606 - 8.6066i  0.7606 + 8.6066i','-24.4640 + 0.0000i  0.7320 - 9.7611i  0.7320 + 9.7611i')"
+   },
+   "pregunta": "Dado el siguiente código de Matlab, que opera sobre un sistema continuo (planta `g` de tercer orden con realimentación unitaria), y su correspondiente resultado, rellena la ganancia que corresponde a cada comportamiento.\n```matlab\nfor K=[{pt(k1)} {pt(k2)} {pt(k3)} {pt(k4)}]\n\tM=feedback(K*g,1);\n\t[NumM,DenM]=tfdata(M, 'v');\n\traicesDenM=roots(DenM);\n\tx=x+1;\n\tpolos(x,1:3)=raicesDenM';\nend\npolos\n```\n```text\npolos =\n\n   {r1}\n\n   {r2}\n\n   {r3}\n\n   {r4}\n```",
+   "valores": [
+    "{pt(k1)}",
+    "{pt(k2)}",
+    "{pt(k3)}",
+    "{pt(k4)}"
+   ],
+   "filas": [
+    {
+     "t": "El sistema es críticamente amortiguado para K =",
+     "ok": "{pt(k2)}"
+    },
+    {
+     "t": "El sistema es inestable para K =",
+     "ok": "{pt(k4)}"
+    },
+    {
+     "t": "El sistema es sobreamortiguado para K =",
+     "ok": "{pt(k1)}"
+    },
+    {
+     "t": "El sistema es subamortiguado para K =",
+     "ok": "{pt(k3)}"
+    }
+   ],
+   "filasDistintas": true,
+   "barajarFilas": true,
+   "barajarValores": true,
+   "explicacion": "**Qué se comprueba:** leer una tabla de polos y asociar cada fila a un comportamiento. Cada fila de `polos` pertenece a un K, en el mismo orden que el vector del `for`.\n\n**Cómo se clasifica una fila (en este orden):** (1) ¿alguna raíz con parte real positiva? **Inestable**: basta una, aunque las demás sean muy negativas (si la parte real fuera exactamente 0, oscilación sostenida). (2) ¿hay un par complejo? **Subamortiguado**: la raíz real que lo acompaña se apaga enseguida y manda el par. (3) Todo real: ¿hay una raíz repetida (parte imaginaria 0 y dos valores iguales)? **Crítico**. (4) Todo real y distinto: **sobreamortiguado**.\n\n**Aquí:** K = {pt(k1)} → raíces reales distintas (sobre); K = {pt(k2)} → raíz doble en −{sb} (crítico); K = {pt(k3)} → par complejo con parte real negativa (sub); K = {pt(k4)} → parte real positiva (inestable).\n\n**Por qué siempre salen en este orden al subir K:** la planta de este test es g(s) = {KG}/(s(s+{a})(s+{b})) (se deduce de la tabla: la suma de las tres raíces es siempre −{S} y su producto es −{KG}·K). Al subir K, los polos de 0 y de −{a} se acercan, chocan en s = −{sb} (K = {pt(k2)}), se hacen complejos y acaban cruzando el eje imaginario en K = {S}·{P}/{KG} = {f(Klim,1)} (criterio de Routh), con oscilación sostenida de ω = √{P} = {wl} rad/s. Resumen: K < {pt(k2)} sobre · K = {pt(k2)} crítico · {pt(k2)} < K < {f(Klim,1)} sub · K > {f(Klim,1)} inestable.\n\n**Trampa:** el K crítico de un examen viene redondeado; en la tabla las dos raíces coinciden solo de forma aproximada. Si hay dos raíces casi iguales y una tercera lejana, es la fila del crítico.",
+   "figuraExp": {
+    "tipo": "lugar",
+    "dominio": "s",
+    "alto": 320,
+    "titulo": "Lugar de las raíces: así se mueven los polos al subir K",
+    "num": [
+     "=KG"
+    ],
+    "den": [
+     1,
+     "=S",
+     "=P",
+     0
+    ],
+    "Kmax": "=Klim*1.8",
+    "marcas": [
+     {
+      "K": "=k1",
+      "txt": "='K='+pt(k1)",
+      "c": "#1f4e9c"
+     },
+     {
+      "K": "=k2",
+      "txt": "='K='+pt(k2)",
+      "c": "#2e8b57"
+     },
+     {
+      "K": "=k3",
+      "txt": "='K='+pt(k3)",
+      "c": "#e67e22"
+     },
+     {
+      "K": "=k4",
+      "txt": "='K='+pt(k4)",
+      "c": "#c0392b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t15-dominantes",
+   "bloque": "2b · Polos dominantes según el comportamiento",
+   "tipo": "completar",
+   "params": {
+    "v": [
+     0,
+     1,
+     2
+    ],
+    "K1": "=sel(v,'20','10','25')",
+    "P1": "=sel(v,'[-5 -2]','[-6 -3]','[-4 -1]')",
+    "f1": "=sel(v,20,25,15)",
+    "K2": "=sel(v,'30','15','40')",
+    "P2": "=sel(v,'[-3 -3]','[-4 -4]','[-2 -2]')",
+    "f2": "=sel(v,25,30,20)",
+    "K3": "=sel(v,'110','60','90')",
+    "P3": "=sel(v,'[-2-5i -2+5i]','[-3-4i -3+4i]','[-1-6i -1+6i]')",
+    "f3": "=sel(v,30,35,28)",
+    "K4": "=sel(v,'230','140','180')",
+    "P4": "=sel(v,'[-8i +8i]','[-6i +6i]','[-7i +7i]')",
+    "f4": "=sel(v,40,45,40)",
+    "K5": "=sel(v,'350','200','300')",
+    "P5": "=sel(v,'[+1-10i +1+10i]','[+2-9i +2+9i]','[+1-8i +1+8i]')",
+    "f5": "=sel(v,60,70,55)"
+   },
+   "pregunta": "Dado el siguiente código de Matlab, que opera sobre un sistema continuo (planta `g` de tercer orden, realimentación unitaria), y la información de más abajo, completa los polos dominantes que faltan en el resultado. Cada fila de `polos` guarda la raíz real rápida (ya escrita) y el par dominante (el que falta).\n```matlab\nfor K=[{K1} {K2} {K3} {K4} {K5}]\n\tM=feedback(K*g,1);\n\t[NumM,DenM]=tfdata(M, 'v');\n\traicesDenM=roots(DenM);\n\tx=x+1;\n\tpolos(x,1:3)=raicesDenM';\nend\n```\nPara una ganancia K = {K1} la respuesta del sistema es sobreamortiguada.\nPara una ganancia K = {K2} la respuesta del sistema es críticamente amortiguada.\nPara una ganancia K = {K3} la respuesta del sistema es subamortiguada.\nPara una ganancia K = {K4} la respuesta del sistema es oscilante con amplitud constante.\nPara una ganancia K = {K5} la respuesta del sistema es no acotada.",
+   "valores": [
+    "{P1}",
+    "{P2}",
+    "{P3}",
+    "{P4}",
+    "{P5}"
+   ],
+   "filas": [
+    {
+     "t": "K = {K1} (sobreamortiguada): polo rápido −{f1} y dominantes",
+     "ok": "{P1}"
+    },
+    {
+     "t": "K = {K2} (críticamente amortiguada): polo rápido −{f2} y dominantes",
+     "ok": "{P2}"
+    },
+    {
+     "t": "K = {K3} (subamortiguada): polo rápido −{f3} y dominantes",
+     "ok": "{P3}"
+    },
+    {
+     "t": "K = {K4} (oscilante con amplitud constante): polo rápido −{f4} y dominantes",
+     "ok": "{P4}"
+    },
+    {
+     "t": "K = {K5} (no acotada): polo rápido −{f5} y dominantes",
+     "ok": "{P5}"
+    }
+   ],
+   "filasDistintas": true,
+   "barajarFilas": true,
+   "barajarValores": false,
+   "explicacion": "**Qué se comprueba:** relacionar el comportamiento con la «huella» de los polos dominantes (los más cercanos al eje imaginario; el polo real rápido, mucho más a la izquierda, no manda).\n\n| Comportamiento | Polos dominantes |\n|---|---|\n| Sobreamortiguada | dos reales **distintos** |\n| Críticamente amortiguada | un real **doble** (dos valores iguales, parte imaginaria 0) |\n| Subamortiguada | par complejo con parte real **negativa** |\n| Oscilante con amplitud constante | par imaginario puro: parte real **0** |\n| No acotada (inestable) | parte real **positiva** |\n\n**Trucos:** (1) el orden de los K sigue el recorrido de los polos al subir la ganancia: reales → doble → complejos → eje imaginario → semiplano derecho. (2) La raíz real rápida crece en módulo con K ({f1}, {f2}, {f3}, {f4}, {f5}): no te ayuda a clasificar y no es un polo dominante. (3) Si dos filas parecen complejas, la de parte real 0 es la oscilación sostenida y la de parte real positiva es la no acotada."
+  },
+  {
    "id": "t3-estable",
    "bloque": "3 · Tabla de planta inestable G(s)=K_G/((s−p)(s+q))",
    "params": {
@@ -226,7 +536,7 @@
     "D": "=sg^2-PQ*(K-1)",
     "rr": "=sqrt(abs(D))",
     "est": "=si(caso>=2,'Sí','No')",
-    "am": "=si(caso<=2,'Sobreamortiguado',si(caso==3,'Críticamente amortiguado','Subamortiguado'))",
+    "am": "=si(caso<=1,'No procede',si(caso==2,'Sobreamortiguado',si(caso==3,'Críticamente amortiguado','Subamortiguado')))",
     "tpmp": "=si(caso==4,'Existen','No procede')"
    },
    "pregunta": "Planta G(s) = {PQ}/((s−{p})(s+{q})) con regulador proporcional K = {K} y realimentación unitaria. Rellena la fila de la tabla.",
@@ -254,7 +564,7 @@
     }
    ],
    "barajarFilas": false,
-   "explicacion": "Ecuación característica: s² + {q-p}s + {f(PQ*(K-1),3)} = 0. Discriminante σ² − pq(K−1) = {f(D,3)} con σ = {sg}. {si(caso==0,'K < 1: polos reales, uno de ellos positivo ('+f(-sg+rr,3)+'): inestable y sin pico.',si(caso==1,'K = 1: polos en '+f(-2*sg,3)+' y 0. El polo en el origen no es estable; los polos son reales distintos y no hay pico.',si(caso==2,'1 < K < K crítica ('+f(Kcr,3)+'): dos polos reales negativos ('+f(-sg-rr,3)+' y '+f(-sg+rr,3)+'): estable, sobreamortiguado, sin pico.',si(caso==3,'K ≈ K crítica ('+f(Kcr,3)+'): polo doble en '+f(-sg,3)+'. Estable, críticamente amortiguado, sin pico (K se ha redondeado a dos decimales).','K > K crítica ('+f(Kcr,3)+'): polos complejos '+f(-sg,3)+' ± j'+f(rr,3)+'. Estable, subamortiguado y con pico.'))))} Ojo: el amortiguamiento solo mira si los polos son reales o complejos; la estabilidad es otra columna."
+   "explicacion": "Ecuación característica: s² + {q-p}s + {f(PQ*(K-1),3)} = 0. Discriminante σ² − pq(K−1) = {f(D,3)} con σ = {sg}. {si(caso==0,'K < 1: polos reales, uno de ellos positivo ('+f(-sg+rr,3)+'): inestable (el amortiguamiento no procede) y sin pico.',si(caso==1,'K = 1: polos en '+f(-2*sg,3)+' y 0. El polo en el origen no es estable (amortiguamiento y picos no proceden).',si(caso==2,'1 < K < K crítica ('+f(Kcr,3)+'): dos polos reales negativos ('+f(-sg-rr,3)+' y '+f(-sg+rr,3)+'): estable, sobreamortiguado, sin pico.',si(caso==3,'K ≈ K crítica ('+f(Kcr,3)+'): polo doble en '+f(-sg,3)+'. Estable, críticamente amortiguado, sin pico (K se ha redondeado a dos decimales).','K > K crítica ('+f(Kcr,3)+'): polos complejos '+f(-sg,3)+' ± j'+f(rr,3)+'. Estable, subamortiguado y con pico.'))))} Regla de la tabla: el amortiguamiento (sobre, crítico, sub) solo se rellena si el sistema es estable; si no lo es, se escribe «No procede». Y tₚ y Mₚ solo existen si es estable y con polos complejos."
   },
   {
    "id": "t3-ts",
@@ -362,6 +672,321 @@
    "explicacion": "Ecuación característica s² + {q-p}s + {f(PQ*(K-1),2)} = 0, con polos −{sg} ± j{f(wd,4)} (σ = (q−p)/2 = {sg}, ω = √({PQ}(K−1) − σ²) = {f(wd,4)}). Mₚ = e^(−πσ/ω) = e^(−π·{sg}/{f(wd,4)}) = {f(100*exp(-pi*sg/wd),2)} %. Es relativo al valor final K/(K−1) = {f(K/(K-1),3)}, no a 1."
   },
   {
+   "id": "t10-fila",
+   "bloque": "3 · Tabla en discreto: planta inestable con un cero",
+   "tipo": "completar",
+   "params": {
+    "dv": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "p1": "=sel(dv,1.05,1.1,1.02,1.08)",
+    "p2": "=sel(dv,0.64,0.5,0.7,0.8)",
+    "c": "=sel(dv,0.88,0.6,0.5,0.9)",
+    "T": "=sel(dv,50,100,20,40)",
+    "a": "=p1+p2",
+    "b": "=p1*p2",
+    "kk0": "=(p1-1)*(1-p2)/(1+c)",
+    "kkc": "=(a+2*c)-2*sqrt(c*c+a*c+b)",
+    "Kc": "=round(kkc/kk0,3)",
+    "Kl": "=((1-b)/c)/kk0",
+    "Ks": "=si(dv==0,12,round(sqrt(Kc*Kl)))",
+    "Ki": "=si(dv==0,176,round(4.5*Kl))",
+    "kk": "=Ks*kk0",
+    "s1": "=a-kk",
+    "P1": "=b+c*kk",
+    "D1": "=s1*s1-4*P1",
+    "r": "=sqrt(P1)",
+    "phi": "=atan2(sqrt(-D1)/2,s1/2)",
+    "kp": "=pi/phi",
+    "ks": "=techo(-pi/ln(r))",
+    "mp": "=100*r^(pi/phi)",
+    "caso": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "K": "=sel(caso,1,Kc,Ks,Ki)",
+    "est": "=sel(caso,'No','Sí','Sí','No')",
+    "am": "=sel(caso,'No procede','Críticamente amortiguado','Subamortiguado','No procede')",
+    "tpmp": "=sel(caso,'No procede','No procede','Existen','No procede')",
+    "kkK": "=K*kk0",
+    "sK": "=a-kkK",
+    "PK": "=b+c*kkK",
+    "DK": "=sK*sK-4*PK",
+    "rK": "=sqrt(abs(PK))"
+   },
+   "pregunta": "Equivalente discreto de una planta, B₀G(z) = K_BG·(z + {pt(c,2)})/((z − {pt(p1,2)})(z − {pt(p2,2)})), con K_BG = {pt(kk0,6)} y T = {T} ms, con regulador proporcional K = {pt(K,3)} y realimentación unitaria. Rellena la fila de la tabla.",
+   "valores": [
+    "Sí",
+    "No",
+    "Sobreamortiguado",
+    "Críticamente amortiguado",
+    "Subamortiguado",
+    "Existen",
+    "No procede"
+   ],
+   "filas": [
+    {
+     "t": "¿Es estable?",
+     "ok": "{est}"
+    },
+    {
+     "t": "Amortiguamiento",
+     "ok": "{am}"
+    },
+    {
+     "t": "tₚ y Mₚ",
+     "ok": "{tpmp}"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** rellenar una fila de la tabla (estable, amortiguamiento, tₚ y Mₚ) a partir de la ecuación característica de lazo cerrado.\n\nEcuación: z² − ({pt(a,3)} − K·K_BG)z + ({pt(b,4)} + {pt(c,2)}·K·K_BG) = z² − {f(sK,4)}z + {f(PK,4)} = 0. Discriminante D = {f(sK,4)}² − 4·{f(PK,4)} = {f(DK,4)}. {si(caso==0,'K = 1: hay un polo exactamente en z = 1 (el otro, en '+f(sK-1,3)+'). Un polo en el círculo unidad no se apaga: NO es estable, así que el amortiguamiento no procede (y tampoco tₛ, tₚ ni Mₚ).',si(caso==1,'K es el valor crítico (K_c = '+f(kkc/kk0,4)+', redondeado): D ≈ 0, polo doble real en z ≈ '+f(sK/2,3)+', con parte imaginaria 0. Está DENTRO del círculo: es estable y críticamente amortiguado. Sin oscilación no hay pico: tₚ y Mₚ no proceden.',si(caso==2,'D < 0: par complejo de módulo √'+f(PK,4)+' = '+f(rK,3)+' < 1, dentro del círculo: estable, subamortiguado, con pico (tₚ y Mₚ existen).','D < 0: par complejo de módulo √'+f(PK,4)+' = '+f(rK,3)+' > 1, FUERA del círculo: inestable. Si no es estable, el amortiguamiento no procede, ni tₛ, tₚ o Mₚ.')))}\n\n**Reglas de la tabla:** (1) estable ⇔ todos los polos con |p| < 1 (en s, parte real < 0). (2) El amortiguamiento solo se rellena si es estable: reales distintos → sobre; polo doble (D = 0, parte imaginaria 0) → crítico; par complejo → sub. Si no es estable: «No procede». (3) tₚ y Mₚ solo existen si es estable **y** complejo. **Pista:** estable en el rango 1 < K < {f(Kl,2)}; el límite inferior viene del polo en z = 1 y el superior de |p|² = {pt(b,4)} + {pt(c,2)}·K·K_BG = 1.",
+   "figuraExp": {
+    "tipo": "lugar",
+    "dominio": "z",
+    "alto": 340,
+    "titulo": "Lugar de las raíces (plano z): dentro del círculo, estable",
+    "num": [
+     "=kk0",
+     "=kk0*c"
+    ],
+    "den": [
+     1,
+     "=-a",
+     "=b"
+    ],
+    "Kmax": "=Kl*5",
+    "marcas": [
+     {
+      "K": 1,
+      "txt": "K=1",
+      "c": "#1f4e9c"
+     },
+     {
+      "K": "=Kc",
+      "txt": "='K='+pt(Kc,2)",
+      "c": "#2e8b57"
+     },
+     {
+      "K": "=Ks",
+      "txt": "='K='+pt(Ks)",
+      "c": "#e67e22"
+     },
+     {
+      "K": "=Ki",
+      "txt": "='K='+pt(Ki)",
+      "c": "#c0392b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t10-kbg",
+   "bloque": "3 · Tabla en discreto: planta inestable con un cero",
+   "tipo": "numerica",
+   "params": {
+    "dv": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "p1": "=sel(dv,1.05,1.1,1.02,1.08)",
+    "p2": "=sel(dv,0.64,0.5,0.7,0.8)",
+    "c": "=sel(dv,0.88,0.6,0.5,0.9)",
+    "T": "=sel(dv,50,100,20,40)",
+    "a": "=p1+p2",
+    "b": "=p1*p2",
+    "kk0": "=(p1-1)*(1-p2)/(1+c)",
+    "kkc": "=(a+2*c)-2*sqrt(c*c+a*c+b)",
+    "Kc": "=round(kkc/kk0,3)",
+    "Kl": "=((1-b)/c)/kk0",
+    "Ks": "=si(dv==0,12,round(sqrt(Kc*Kl)))",
+    "Ki": "=si(dv==0,176,round(4.5*Kl))",
+    "kk": "=Ks*kk0",
+    "s1": "=a-kk",
+    "P1": "=b+c*kk",
+    "D1": "=s1*s1-4*P1",
+    "r": "=sqrt(P1)",
+    "phi": "=atan2(sqrt(-D1)/2,s1/2)",
+    "kp": "=pi/phi",
+    "ks": "=techo(-pi/ln(r))",
+    "mp": "=100*r^(pi/phi)",
+    "za": "=a-kk0-1"
+   },
+   "pregunta": "Equivalente discreto de una planta, B₀G(z) = K_BG·(z + {pt(c,2)})/((z − {pt(p1,2)})(z − {pt(p2,2)})), con periodo de muestreo T = {T} ms, regulador proporcional K y realimentación unitaria. En la tabla de la prueba, para K = 1 los polos de lazo cerrado son {f(za,2)} y 1. ¿Cuánto vale K_BG?",
+   "respuesta": "kk0",
+   "tolerancia": 0.05,
+   "unidad": "",
+   "explicacion": "Un polo de lazo cerrado en z = 1 significa que la ecuación característica se anula en z = 1. La ecuación es (z − {pt(p1,2)})(z − {pt(p2,2)}) + K·K_BG·(z + {pt(c,2)}) = 0; en z = 1: (1 − {pt(p1,2)})(1 − {pt(p2,2)}) + K_BG·(1 + {pt(c,2)}) = 0 (con K = 1). Despejando: K_BG = ({pt(p1,2)} − 1)(1 − {pt(p2,2)})/(1 + {pt(c,2)}) = {f(kk0,5)}. Comprobación con el otro polo: la suma de los polos es {pt(a,3)} − K_BG = {f(a-kk0,4)}, y 1 + {f(za,2)} = {f(1+za,2)}. Coincide salvo el redondeo de la tabla. Es el mismo truco que en la planta continua de la sección 3: un polo en el límite de estabilidad (s = 0 allí, z = 1 aquí) da la ganancia de la planta."
+  },
+  {
+   "id": "t10-fase",
+   "bloque": "3 · Tabla en discreto: planta inestable con un cero",
+   "tipo": "numerica",
+   "params": {
+    "dv": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "p1": "=sel(dv,1.05,1.1,1.02,1.08)",
+    "p2": "=sel(dv,0.64,0.5,0.7,0.8)",
+    "c": "=sel(dv,0.88,0.6,0.5,0.9)",
+    "T": "=sel(dv,50,100,20,40)",
+    "a": "=p1+p2",
+    "b": "=p1*p2",
+    "kk0": "=(p1-1)*(1-p2)/(1+c)",
+    "kkc": "=(a+2*c)-2*sqrt(c*c+a*c+b)",
+    "Kc": "=round(kkc/kk0,3)",
+    "Kl": "=((1-b)/c)/kk0",
+    "Ks": "=si(dv==0,12,round(sqrt(Kc*Kl)))",
+    "Ki": "=si(dv==0,176,round(4.5*Kl))",
+    "kk": "=Ks*kk0",
+    "s1": "=a-kk",
+    "P1": "=b+c*kk",
+    "D1": "=s1*s1-4*P1",
+    "r": "=sqrt(P1)",
+    "phi": "=atan2(sqrt(-D1)/2,s1/2)",
+    "kp": "=pi/phi",
+    "ks": "=techo(-pi/ln(r))",
+    "mp": "=100*r^(pi/phi)",
+    "kpr": "=round(kp)"
+   },
+   "restricciones": [
+    "kpr>=2"
+   ],
+   "pregunta": "Equivalente discreto de una planta con T = {T} ms. Con cierto K, los polos de lazo cerrado son complejos z = {f(r,2)}·e^(±jφ), y la tabla da tₚ = {kpr*T} ms. Se asumen válidas las ecuaciones de los sistemas canónicos. ¿Cuánto vale φ (rad)?",
+   "respuesta": "pi/kpr",
+   "tolerancia": 0.04,
+   "unidad": "rad",
+   "explicacion": "En discreto el pico llega en k_p = π/φ muestras, y t_p = k_p·T. Se conoce t_p = {kpr*T} ms y T = {T} ms: k_p = {kpr*T}/{T} = {kpr} muestras, luego φ = π/k_p = π/{kpr} = {f(pi/kpr,3)} rad. Si en cambio calculas φ directamente con los polos exactos de la ecuación característica sale {f(phi,3)} rad (k_p real = {f(kp,2)}): la diferencia es porque t_p, medido en muestras, es un número entero (el pico real cae en la muestra {kpr}), y por eso la tabla redondea. Con φ ya en la mano, el polo se escribe {f(r,2)}·e^(±j{f(pi/kpr,2)})."
+  },
+  {
+   "id": "t10-ts",
+   "bloque": "3 · Tabla en discreto: planta inestable con un cero",
+   "tipo": "numerica",
+   "params": {
+    "dv": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "p1": "=sel(dv,1.05,1.1,1.02,1.08)",
+    "p2": "=sel(dv,0.64,0.5,0.7,0.8)",
+    "c": "=sel(dv,0.88,0.6,0.5,0.9)",
+    "T": "=sel(dv,50,100,20,40)",
+    "a": "=p1+p2",
+    "b": "=p1*p2",
+    "kk0": "=(p1-1)*(1-p2)/(1+c)",
+    "kkc": "=(a+2*c)-2*sqrt(c*c+a*c+b)",
+    "Kc": "=round(kkc/kk0,3)",
+    "Kl": "=((1-b)/c)/kk0",
+    "Ks": "=si(dv==0,12,round(sqrt(Kc*Kl)))",
+    "Ki": "=si(dv==0,176,round(4.5*Kl))",
+    "kk": "=Ks*kk0",
+    "s1": "=a-kk",
+    "P1": "=b+c*kk",
+    "D1": "=s1*s1-4*P1",
+    "r": "=sqrt(P1)",
+    "phi": "=atan2(sqrt(-D1)/2,s1/2)",
+    "kp": "=pi/phi",
+    "ks": "=techo(-pi/ln(r))",
+    "mp": "=100*r^(pi/phi)"
+   },
+   "pregunta": "Equivalente discreto de una planta, B₀G(z) = K_BG·(z + {pt(c,2)})/((z − {pt(p1,2)})(z − {pt(p2,2)})), con K_BG = {pt(kk0,6)} y T = {T} ms, con regulador proporcional K = {Ks} y realimentación unitaria. Usa el criterio |ln 0,05| ≈ π. ¿Cuánto vale el tiempo de establecimiento tₛ (en ms)?",
+   "respuesta": "ks*T",
+   "tolerancia": 0.05,
+   "unidad": "ms",
+   "explicacion": "Ecuación característica: z² − {f(s1,4)}z + {f(P1,4)} = 0, con raíces complejas de módulo |p| = √{f(P1,4)} = {f(r,4)} < 1 (estable). Los dos polos tienen el mismo módulo, así que ambos son dominantes. Muestras hasta entrar en la banda del 5 %: k_s = ⌈−π/ln|p|⌉ = ⌈−π/ln {f(r,4)}⌉ = ⌈{f(-pi/ln(r),2)}⌉ = {ks}. Y t_s = k_s·T = {ks}·{T} = {ks*T} ms."
+  },
+  {
+   "id": "t10-tscrit",
+   "bloque": "3 · Tabla en discreto: planta inestable con un cero",
+   "tipo": "numerica",
+   "params": {
+    "dv": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "p1": "=sel(dv,1.05,1.1,1.02,1.08)",
+    "p2": "=sel(dv,0.64,0.5,0.7,0.8)",
+    "c": "=sel(dv,0.88,0.6,0.5,0.9)",
+    "T": "=sel(dv,50,100,20,40)",
+    "a": "=p1+p2",
+    "b": "=p1*p2",
+    "kk0": "=(p1-1)*(1-p2)/(1+c)",
+    "kkc": "=(a+2*c)-2*sqrt(c*c+a*c+b)",
+    "Kc": "=round(kkc/kk0,3)",
+    "Kl": "=((1-b)/c)/kk0",
+    "Ks": "=si(dv==0,12,round(sqrt(Kc*Kl)))",
+    "Ki": "=si(dv==0,176,round(4.5*Kl))",
+    "kk": "=Ks*kk0",
+    "s1": "=a-kk",
+    "P1": "=b+c*kk",
+    "D1": "=s1*s1-4*P1",
+    "r": "=sqrt(P1)",
+    "phi": "=atan2(sqrt(-D1)/2,s1/2)",
+    "kp": "=pi/phi",
+    "ks": "=techo(-pi/ln(r))",
+    "mp": "=100*r^(pi/phi)",
+    "kkC": "=Kc*kk0",
+    "pC": "=(a-kkC)/2",
+    "tsC": "=5/(-ln(pC))*T"
+   },
+   "pregunta": "Equivalente discreto de una planta, B₀G(z) = K_BG·(z + {pt(c,2)})/((z − {pt(p1,2)})(z − {pt(p2,2)})), con K_BG = {pt(kk0,6)} y T = {T} ms, regulador proporcional K = {pt(Kc,3)} y realimentación unitaria. Con ese K el lazo cerrado tiene un polo real doble. Estima el tiempo de establecimiento tₛ (en ms). Pista: con polo doble la respuesta es 1 − (1+x)·e^(−x), con x = k·(−ln|p|).",
+   "respuesta": "tsC",
+   "tolerancia": 0.06,
+   "unidad": "ms",
+   "explicacion": "**Qué se comprueba:** que sepas que la fórmula de tₛ del caso subamortiguado (π/|ln|p||) **no** sirve con polo doble. Ecuación: z² − {f(a-kkC,4)}z + … = 0, polo doble en p = {f(pC,4)}, |ln p| = {f(-ln(pC),4)}.\n\nCon polo doble la salida es 1 − (1+x)e^(−x). Entra en la banda del 5 % cuando (1+x)e^(−x) = 0,05, es decir x − ln(1+x) = |ln 0,05| ≈ π, y eso da x ≈ 4,9 (con 0,05 exacto, 4,74): **unas 5 constantes de tiempo** (no 3). Muestras: k ≈ 5/{f(-ln(pC),4)} = {f(5/(-ln(pC)),1)} ⇒ tₛ ≈ {f(tsC,0)} ms. En continuo es lo mismo: tₛ ≈ 5/σ. **Trampa:** usar π/|ln|p|| da {f(pi/(-ln(pC))*T,0)} ms, demasiado corto."
+  },
+  {
+   "id": "t10-mp",
+   "bloque": "3 · Tabla en discreto: planta inestable con un cero",
+   "tipo": "numerica",
+   "params": {
+    "dv": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "p1": "=sel(dv,1.05,1.1,1.02,1.08)",
+    "p2": "=sel(dv,0.64,0.5,0.7,0.8)",
+    "c": "=sel(dv,0.88,0.6,0.5,0.9)",
+    "T": "=sel(dv,50,100,20,40)",
+    "a": "=p1+p2",
+    "b": "=p1*p2",
+    "kk0": "=(p1-1)*(1-p2)/(1+c)",
+    "kkc": "=(a+2*c)-2*sqrt(c*c+a*c+b)",
+    "Kc": "=round(kkc/kk0,3)",
+    "Kl": "=((1-b)/c)/kk0",
+    "Ks": "=si(dv==0,12,round(sqrt(Kc*Kl)))",
+    "Ki": "=si(dv==0,176,round(4.5*Kl))",
+    "kk": "=Ks*kk0",
+    "s1": "=a-kk",
+    "P1": "=b+c*kk",
+    "D1": "=s1*s1-4*P1",
+    "r": "=sqrt(P1)",
+    "phi": "=atan2(sqrt(-D1)/2,s1/2)",
+    "kp": "=pi/phi",
+    "ks": "=techo(-pi/ln(r))",
+    "mp": "=100*r^(pi/phi)"
+   },
+   "pregunta": "Equivalente discreto de una planta, B₀G(z) = K_BG·(z + {pt(c,2)})/((z − {pt(p1,2)})(z − {pt(p2,2)})), con K_BG = {pt(kk0,6)} y T = {T} ms, con regulador proporcional K = {Ks} y realimentación unitaria. ¿Cuánto vale el máximo sobreimpulso Mₚ (en %)? Usa Mₚ = |p|^(π/φ).",
+   "respuesta": "mp",
+   "tolerancia": 0.04,
+   "unidad": "%",
+   "explicacion": "Ecuación característica: z² − {f(s1,4)}z + {f(P1,4)} = 0. Polos: {f(s1/2,4)} ± j{f(sqrt(-D1)/2,4)}. Módulo |p| = {f(r,4)}; fase φ = atan({f(sqrt(-D1)/2,4)}/{f(s1/2,4)}) = {f(phi,4)} rad. Muestras hasta el pico: k_p = π/φ = {f(kp,3)}. El sobreimpulso es lo que ha decaído la envolvente |p|^k hasta k_p: Mₚ = |p|^(π/φ) = {f(r,4)}^{f(kp,3)} = {f(mp,2)} %."
+  },
+  {
    "id": "t4-feedback",
    "bloque": "4 · Comandos de Matlab (Control System Toolbox)",
    "params": {
@@ -414,6 +1039,233 @@
     }
    ],
    "explicacion": "feedback(sys1,sys2) cierra el lazo con sys1 en la cadena directa y sys2 en la rama de realimentación (por defecto con realimentación negativa). El regulador F va en serie con la planta, dentro de la cadena directa: F·g. El sensor H va en la rama de retorno: segundo argumento. Así M = F·G/(1 + F·G·H). El resultado es la FdeT de lazo cerrado, no hay que multiplicarla por nada más."
+  },
+  {
+   "id": "t6-emparejar",
+   "bloque": "4 · Comandos de Matlab (Control System Toolbox)",
+   "tipo": "completar",
+   "params": {
+    "par": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "sa": "=si(par==0,'0.2',si(par==1,'0.3',si(par==2,'0.1','0.2')))",
+    "sb": "=si(par==0,'0.6',si(par==1,'0.5',si(par==2,'0.4','0.5')))",
+    "ssum": "=si(par==0,'0.8',si(par==1,'0.8',si(par==2,'0.5','0.7')))",
+    "sprod": "=si(par==0,'0.12',si(par==1,'0.15',si(par==2,'0.04','0.1')))",
+    "Tms": [
+     10,
+     40,
+     100
+    ],
+    "Tt": "=si(Tms==10,'0.01',si(Tms==40,'0.04','0.1'))"
+   },
+   "pregunta": "Empareja cada función de transferencia con el comando de Matlab (Control System Toolbox) que la define, suponiendo un periodo de muestreo de {Tms} ms.",
+   "valores": [
+    "tf([3],[{sa} {sb}],{Tt})",
+    "zpk([{sa} {sb}],[],3,{Tt})",
+    "zpk([],[-{sa} {sb}],3,{Tt})"
+   ],
+   "filas": [
+    {
+     "t": "X₁(z) = 3 / ((z − {sa})(z − {sb}))",
+     "ok": "zpk([],[{sa} {sb}],3,{Tt})"
+    },
+    {
+     "t": "X₂(z) = 3 / ((z + {sa})(z + {sb}))",
+     "ok": "tf(3,[1 {ssum} {sprod}],{Tt})"
+    }
+   ],
+   "filasDistintas": true,
+   "barajarValores": true,
+   "explicacion": "zpk(ceros, polos, ganancia, T) recibe los polos tal cual: X₁ tiene polos en +{sa} y +{sb}. Para X₂ los polos están en −{sa} y −{sb}; con tf se escriben los coeficientes del denominador: (z+{sa})(z+{sb}) = z² + {ssum}z + {sprod}, por eso tf(3,[1 {ssum} {sprod}],{Tt}). OJO: tf([3],[{sa} {sb}],T) es 3/({sa}z + {sb}): un solo polo, no dos; y poner los polos dentro de tf es el error típico. El cuarto argumento es el periodo de muestreo en segundos ({Tt}); sin él, el sistema sería continuo."
+  },
+  {
+   "id": "t9-zpk-polos",
+   "bloque": "4 · Comandos de Matlab (Control System Toolbox)",
+   "params": {
+    "que": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "kg": [
+     0.02,
+     0.05,
+     0.5
+    ],
+    "tau": [
+     0.4,
+     0.2,
+     2
+    ],
+    "X": "=sel(que,'G','BG','F','CA','c')",
+    "Y1": "=sel((que+1)%5,'G','BG','F','CA','c')",
+    "Y2": "=sel((que+3)%5,'G','BG','F','CA','c')",
+    "desc": "=sel(que,'la Planta (el sistema continuo G)','el equivalente discreto de la planta (BG)','el regulador (F)','la cadena abierta (CA)','el sistema realimentado (c)')"
+   },
+   "pregunta": "Dada la siguiente planta, G(s) = {kg}/({tau}s+1), y el siguiente script de Matlab:\n```matlab\n%Inicio del script\nG=tf(NUMG,DENG)\nF=tf(NUMF,[1 -1],T)\nBG=c2d(G,T)\nCA=series(F,BG)\nc=feedback(CA,1)\n```\nDetermina cuál es la única opción válida para obtener los polos de {desc}, de entre las siguientes propuestas:",
+   "elegir": {
+    "mal": 3
+   },
+   "opciones": [
+    {
+     "t": "zpk({X})",
+     "ok": "1"
+    },
+    {
+     "t": "zpk(NUMG,DENG)",
+     "ok": "0"
+    },
+    {
+     "t": "zpk(NUMG)",
+     "ok": "0"
+    },
+    {
+     "t": "zpk(DENG)",
+     "ok": "0"
+    },
+    {
+     "t": "zpk({Y1})",
+     "ok": "0"
+    },
+    {
+     "t": "zpk({Y2})",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** (1) saber qué variable del script es cada sistema y (2) conocer las dos formas de `zpk`.\n\n**Quién es quién** (el diagrama resalta el sistema por el que se pregunta): `G` es la planta continua; `BG = c2d(G,T)` su equivalente discreto; `F` el regulador; `CA = series(F,BG)` la cadena abierta; `c = feedback(CA,1)` el lazo cerrado. Aquí se piden los polos de {desc}, la variable `{X}`.\n\n**Las dos formas de `zpk`:** `zpk(ceros, polos, ganancia[, T])` **construye** un modelo con datos que ya tienes; `zpk(sistema)` **convierte** un modelo existente a forma factorizada, donde se leen ceros, polos y ganancia. Como `{X}` ya es un modelo: `zpk({X})`.\n\n**Por qué fallan las demás:** `zpk(NUMG,DENG)` usa el constructor con **coeficientes de polinomio** (no son ceros ni polos) y le falta la ganancia; `zpk(NUMG)` o `zpk(DENG)` reciben un número o un vector y crean un modelo de ganancia estática (sin polos); `zpk({Y1})` y `zpk({Y2})` son válidas, pero dan los polos de **otro** sistema del script.\n\n**Trucos:** si quieres los polos como números, `pole({X})` o `[z,p,k]=zpkdata({X},'v')`. Los polos de un sistema discreto (BG, CA, c) están en z; los de G, en s.",
+   "figura": {
+    "tipo": "script",
+    "alto": 300
+   },
+   "figuraExp": {
+    "tipo": "script",
+    "alto": 300,
+    "resalta": "=X"
+   }
+  },
+  {
+   "id": "t11-zpk-k",
+   "bloque": "4 · Comandos de Matlab (Control System Toolbox)",
+   "params": {
+    "p1": [
+     0.9,
+     0.8,
+     0.7,
+     0.6
+    ],
+    "p2": [
+     0.1,
+     0.2,
+     0.3,
+     0.4
+    ],
+    "z0": [
+     -0.5,
+     -0.2,
+     -0.8,
+     0.5,
+     0.4
+    ],
+    "T": [
+     20,
+     40,
+     50,
+     100,
+     200
+    ],
+    "k": "=(1-p1)*(1-p2)/(1-z0)",
+    "kb": "=(1-p1)*(1-p2)",
+    "G1b": "=kb*(1-z0)/((1-p1)*(1-p2))"
+   },
+   "restricciones": [
+    "p1>p2",
+    "abs(k*1000-round(k*1000))<1e-9",
+    "abs(k-kb)>0.004"
+   ],
+   "elegir": {
+    "mal": 3
+   },
+   "pregunta": "Elige el comando de Matlab que permite definir la función de transferencia en Z del equivalente discreto de una planta con dos polos reales en z = {p1} y z = {p2}, un cero en z = {z0}, ganancia estática unitaria y periodo de muestreo de {T} ms.",
+   "opciones": [
+    {
+     "t": "bg=zpk({pt(z0,2)},[{pt(p2)} {pt(p1)}],{pt(k,4)},{pt(T/1000)})",
+     "ok": "1"
+    },
+    {
+     "t": "bg=zpk({pt(z0,2)},[{pt(p2)} {pt(p1)}],{pt(kb,4)},{pt(T/1000)})",
+     "ok": "0"
+    },
+    {
+     "t": "bg=zpk([{pt(z0,2)}],[{pt(p2)} {pt(p1)}],{pt(T/1000)})",
+     "ok": "0"
+    },
+    {
+     "t": "bg=zpk({pt(-z0,2)},[{pt(p2)} {pt(p1)}],{pt(k,4)},{pt(T/1000)})",
+     "ok": "0"
+    },
+    {
+     "t": "bg=zpk({pt(z0,2)},[{pt(p2)} {pt(p1)}],{pt(k,4)},{T})",
+     "ok": "0"
+    },
+    {
+     "t": "Faltan datos",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "En `zpk(ceros, polos, ganancia, T)` la ganancia NO es la ganancia estática: es el factor que multiplica a la forma factorizada, G(z) = k·(z − z₀)/((z − p₁)(z − p₂)). La ganancia estática es lo que vale G en z = 1 (el equivalente de s = 0): G(1) = k·(1 − z₀)/((1 − p₁)(1 − p₂)). Imponer G(1) = 1 da k = (1 − p₁)(1 − p₂)/(1 − z₀) = {f(1-p1,2)}·{f(1-p2,2)}/{f(1-z0,2)} = {f(k,4)}. Trampa habitual: poner k = (1 − p₁)(1 − p₂) = {f(kb,4)}, que olvida el factor del cero y da G(1) = {f(kb*(1-z0)/((1-p1)*(1-p2)),3)}. Otras trampas: dejar la ganancia fuera (entonces Matlab toma el periodo como ganancia y el modelo sale continuo), cambiar el signo del cero, o dar T en milisegundos (el cuarto argumento va en segundos: {pt(T/1000)}). «Faltan datos» no es cierto: la ganancia estática unitaria es el dato que permite calcular k. El orden de los polos dentro de los corchetes da igual."
+  },
+  {
+   "id": "t17-lazo-cerrado",
+   "bloque": "4b · Lazo abierto o lazo cerrado en el enunciado",
+   "params": {
+    "p1": [
+     0.9,
+     0.8,
+     0.7,
+     0.6,
+     0.85
+    ],
+    "p2": [
+     0.1,
+     0.2,
+     0.3,
+     0.4
+    ],
+    "kM": "=(1-p1)*(1-p2)",
+    "S": "=p1+p2",
+    "P": "=p1*p2",
+    "D2": "=S*S-4*(P+kM)",
+    "D3": "=S*S-4*(P+2*kM)"
+   },
+   "restricciones": [
+    "p1>p2+0.2"
+   ],
+   "pregunta": "Sea un sistema discreto de control realimentado unitariamente (H(z) = 1), con regulador proporcional (F(z) = K), modelado con una función de transferencia discreta canónica M(z) con dos polos reales en z = {p1} y z = {p2} y ganancia significativa unitaria. Elige la opción correcta en relación con los polos del sistema:",
+   "opciones": [
+    {
+     "t": "Los polos del sistema son z = {f(p1,3)} y z = {f(p2,3)}",
+     "ok": "1"
+    },
+    {
+     "t": "Faltan datos para conocer los polos del sistema",
+     "ok": "0"
+    },
+    {
+     "t": "{si(D2>=0,'Los polos del sistema son z = '+f((S-sqrt(D2))/2,3)+' y z = '+f((S+sqrt(D2))/2,3),'Los polos del sistema son z = '+f(S/2,3)+'±'+f(sqrt(-D2)/2,3)+'j')}",
+     "ok": "0"
+    },
+    {
+     "t": "{si(D3>=0,'Los polos del sistema son z = '+f((S-sqrt(D3))/2,3)+' y z = '+f((S+sqrt(D3))/2,3),'Los polos del sistema son z = '+f(S/2,3)+'±'+f(sqrt(-D3)/2,3)+'j')}",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** distinguir si la función de transferencia que te dan es de **lazo abierto** (planta) o de **lazo cerrado** (el sistema ya realimentado).\n\nAquí el enunciado dice que el sistema realimentado está *modelado con M(z)*: M(z) **ya es** el lazo cerrado, así que sus polos son las raíces de su denominador, z = {f(p1,3)} y z = {f(p2,3)}, y no hay que cerrar el lazo otra vez ni conocer K.\n\n**Trampa:** volver a realimentar, 1 + M(z) = 0, da z² − {f(S,2)}z + {f(P+kM,4)} = 0, que son las otras opciones numéricas: eso solo se haría si M(z) fuera la planta B₀G(z) y K fuese un dato.\n\n**Pistas del enunciado:** «sistema realimentado modelado con M(z)» ⇒ M es lazo cerrado; «planta B₀G(z) con regulador K» ⇒ lazo abierto, y los polos de lazo cerrado salen de 1 + K·B₀G(z) = 0."
   },
   {
    "id": "t5-conjugados",
@@ -475,46 +1327,217 @@
    "explicacion": "Hay un polo dominante cuando el otro es varias veces más rápido (regla práctica: relación de 5 a 10 veces o más). Aquí {b}/{a} = {f(b/a,2)}. {si(b/a>=6,'El polo en −'+b+' se extingue enseguida y el que manda es −'+a+'; se elimina el rápido, reajustando la ganancia para no cambiar el valor final.','Con esta relación los dos modos duran lo mismo y simplificar da un resultado muy distinto del real.')} Se conserva siempre el polo lento (el más cercano al eje imaginario)."
   },
   {
-   "id": "t6-emparejar",
-   "bloque": "4 · Comandos de Matlab (Control System Toolbox)",
-   "tipo": "completar",
+   "id": "t12-dom-z",
+   "bloque": "5 · Simplificar el orden de un sistema",
    "params": {
-    "par": [
-     0,
-     1,
-     2,
-     3
+    "pa": [
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
     ],
-    "sa": "=si(par==0,'0.2',si(par==1,'0.3',si(par==2,'0.1','0.2')))",
-    "sb": "=si(par==0,'0.6',si(par==1,'0.5',si(par==2,'0.4','0.5')))",
-    "ssum": "=si(par==0,'0.8',si(par==1,'0.8',si(par==2,'0.5','0.7')))",
-    "sprod": "=si(par==0,'0.12',si(par==1,'0.15',si(par==2,'0.04','0.1')))",
-    "Tms": [
-     10,
-     40,
-     100
+    "pb": [
+     -0.95,
+     -0.9,
+     -0.85,
+     -0.8,
+     -0.75,
+     -0.65,
+     -0.55,
+     -0.4
     ],
-    "Tt": "=si(Tms==10,'0.01',si(Tms==40,'0.04','0.1'))"
+    "pc": [
+     0.1,
+     0.2,
+     0.3,
+     -0.1,
+     -0.2
+    ]
    },
-   "pregunta": "Empareja cada función de transferencia con el comando de Matlab (Control System Toolbox) que la define, suponiendo un periodo de muestreo de {Tms} ms.",
-   "valores": [
-    "tf([3],[{sa} {sb}],{Tt})",
-    "zpk([{sa} {sb}],[],3,{Tt})",
-    "zpk([],[-{sa} {sb}],3,{Tt})"
+   "restricciones": [
+    "abs(abs(pa)-abs(pb))>0.04"
    ],
-   "filas": [
+   "pregunta": "Un sistema de control discreto estable tiene polos de lazo cerrado reales en z = {pa}, z = {pb} y z = {pc}. ¿Cuál es el polo dominante?",
+   "opciones": [
     {
-     "t": "X₁(z) = 3 / ((z − {sa})(z − {sb}))",
-     "ok": "zpk([],[{sa} {sb}],3,{Tt})"
+     "t": "z = {pa}",
+     "ok": "abs(pa)>abs(pb)"
     },
     {
-     "t": "X₂(z) = 3 / ((z + {sa})(z + {sb}))",
-     "ok": "tf(3,[1 {ssum} {sprod}],{Tt})"
+     "t": "z = {pb}",
+     "ok": "abs(pb)>abs(pa)"
+    },
+    {
+     "t": "z = {pc}",
+     "ok": "0"
+    },
+    {
+     "t": "Ninguno: los tres pesan igual en la respuesta",
+     "ok": "0"
     }
    ],
-   "filasDistintas": true,
-   "barajarValores": true,
-   "explicacion": "zpk(ceros, polos, ganancia, T) recibe los polos tal cual: X₁ tiene polos en +{sa} y +{sb}. Para X₂ los polos están en −{sa} y −{sb}; con tf se escriben los coeficientes del denominador: (z+{sa})(z+{sb}) = z² + {ssum}z + {sprod}, por eso tf(3,[1 {ssum} {sprod}],{Tt}). OJO: tf([3],[{sa} {sb}],T) es 3/({sa}z + {sb}): un solo polo, no dos; y poner los polos dentro de tf es el error típico. El cuarto argumento es el periodo de muestreo en segundos ({Tt}); sin él, el sistema sería continuo."
+   "explicacion": "En el plano z manda el módulo, no el signo ni el valor. Cada polo aporta a la respuesta un modo p^k, que se apaga a ritmo |p|^k; el más lento es el que tiene mayor módulo (el más cercano al círculo unidad). Muestras para entrar en la banda del 5 %: k = −π/ln|p| → {f(-pi/ln(abs(pa)),1)} muestras para {pa}, {f(-pi/ln(abs(pb)),1)} para {pb} y {f(-pi/ln(abs(pc)),1)} para {pc}. Domina z = {si(abs(pa)>abs(pb),f(pa,2),f(pb,2))}. Trampa: elegir «el mayor» sin mirar el módulo. Un polo negativo pesa igual que su opuesto positivo: lo único que hace el signo es que el modo alterne de signo en cada muestra."
+  },
+  {
+   "id": "t13-simpl-z",
+   "bloque": "5 · Simplificar el orden de un sistema",
+   "params": {
+    "p1": [
+     0.95,
+     0.9,
+     0.8,
+     0.7,
+     0.6
+    ],
+    "p2": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     -0.1,
+     -0.3,
+     -0.5
+    ],
+    "k1": "=-pi/ln(p1)",
+    "k2": "=-pi/ln(abs(p2))",
+    "rt": "=k1/k2"
+   },
+   "restricciones": [
+    "abs(p2)<p1",
+    "abs(rt-5)>0.8"
+   ],
+   "pregunta": "Sistema discreto estable de orden 2 con dos polos reales de lazo cerrado en z = {p1} y z = {p2}. ¿Es razonable aproximarlo por un sistema de orden 1?",
+   "opciones": [
+    {
+     "t": "Sí: se conserva el polo en z = {p1} y se reajusta la ganancia para mantener el valor final",
+     "ok": "rt>=5"
+    },
+    {
+     "t": "No: los dos polos son comparables y ambos influyen en la respuesta",
+     "ok": "rt<5"
+    },
+    {
+     "t": "Sí, siempre que el sistema sea estable",
+     "ok": "0"
+    },
+    {
+     "t": "No: en discreto no hay criterio de polo dominante, solo en continuo",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "El criterio es el mismo que en continuo, solo que medido con la velocidad a la que se apaga cada modo. Muestras para entrar en la banda del 5 %: k = −π/ln|p| → {f(k1,1)} muestras para z = {p1} y {f(k2,1)} para z = {p2}. Relación: {f(k1,1)}/{f(k2,1)} = {f(rt,1)} (equivale a ln|p₂|/ln|p₁|; es el cociente que en continuo es |σ₂|/|σ₁|, porque |p| = e^(σT)). {si(rt>=5,'Es mayor que 5: el modo de '+f(p2,2)+' desaparece enseguida y manda '+f(p1,2)+'. Se elimina el rápido y se reajusta la ganancia para que el valor final M(1) no cambie.','Es menor que 5: los dos modos duran un tiempo comparable y quitar uno cambia mucho la respuesta (tₛ, sobreimpulso).')} Comprueba siempre con M(1), que en z es el equivalente de M(0)."
+  },
+  {
+   "id": "t14-polo-neg",
+   "bloque": "5 · Simplificar el orden de un sistema",
+   "params": {
+    "p": [
+     -0.5,
+     -0.6,
+     -0.7,
+     -0.8,
+     -0.9
+    ]
+   },
+   "pregunta": "Un sistema discreto estable tiene un polo real en z = {p} (su respuesta incluye el modo p^k). ¿Cómo es ese modo en la respuesta al escalón?",
+   "opciones": [
+    {
+     "t": "Alterna de signo en cada muestra y se apaga con envolvente {f(abs(p),2)}^k",
+     "ok": "1"
+    },
+    {
+     "t": "Es monótono: se acerca al valor final sin oscilar",
+     "ok": "0"
+    },
+    {
+     "t": "Es inestable, porque el polo es negativo",
+     "ok": "0"
+    },
+    {
+     "t": "Se apaga como si el polo estuviera en z = {f(abs(p),2)} pero solo en las muestras pares",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "El modo es p^k = ({p})^k: elevar un número negativo a k da signos alternos (+, −, +, −…), y el módulo {f(abs(p),2)}^k baja a ritmo constante. Es estable (|p| < 1), oscila muestra a muestra y se apaga con la misma rapidez que un polo en z = {f(abs(p),2)}. No tiene equivalente real en el plano s: z = e^(sT) es siempre positivo si s es real, así que un z negativo viene de s = (ln|z| ± jπ)/T, una oscilación de frecuencia π/T, la máxima que el muestreo permite ver (el límite de Nyquist). Por eso en la consigna de dominancia solo cuenta el módulo."
+  },
+  {
+   "id": "t18-polo-doble",
+   "bloque": "5 · Simplificar el orden de un sistema",
+   "params": {
+    "q": [
+     0,
+     1
+    ],
+    "dom": [
+     0,
+     1
+    ],
+    "p": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "z": [
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ],
+    "pol": "=si(dom==0,'s = −'+f(p,0),'z = '+f(z,1))",
+    "sis": "=si(dom==0,'continuo','discreto')"
+   },
+   "pregunta": "Para un sistema de control {sis} en lazo cerrado estable, con una función de transferencia canónica que presenta un polo real doble en {pol} (distinto de infinito), {si(q==0,'¿cuál es la forma de la respuesta ante escalón?','¿es posible aproximar el sistema por uno de orden 1?')}",
+   "opciones": [
+    {
+     "t": "Críticamente amortiguada: sin oscilación ni sobreimpulso",
+     "ok": "q==0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Sobreamortiguada",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Subamortiguada",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Oscilante con amplitud constante",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "No: los dos polos son iguales, ninguno domina, y quitar uno cambia tₛ y la forma de la respuesta",
+     "ok": "q==1",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Sí: se elimina uno de los dos polos iguales y se reajusta la ganancia",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Sí, porque el polo es real",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Solo si el polo está cerca del origen",
+     "ok": "0",
+     "mostrar": "q==1"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** qué implica un polo real doble. (1) **Forma:** un polo doble real es el caso límite entre complejos y reales distintos: amortiguamiento crítico, ζ = 1, parte imaginaria 0, sin oscilación ni sobreimpulso (y es la respuesta no oscilante más rápida). (2) **Simplificación:** para quitar un polo hace falta que el otro sea varias veces más rápido (cociente ≥ 5). Con dos polos **iguales** el cociente es 1: no hay polo dominante, y no se puede reducir a orden 1.\n\n**Truco:** el criterio de dominancia compara los dos polos entre sí (en z, el módulo; en s, la parte real). Si son iguales, no hay dominante."
   }
  ]
 }

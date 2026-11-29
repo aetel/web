@@ -9,6 +9,8 @@ const FN = {
 	// ceil tolerante a ruido numerico (13.0000000001 cuenta como 13)
 	techo: (x) => Math.ceil(x - 1e-9),
 	si: (c, a, b) => (c ? a : b),
+	// elige el argumento de indice i (0, 1, 2…): sel(v, 'a', 'b', 'c') devuelve 'b' si v vale 1
+	sel: (i, ...a) => a[i],
 	f: (x, d = 2) => (isFinite(x) ? String(+x.toFixed(d)).replace(".", ",") : x > 0 ? "infinito" : "-infinito"),
 	ss: (x, d = 3) => (x < 0 ? "-" : "+") + String(+Math.abs(x).toFixed(d)).replace(".", ","),
 	// numero con punto decimal (para codigo Matlab)

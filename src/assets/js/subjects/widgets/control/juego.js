@@ -1,9 +1,8 @@
 // Polos Quest: repaso gamificado del Tema 2 (misiones en los planos s y z, duelo s <-> z, XP y logros).
 // El progreso se guarda en localStorage del navegador.
-import { C, el, canvas, layout, plot, drawPlane, simDisc, rows, slider, setup } from "./core.js";
+import { C, el, canvas, layout, plot, drawPlane, simDisc, rows, slider, setup, stepS, mezcla, select } from "../../lib/core.js";
 import { analiza } from "./lazo.js";
-import { RANGOS, LOGROS, rango, leer, guardar, reiniciar } from "./progreso.js";
-import { stepS } from "./sz.js";
+import { RANGOS, LOGROS, rango, leer, guardar, reiniciar } from "../../lib/progreso.js";
 
 const TIEMPO = 15000;
 
@@ -88,16 +87,6 @@ function pista(ev, m) {
 		out.push(s ? "pico tardío: sube ω" : "pico tardío: sube el ángulo");
 	}
 	return out.join(" · ");
-}
-
-// ---------- duelo s <-> z ----------
-function mezcla(a, rnd) {
-	const r = a.slice();
-	for (let i = r.length - 1; i > 0; i--) {
-		const j = Math.floor(rnd() * (i + 1));
-		[r[i], r[j]] = [r[j], r[i]];
-	}
-	return r;
 }
 
 const co = (x, d = 3) => x.toFixed(d).replace(".", ",");
@@ -307,7 +296,7 @@ export function estrellas(v, r, ctl) {
 export const cfgVuelo = (v, ctl) => ({ ...v.base, T: ctl.T || v.base.T, F: { tipo: ctl.tipo, K: ctl.K, Ti: ctl.Ti } });
 
 const pc = (x) => (x * 100).toFixed(1).replace(".", ",") + " %";
-const sg = (x) => (isFinite(x) ? x.toFixed(2).replace(".", ",") : "∞");
+const numTxt = (x) => (isFinite(x) ? x.toFixed(2).replace(".", ",") : "∞");
 
 function textoMeta(l) {
 	const o = [];
@@ -318,10 +307,10 @@ function textoMeta(l) {
 		o.push(`Mₚ ≤ ${pc(l.mp)}`);
 	}
 	if (l.ts !== undefined) {
-		o.push(`tₛ ≤ ${sg(l.ts)} s`);
+		o.push(`tₛ ≤ ${numTxt(l.ts)} s`);
 	}
 	if (l.K !== undefined) {
-		o.push(`K ≤ ${sg(l.K)}`);
+		o.push(`K ≤ ${numTxt(l.K)}`);
 	}
 	return o.join(" · ");
 }
@@ -788,30 +777,14 @@ function mount(root) {
 		let tipo = v.def.tipo;
 		let selTipo = null;
 		if (v.tipos.length > 1) {
-			const lab = el("label", "wg-label", ctl, "Regulador");
-			selTipo = el("select", "", lab);
-			v.tipos.forEach((t) => {
-				el("option", "", selTipo).textContent = t === "P" ? "P: K" : "PI: K(1 + 1/Tᵢs)";
-				selTipo.lastChild.value = t;
-			});
-			selTipo.value = tipo;
+			selTipo = select(ctl, "Regulador", v.tipos.map((t) => [t, t === "P" ? "P: K" : "PI: K(1 + 1/Tᵢs)"]), tipo, prev);
 		}
 		const sK = slider(ctl, "Ganancia K", v.K[0], v.K[1], v.K[2], v.def.K, prev);
 		const wTi = el("div", "", ctl);
 		const sTi = slider(wTi, "Tiempo integral Tᵢ [s]", v.Ti[0], v.Ti[1], v.Ti[2], v.def.Ti, prev);
 		let selT = null;
 		if (v.Ts) {
-			const lab = el("label", "wg-label", ctl, "Periodo de muestreo T [s]");
-			selT = el("select", "", lab);
-			v.Ts.forEach((t) => {
-				el("option", "", selT).textContent = t;
-				selT.lastChild.value = t;
-			});
-			selT.value = v.def.T;
-			selT.addEventListener("change", prev);
-		}
-		if (selTipo) {
-			selTipo.addEventListener("change", prev);
+			selT = select(ctl, "Periodo de muestreo T [s]", v.Ts.map((t) => [t, t]), v.def.T, prev);
 		}
 		const res = el("div", "wg-res", body);
 		const msg = el("p", "wg-note", body);
@@ -838,7 +811,7 @@ function mount(root) {
 			const st = estrellas(v, r, c);
 			rows(res, [
 				["Estable", r.estable ? "sí" : "<b class='wg-warn'>NO</b>"],
-				["Error / Mₚ / tₛ", r.estable ? `${pc(Math.abs(r.e))} / ${pc(r.mp)} / ${sg(r.ts)} s` : "–"],
+				["Error / Mₚ / tₛ", r.estable ? `${pc(Math.abs(r.e))} / ${pc(r.mp)} / ${numTxt(r.ts)} s` : "–"],
 				["Con estos ajustes", "★".repeat(st) + "☆".repeat(3 - st)]
 			]);
 			const hl = [{ y: 1, c: C.green }, { y: techoDe(r), c: C.red }];

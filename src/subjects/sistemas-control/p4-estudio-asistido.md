@@ -371,4 +371,4 @@ El estudio es idéntico, pero la lectura cambia: los polos se miran con módulo 
 
 Haz la prueba de la práctica 4, con 32 preguntas que incluyen contenido del Tema 2 y preguntas en el estilo de las prácticas anteriores. Tus resultados se guardan en el navegador y suman XP en Polos Quest.
 
-Si vas a hacer la prueba, repasa antes las [preguntas tipo resueltas y el test con variantes](/subjects/sistemas-control/p4-prueba-tipo/).
+Si vas a hacer la prueba, repasa antes la [guía de la prueba](/subjects/sistemas-control/p4-prueba-tipo/) y practica en su [test](/subjects/sistemas-control/p4-prueba-tipo-test/).

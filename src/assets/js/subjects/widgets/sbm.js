@@ -1,5 +1,5 @@
 // Calculos del STM32F429 (PLL y timers). Funciones puras exportadas + widgets.
-import { f2, el, select, number, rows, layout, codeBox } from "./core.js";
+import { f2, el, select, number, rows, layout, codeBox } from "../lib/core.js";
 
 // ---------- reloj ----------
 export const APB1_MAX = 45e6;
