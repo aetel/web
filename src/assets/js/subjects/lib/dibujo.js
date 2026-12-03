@@ -118,13 +118,16 @@ export function punto(g, x, y, r, color) {
 //   rastro: [[re, im]] puntos tenues (lugar de las raices) · abiertos: polos de lazo abierto (cruz gris)
 //   ceros: [[re, im]] (circulo azul) · marcas: [{ x, y, c, txt, dy }] puntos de color con etiqueta (dy: desplazamiento vertical)
 //   etiquetas: [[re, im, txt]] · polos: { c, lw } estilo de los polos
+//   vista: { x, y, R } (solo z) centra la vista en x + jy con semiancho R: sirve para ampliar una zona
+//   guias: [{ tipo: "v"|"h"|"c"|"rayo", x|y|r|ang, txt, c }] lineas discontinuas de diseno
 // Devuelve la geometria { cx, cy, sx, sy, X, Y } (para clics y para dibujar encima).
 export function drawPlane(cv, kind, poles, ext, opt = {}) {
 	const { g, w, h } = setup(cv);
-	const R = typeof ext === "number" ? ext : 1.3;
-	const cx = kind === "s" ? w * 0.7 : w / 2;
-	const cy = h / 2;
-	const sx = kind === "s" ? (cx - 20) / ext.x : Math.min(w, h) / 2 / R;
+	const vis = kind === "z" ? opt.vista : null;
+	const R = vis ? vis.R : typeof ext === "number" ? ext : 1.3;
+	const sx = kind === "s" ? (w * 0.7 - 20) / ext.x : Math.min(w, h) / 2 / R;
+	const cx = kind === "s" ? w * 0.7 : w / 2 - (vis ? vis.x * sx : 0);
+	const cy = h / 2 + (vis ? vis.y * sx : 0);
 	const sy = kind === "s" ? (h / 2 - 14) / ext.y : sx;
 	const X = (v) => cx + v * sx;
 	const Y = (v) => cy - v * sy;
@@ -163,6 +166,37 @@ export function drawPlane(cv, kind, poles, ext, opt = {}) {
 			g.fillText(m.txt, X(m.x) + 8, Y(m.y) + 4 + (m.dy || 0));
 		}
 	}
+	// guias de diseno (ts: recta vertical en s / circulo en z; tp: recta horizontal en s / rayo en z)
+	g.setLineDash([5, 4]);
+	g.lineWidth = 1.4;
+	for (const gu of opt.guias || []) {
+		g.strokeStyle = gu.c || C.red;
+		g.fillStyle = gu.c || C.red;
+		g.beginPath();
+		let lx = 0;
+		let ly = 0;
+		if (gu.tipo === "v") {
+			g.moveTo(X(gu.x), 6); g.lineTo(X(gu.x), h - 6);
+			lx = X(gu.x) + 4; ly = 28;
+		} else if (gu.tipo === "h") {
+			g.moveTo(6, Y(gu.y)); g.lineTo(w - 6, Y(gu.y));
+			lx = w - 90; ly = Y(gu.y) - 5;
+		} else if (gu.tipo === "c") {
+			g.arc(cx, cy, gu.r * sx, 0, 2 * Math.PI);
+			lx = cx + gu.r * sx * 0.7 + 4; ly = cy - gu.r * sx * 0.7;
+		} else if (gu.tipo === "rayo") {
+			g.moveTo(cx, cy); g.lineTo(cx + Math.cos(gu.ang) * 3 * sx, cy - Math.sin(gu.ang) * 3 * sx);
+			lx = cx + Math.cos(gu.ang) * R * sx * 0.75 + 4; ly = cy - Math.sin(gu.ang) * R * sx * 0.75 - 6;
+		}
+		g.stroke();
+		if (gu.txt) {
+			g.setLineDash([]);
+			g.fillText(gu.txt, lx, ly);
+			g.setLineDash([5, 4]);
+		}
+	}
+	g.setLineDash([]);
+	g.lineWidth = 1;
 	const est = opt.polos || {};
 	for (const p of poles) {
 		cruz(g, X(p[0]), Y(p[1]), est.c ? 6 : 5, est.c || C.main, est.lw || 2);
@@ -176,11 +210,11 @@ export function drawPlane(cv, kind, poles, ext, opt = {}) {
 }
 
 // Respuesta temporal de un lazo: si el sistema no es estable se recorta a ±3 para ver solo el arranque.
-// extra: { step, nombre, final (valor final: linea de referencia), vlines }
+// extra: { step, nombre, final (valor final: linea de referencia), banda (lineas del ±5 %), vlines }
 export function plotRespuesta(cv, t, y, estable, extra = {}) {
 	const cota = estable ? null : 3;
 	plot(cv, [{ x: t, y: cota ? y.map((v) => Math.max(-cota, Math.min(cota, v))) : y, c: estable ? C.main : C.red, step: extra.step, name: extra.nombre || "c" }], {
-		x1: t[t.length - 1], y0: cota ? -cota : Math.min(0, ...y), y1: cota || Math.max(1.3, Math.max(...y) * 1.1),
-		hlines: extra.final !== undefined && isFinite(extra.final) && estable ? [{ y: extra.final, c: C.mut }] : [], vlines: extra.vlines || []
+		x1: t[t.length - 1], y0: cota ? -cota : Math.min(0, ...y), y1: cota || Math.max(extra.final !== undefined && isFinite(extra.final) ? extra.final * 1.3 : 1.3, Math.max(...y) * 1.1),
+		hlines: extra.final !== undefined && isFinite(extra.final) && estable ? [{ y: extra.final, c: C.mut }, ...(extra.banda ? [{ y: extra.final * 1.05, c: "rgba(192,57,43,0.55)" }, { y: extra.final * 0.95, c: "rgba(192,57,43,0.55)" }] : [])] : [], vlines: extra.vlines || []
 	});
 }

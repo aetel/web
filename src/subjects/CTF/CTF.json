@@ -1,0 +1,11 @@
+{
+	"asignatura": "CTF",
+	"tags": ["recursos"],
+	"info": {
+		"orden": 99,
+		"nombre": "CTF",
+		"descripcion": "Retos del 404: cosas que no deberían estar aquí.",
+		"apuntes": [],
+		"descargas": []
+	}
+}

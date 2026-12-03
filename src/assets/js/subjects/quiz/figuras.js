@@ -553,10 +553,10 @@ function lugar(cv, f) {
 	});
 	const todos = pts.concat(marcas.map((m) => [m.x, m.y]));
 	const ext = dom === "s"
-		? { x: Math.max(...todos.map((z) => Math.abs(Math.min(z[0], 0)))) * 1.15, y: Math.max(3, Math.max(...todos.map((z) => Math.abs(z[1]))) * 1.15) }
-		: Math.max(1.5, Math.max(...todos.map((z) => Math.hypot(z[0], z[1]))) * 1.08);
+		? { x: f.xmax || Math.max(...todos.map((z) => Math.abs(Math.min(z[0], 0)))) * 1.15, y: f.ymax || Math.max(3, Math.max(...todos.map((z) => Math.abs(z[1])))) * 1.15 }
+		: f.R || Math.max(1.5, Math.max(...todos.map((z) => Math.hypot(z[0], z[1]))) * 1.08);
 	const geo = drawPlane(cv, dom, [], ext, {
-		rastro: pts, abiertos: roots(f.den), ceros: f.num.length > 1 ? roots(f.num) : [], marcas
+		rastro: pts, abiertos: roots(f.den), ceros: f.num.length > 1 ? roots(f.num) : [], marcas, guias: f.guias, vista: f.vista
 	});
 	const g = cv.getContext("2d");
 	if (f.titulo) {

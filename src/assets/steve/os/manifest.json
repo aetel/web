@@ -1,0 +1,15 @@
+{
+	"arch": "x86",
+	"lib": "/assets/steve/os/libv86.js",
+	"wasm": "/assets/steve/os/v86.wasm",
+	"bios": "/assets/steve/os/seabios.bin",
+	"vga_bios": "/assets/steve/os/vgabios.bin",
+	"cdrom": "/assets/steve/os/steve.iso",
+	"memory_mb": 128,
+	"prompt_regex": "[$#] $",
+	"bootstrap": [
+		"export PS1='steve# '",
+		"inject() { printf '\\033]777;steve;{\"t\":\"inject\",\"flag\":\"%s\"}\\007' \"$1\"; }",
+		"echo STEVE_RE''ADY"
+	]
+}

@@ -12,8 +12,7 @@ js:
 <section class="hero">
 	<div class="container">
 		<h1>Material para el estudio</h1>
-		<p class="lede">Herramientas interactivas y material de apoyo. Busca por concepto o entra en una colección.</p>
-	</div>
+		<p class="lede">Herramientas interactivas y material de apoyo</div>
 </section>
 <section class="section">
 	<div class="container">
@@ -33,12 +32,11 @@ js:
 					{% for t in collections.recursos | deAsignatura(a.id) | contarTipos(tipos) %}
 						<li class="tag">{{ t.n }} · {{ t.etiqueta }}</li>
 					{% endfor %}
-					</ul>
-					<a class="btn btn-outline" href="/subjects/{{ a.id }}/">Entrar</a>
+					</ul>	
 				</div>
 			{% endfor %}
 			</div>
-			<p class="notice" style="margin-top:1.5rem">¿Tienes algo que aportar? Escríbenos desde <a href="/contacto">Contacto</a>.</p>
+			<p class="notice" style="margin-top:1.5rem">¿Tienes algo que añadir? Escríbenos desde <a href="/contacto">Contacto</a>.</p>
 		</div>
 	</div>
 </section>

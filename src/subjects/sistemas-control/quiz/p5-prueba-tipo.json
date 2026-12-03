@@ -1,0 +1,800 @@
+{
+ "titulo": "Prueba de la práctica 5 · lugar de raíces (preguntas tipo)",
+ "numero": 12,
+ "preguntas": [
+  {
+   "id": "p5-orden1",
+   "bloque": "1 · Sistema de primer orden: ts y ganancia",
+   "params": {
+    "K0": [
+     100,
+     500,
+     1000
+    ],
+    "tau": [
+     0.1,
+     0.2,
+     0.5
+    ],
+    "ap": [
+     3,
+     3.14159
+    ],
+    "tsx": [
+     0.3,
+     0.5,
+     0.8,
+     1,
+     2
+    ],
+    "ts0": "=ap*tau",
+    "feas": "=tsx<ts0",
+    "inf": "=si(tsx<ts0,0,1)",
+    "Kc": "=(ts0/tsx-1)/K0",
+    "Kbad": "=(ts0/tsx)/K0",
+    "Kb": "=1/K0",
+    "xm": "=max(ap/tsx*1.4,2.5/tau)",
+    "Kmx": "=(xm*tau-1)/K0"
+   },
+   "restricciones": [
+    "abs(tsx-ts0)>0.1*ts0"
+   ],
+   "figura": {
+    "tipo": "lugar",
+    "dominio": "s",
+    "alto": 240,
+    "titulo": "LDR de G(s) con F(s)=K",
+    "num": [
+     "=K0/tau"
+    ],
+    "den": [
+     1,
+     "=1/tau"
+    ],
+    "Kmax": "=Kmx",
+    "xmax": "=xm",
+    "ymax": 3,
+    "guias": [
+     {
+      "tipo": "v",
+      "x": "=-ap/tsx",
+      "txt": "='tₛ = '+f(tsx,2)+' s'"
+     }
+    ]
+   },
+   "pregunta": "Un sistema realimentado controla un motor con la siguiente función de transferencia cuando se considera como variable de salida la velocidad angular de su eje: G(s) = {K0}/({pt(tau)}s + 1).\n\nDatos:\n- F(s) = K (regulador)\n- H(s) = 1 (realimentación)\n- tₛ ≡ tiempo de establecimiento; tₚ ≡ tiempo de pico\n- L(0,05) ≈ −{f(ap,2)}\n\nElige la única opción correcta de entre las siguientes.",
+   "opciones": [
+    {
+     "t": "Para todo valor de K>0, tₚ = {f(tau*5,2)} s",
+     "ok": "0"
+    },
+    {
+     "t": "Para conseguir que tₚ = {f(tsx,2)} s, K sólo puede valer aproximadamente {f(Kb,3)}",
+     "ok": "0"
+    },
+    {
+     "t": "Para conseguir que tₛ = {f(tsx,2)} s, K tiene que valer aproximadamente {f(si(feas,Kc,Kbad),4)}",
+     "ok": "feas"
+    },
+    {
+     "t": "No hay ningún valor de K>0 para el que tₛ = {f(tsx,2)} s",
+     "ok": "inf"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** leer el LDR de un sistema de primer orden y saber qué especificaciones permite.\n\nEl lazo cerrado tiene un único polo, en s = −(1 + {K0}·K)/{pt(tau)}. Para K = 0 está en el polo de la planta, s = −{f(1/tau,2)}, y al subir K se desplaza **hacia la izquierda por el eje real**: nunca se hace complejo, así que **no hay tiempo de pico ni sobreimpulso** (las dos primeras opciones son imposibles para cualquier K).\n\nTiempo de establecimiento: tₛ = {f(ap,2)}/σ, donde σ es la parte real del polo cambiada de signo. Con K = 0 ya es tₛ = {f(ap,2)}·{pt(tau)} = {f(ts0,3)} s, y al subir K solo puede **disminuir**. {si(feas,'Pedir tₛ = '+f(tsx,2)+' s es posible, porque es menor que '+f(ts0,3)+' s: se necesita σ = '+f(ap/tsx,2)+' y K = (σ·τ − 1)/K₀ = ('+f(ap/tsx*tau,3)+' − 1)/'+f(K0,0)+' = '+f(Kc,4)+'.','Pedir tₛ = '+f(tsx,2)+' s es **imposible**: es mayor que el que ya tiene el sistema en lazo abierto ('+f(ts0,3)+' s) y K > 0 solo lo reduce. Es la trampa de olvidar el «−1» y calcular K = '+f(Kbad,4)+', que no cumple nada.')}"
+  },
+  {
+   "id": "p5-lectura-disc",
+   "bloque": "2 · Leer el LDR: polos de lazo cerrado y ganancia",
+   "params": {
+    "a": [
+     0.9512,
+     0.9048,
+     0.8187
+    ],
+    "b": [
+     10,
+     24.39,
+     50
+    ],
+    "Kb": [
+     0.3,
+     0.45,
+     0.6
+    ],
+    "T": [
+     0.01,
+     0.02
+    ],
+    "K": "=Kb/b",
+    "re": "=a/2",
+    "im": "=sqrt(Kb-a*a/4)"
+   },
+   "restricciones": [
+    "Kb>a*a/4+0.03"
+   ],
+   "figura": {
+    "tipo": "lugar",
+    "dominio": "z",
+    "alto": 340,
+    "R": 1.15,
+    "titulo": "Root Locus de ca(z)",
+    "num": [
+     "=b"
+    ],
+    "den": [
+     1,
+     "=-a",
+     0
+    ],
+    "Kmax": "=K*2.2",
+    "marcas": [
+     {
+      "K": "=K",
+      "txt": "='K = '+pt(K,4)+' · '+pt(re,3)+'±j'+pt(im,3)",
+      "c": "#1c4fd9"
+     }
+    ]
+   },
+   "pregunta": "Considera un sistema discreto realimentado de control de velocidad de un motor CC. La función de transferencia del equivalente discreto de la planta es B₀G(z) = {f(b,2)}/(z − {f(a,4)}).\n\nDatos:\n- F(z) = K (regulador)\n- H(z) = z⁻¹ (realimentación)\n\nConsidera los siguientes comandos de Matlab en relación con el lugar directo de raíces (LDR) y su resultado:\n```matlab\nbg=tf([{pt(b,2)}],[1 -{pt(a,4)}],{pt(T,2)})\nca=series(bg,tf(1,[1 0],{pt(T,2)}))\nrlocus(ca)\n```\nAl pinchar sobre la rama del LDR, Matlab muestra: Gain: {pt(K,4)}; Pole: {pt(re,3)} + {pt(im,3)}i.",
+   "opciones": [
+    {
+     "t": "El sistema de control tiene un par de polos en z = {f(re,3)} ± j{f(im,3)}, respectivamente, para un valor de K = {f(K,4)}",
+     "ok": "1"
+    },
+    {
+     "t": "El equivalente discreto de la planta tiene un par de polos en z = {f(re,3)} ± j{f(im,3)}, respectivamente, para un valor de K = {f(K,4)}",
+     "ok": "0"
+    },
+    {
+     "t": "El sistema de control tiene un par de polos en z = {f(re,3)} para un valor de K = {f(K,4)}",
+     "ok": "0"
+    },
+    {
+     "t": "El equivalente discreto de la planta tiene un par de polos en z = {f(re,3)} para un valor de K = {f(K,4)}",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** qué representan los puntos del LDR.\n\n- El LDR dibuja, para cada valor de K, los **polos del sistema de lazo cerrado**. No son los polos de la planta: esos son los puntos de partida del LDR (las «x», aquí en z = {f(a,4)} y en z = 0, este último introducido por la realimentación H(z) = z⁻¹).\n- La cadena abierta es CA(z) = K·{f(b,2)}/(z(z − {f(a,4)})), así que el lazo cerrado cumple z² − {f(a,4)}z + K·{f(b,2)} = 0: suma de polos {f(a,4)} y producto {f(K*b,4)}. Para K = {f(K,4)} los polos son z = {f(re,3)} ± j{f(im,3)}: **un par complejo conjugado**, porque la ecuación de segundo grado tiene discriminante negativo.\n- Una planta de primer orden como B₀G(z) tiene un solo polo; «un par de polos de la planta» es imposible.\n\n**Trampas:** confundir polos de la planta con polos del sistema, y quedarse con la parte real sola: un par complejo siempre se da con ± en la parte imaginaria."
+  },
+  {
+   "id": "p5-variacion-k",
+   "bloque": "3 · Cómo cambia la respuesta al variar K",
+   "params": {
+    "q": [
+     0,
+     1,
+     2
+    ],
+    "a": [
+     4,
+     6,
+     8,
+     10
+    ]
+   },
+   "pregunta": "Sea un sistema de control continuo en lazo cerrado canónico de orden 2, con cadena abierta formada por un amplificador F(s) = K, una planta G(s) con dos polos reales diferentes (uno en s = 0 y otro en s = −{a}) y realimentación unitaria H(s) = 1. {sel(q,'¿Cómo cambia la respuesta transitoria cuando K aumenta por encima del valor para el que el sistema es críticamente amortiguado?','¿Cómo es la respuesta para valores pequeños de K (por debajo del valor crítico)?','¿Qué relación hay entre el periodo de oscilación y el tiempo de pico cuando aparecen oscilaciones?')}",
+   "opciones": [
+    {
+     "t": "El tiempo de pico disminuye, el sobreimpulso aumenta y el tiempo de establecimiento no cambia",
+     "ok": "q==0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "El tiempo de pico aumenta, el sobreimpulso aumenta y el tiempo de establecimiento disminuye",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "El tiempo de pico y el sobreimpulso disminuyen, y el tiempo de establecimiento no cambia",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Solo cambia el tiempo de establecimiento, que disminuye",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Es sobreamortiguada, con un polo dominante: solo tiene tiempo de establecimiento",
+     "ok": "q==1",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Es subamortiguada y presenta sobreimpulso",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Es inestable, porque uno de los polos de la planta está en el origen",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Es críticamente amortiguada para cualquier K pequeño",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "El periodo de oscilación es el doble del tiempo de pico",
+     "ok": "q==2",
+     "mostrar": "q==2"
+    },
+    {
+     "t": "El periodo de oscilación es igual al tiempo de pico",
+     "ok": "0",
+     "mostrar": "q==2"
+    },
+    {
+     "t": "El periodo de oscilación es la mitad del tiempo de pico",
+     "ok": "0",
+     "mostrar": "q==2"
+    },
+    {
+     "t": "No hay relación entre ellos",
+     "ok": "0",
+     "mostrar": "q==2"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** interpretar el LDR de un sistema con polos en 0 y −{a} sin hacer cuentas.\n\nLos dos polos de lazo cerrado salen de 0 y de −{a}, se acercan por el eje real, se juntan en s = −{f(a/2,1)} (valor crítico de K) y a partir de ahí se separan en vertical, sobre una recta de parte real constante −{f(a/2,1)}.\n\n{sel(q,'**K por encima del crítico:** los polos son −'+f(a/2,1)+' ± jω, con ω creciente. tₛ depende de la parte real (constante), así que **no cambia**; tₚ = π/ω **disminuye**; y el sobreimpulso e^(−πσ/ω) **aumenta** porque σ/ω se hace menor.','**K pequeño:** los dos polos son reales y distintos, y el más cercano al origen domina. La respuesta no oscila, y solo tiene tiempo de establecimiento. Para K = 0 los polos son los de la planta y el del origen está en el límite de estabilidad, pero para cualquier K > 0 el sistema es estable.','**Con polos complejos** −σ ± jω: el tiempo de pico es π/ω (primer máximo) y el periodo de oscilación es 2π/ω, el **doble** de tₚ.')}"
+  },
+  {
+   "id": "p5-tp-ganancia",
+   "bloque": "4 · Ganancia para un tiempo de pico",
+   "tipo": "completar",
+   "params": {
+    "a": [
+     4,
+     6,
+     8,
+     10
+    ],
+    "tp": [
+     0.314,
+     0.449,
+     0.628,
+     0.785,
+     1.047
+    ],
+    "w": "=pi/tp",
+    "Kb": "=a*a/4",
+    "Kok": "=w*w+Kb",
+    "w1": "=1.6*w",
+    "K1": "=w1*w1+Kb",
+    "w2": "=0.6*w",
+    "K2": "=w2*w2+Kb",
+    "Kr": "=Kb*0.64",
+    "pr": "=-a/2+sqrt(Kb-Kr)"
+   },
+   "figura": {
+    "tipo": "lugar",
+    "dominio": "s",
+    "alto": 340,
+    "titulo": "Root Locus de G(s) = 1/(s(s+a))",
+    "num": [
+     1
+    ],
+    "den": [
+     1,
+     "=a",
+     0
+    ],
+    "Kmax": "=K1*1.25",
+    "xmax": "=a*1.25",
+    "ymax": "=w1*1.2",
+    "marcas": [
+     {
+      "K": "=Kr",
+      "txt": "='K = '+pt(Kr,1)+' · '+pt(pr,2)",
+      "c": "#2e8b57"
+     },
+     {
+      "K": "=Kok",
+      "txt": "='K = '+pt(Kok,1)+' · '+pt(-a/2,2)+'+'+pt(w,2)+'i'",
+      "c": "#e67e22"
+     },
+     {
+      "K": "=K1",
+      "txt": "='K = '+pt(K1,1)+' · '+pt(-a/2,2)+'+'+pt(w1,2)+'i'",
+      "c": "#1c4fd9"
+     },
+     {
+      "K": "=K2",
+      "txt": "='K = '+pt(K2,1)+' · '+pt(-a/2,2)+'+'+pt(w2,2)+'i'",
+      "c": "#c0392b"
+     }
+    ]
+   },
+   "pregunta": "A partir de los datos del siguiente lugar de raíces directo de un sistema continuo realimentado, G(s) = 1/(s(s + {a})), indica, si es posible, el valor de la ganancia K para el que, aproximadamente, el sistema presenta un tiempo de pico de {f(tp*1000,0)} ms.",
+   "valores": [
+    "{f(Kok,1)}",
+    "{f(K1,1)}",
+    "{f(K2,1)}",
+    "{f(Kr,1)}"
+   ],
+   "filas": [
+    {
+     "t": "K =",
+     "ok": "{f(Kok,1)}"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** relacionar tₚ con la parte imaginaria del polo y leer el dato correcto del LDR.\n\nEl tiempo de pico es tₚ = π/ω_d, donde ω_d es la **parte imaginaria** del polo. Para tₚ = {f(tp,3)} s: ω_d = π/{f(tp,3)} = {f(w,2)} rad/s. Hay que buscar en el LDR el punto con esa parte imaginaria: −{f(a/2,1)} + j{f(w,2)}, que corresponde a **K = {f(Kok,1)}**. En general K = ω_d² + a²/4 para este sistema (el producto de los polos −σ ± jω es σ² + ω²).\n\n**Trampas:** usar la parte real (que es −{f(a/2,1)} para toda la rama compleja y fija tₛ, no tₚ); elegir un punto del eje real (K = {f(Kr,1)}): no tiene parte imaginaria y no hay tiempo de pico; o elegir uno con otra parte imaginaria (ω = {f(w1,2)} o {f(w2,2)}), que da otro tₚ."
+  },
+  {
+   "id": "p5-ts-disc",
+   "bloque": "5 · Ganancia para un tiempo de establecimiento",
+   "tipo": "completar",
+   "params": {
+    "v": [
+     0,
+     1,
+     2
+    ],
+    "tau": "=sel(v,0.2,0.2,0.1)",
+    "T": "=sel(v,0.1,0.05,0.05)",
+    "KG": [
+     1.25,
+     2,
+     1
+    ],
+    "a": "=exp(-T/tau)",
+    "n1": "=KG*(T-tau*(1-a))",
+    "n0": "=KG*(tau*(1-a)-a*T)",
+    "c": "=n0/n1",
+    "ks": [
+     20,
+     27,
+     30,
+     36
+    ],
+    "r": "=exp(-pi/ks)",
+    "tsx": "=ks*T",
+    "kk": "=(r*r-a)/c",
+    "Kok": "=kk/n1",
+    "reo": "=(1+a-kk)/2",
+    "imo": "=sqrt(r*r-reo*reo)",
+    "p0": "=a+0.75*(1-a)",
+    "kr": "=-(p0-1)*(p0-a)/(p0+c)",
+    "Kr": "=kr/n1",
+    "tsr": "=-pi/ln(p0)*T",
+    "kl": "=(1-a)/c",
+    "Kl": "=kl/n1",
+    "rel": "=(1+a-kl)/2",
+    "iml": "=sqrt(1-rel*rel)",
+    "ks2": "=ks+8",
+    "r2": "=exp(-pi/ks2)",
+    "kk2": "=(r2*r2-a)/c",
+    "K2": "=kk2/n1",
+    "re2": "=(1+a-kk2)/2",
+    "im2": "=sqrt(r2*r2-re2*re2)",
+    "ts2": "=ks2*T"
+   },
+   "restricciones": [
+    "r*r>a+0.06",
+    "abs(tsr-tsx)>0.12*tsx",
+    "abs(ts2-tsx)>0.12*tsx"
+   ],
+   "figura": {
+    "tipo": "lugar",
+    "dominio": "z",
+    "alto": 360,
+    "vista": {
+     "x": 0.55,
+     "y": 0.35,
+     "R": 0.75
+    },
+    "titulo": "Root Locus de BGp(z)",
+    "num": [
+     "=n1",
+     "=n0"
+    ],
+    "den": [
+     1,
+     "=-(1+a)",
+     "=a"
+    ],
+    "Kmax": "=Kl*1.3",
+    "marcas": [
+     {
+      "K": "=Kr",
+      "txt": "='K='+pt(Kr,2)+' · '+pt(p0,3)",
+      "c": "#2e8b57"
+     },
+     {
+      "K": "=Kok",
+      "txt": "='K='+pt(Kok,2)+' · '+pt(reo,3)+'+'+pt(imo,3)+'i'",
+      "c": "#e67e22"
+     },
+     {
+      "K": "=K2",
+      "txt": "='K='+pt(K2,2)+' · '+pt(re2,3)+'+'+pt(im2,3)+'i'",
+      "c": "#1c4fd9"
+     },
+     {
+      "K": "=Kl",
+      "txt": "='K='+pt(Kl,2)+' · '+pt(rel,3)+'+'+pt(iml,3)+'i'",
+      "c": "#c0392b"
+     }
+    ]
+   },
+   "pregunta": "Dado el lugar de las raíces de la imagen, selecciona el valor de la ganancia que hace que el sistema de control discreto de posición responda con un tiempo de establecimiento aproximado de {f(tsx,2)} segundos.\n\nDatos:\n- Planta: B₀Gₚ(z) = {pt(n1,4)}(z + {pt(c,4)})/((z − 1)(z − {pt(a,4)})) (rad/V)\n- Realimentación unitaria\n- Regulador proporcional de ganancia K\n- Periodo de muestreo de {f(T*1000,0)} ms\n- Aproximación: L(0,05) ≈ −π",
+   "valores": [
+    "{si(Kok<1,pt(Kok*1000,0)+' mV/rad',pt(Kok,2)+' V/rad')}",
+    "{si(Kr<1,pt(Kr*1000,0)+' mV/rad',pt(Kr,2)+' V/rad')}",
+    "{si(K2<1,pt(K2*1000,0)+' mV/rad',pt(K2,2)+' V/rad')}",
+    "{si(Kl<1,pt(Kl*1000,0)+' mV/rad',pt(Kl,2)+' V/rad')}"
+   ],
+   "filas": [
+    {
+     "t": "K =",
+     "ok": "{si(Kok<1,pt(Kok*1000,0)+' mV/rad',pt(Kok,2)+' V/rad')}"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** pasar de un tiempo de establecimiento a un **módulo** de polo en el plano z y localizarlo en el LDR.\n\n1. Muestras de establecimiento: kₛ = tₛ/T = {f(tsx,2)}/{f(T,2)} = {ks}.\n2. Con L(0,05) ≈ −π, el polo dominante debe estar a distancia |p| = e^(−π/kₛ) = {f(r,4)} del origen (una circunferencia centrada en z = 0).\n3. En el LDR, entre los puntos marcados, hay que elegir el que cumpla |p| = {f(r,3)}: el par {f(reo,3)} ± j{f(imo,3)} tiene |p| = √({f(reo,3)}² + {f(imo,3)}²) = {f(sqrt(reo*reo+imo*imo),3)}. Es el de **K = {f(Kok,2)}**.\n\n**Cómo se calcula K:** para un par complejo, |p|² = término independiente de la ecuación característica = a + K·n₁·c ⇒ K = (|p|² − a)/(n₁·c) = ({f(r*r,4)} − {f(a,4)})/({f(n1,4)}·{f(c,4)}) = {f(Kok,2)}.\n\n**Trampas:** elegir el punto sobre el eje real (|p| = {f(p0,3)}, tₛ ≈ {f(tsr,2)} s): es un polo real y su tₛ se parece, pero no es el pedido; o el de la frontera de estabilidad (|p| = 1, tₛ infinito). Atención a las unidades: K en V/rad o mV/rad."
+  },
+  {
+   "id": "p5-ts-polo",
+   "bloque": "6 · De la especificación al polo",
+   "tipo": "completar",
+   "params": {
+    "v": [
+     0,
+     1,
+     2
+    ],
+    "tau": "=sel(v,0.5,0.2,0.1)",
+    "K0": [
+     500
+    ],
+    "ap": [
+     3
+    ],
+    "m1": [
+     2
+    ],
+    "m2": [
+     3
+    ],
+    "m3": [
+     4
+    ],
+    "ts1": "=ap*tau/m1*1000",
+    "ts2": "=ap*tau/m2*1000",
+    "ts3": "=ap*tau/m3*1000",
+    "Kmx": "=(4.5-1)/K0"
+   },
+   "figura": {
+    "tipo": "lugar",
+    "dominio": "s",
+    "alto": 230,
+    "titulo": "LDR de G(s) con F(s)=K",
+    "num": [
+     "=K0/tau"
+    ],
+    "den": [
+     1,
+     "=1/tau"
+    ],
+    "Kmax": "=Kmx",
+    "xmax": "=5/tau",
+    "ymax": 3
+   },
+   "pregunta": "En un sistema de control de la velocidad del eje del motor, con G(s) = {K0}/({pt(tau)}s + 1) (rpm/V), realimentación unitaria y regulador proporcional de ganancia K, indica en qué punto del eje real del plano s está el polo de lazo cerrado para cada tiempo de establecimiento (L(0,05) ≈ −3).",
+   "valores": [
+    "{pt(-m1/tau,2)}",
+    "{pt(-m2/tau,2)}",
+    "{pt(-m3/tau,2)}",
+    "{pt(-1/tau,2)}",
+    "{pt(-1.5/tau,2)}"
+   ],
+   "filas": [
+    {
+     "t": "tₛ = {f(ts1,0)} ms: polo en s =",
+     "ok": "{pt(-m1/tau,2)}"
+    },
+    {
+     "t": "tₛ = {f(ts2,0)} ms: polo en s =",
+     "ok": "{pt(-m2/tau,2)}"
+    },
+    {
+     "t": "tₛ = {f(ts3,0)} ms: polo en s =",
+     "ok": "{pt(-m3/tau,2)}"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** que el tiempo de establecimiento fija una **recta vertical** en el plano s.\n\ntₛ = 3/σ (con L(0,05) ≈ −3), donde σ es la parte real del polo cambiada de signo. Por tanto σ = 3/tₛ: para tₛ = {f(ts1,0)} ms, σ = 3/{f(ts1/1000,3)} = {f(3/(ts1/1000),1)}; para {f(ts2,0)} ms, σ = {f(3/(ts2/1000),1)}; y para {f(ts3,0)} ms, σ = {f(3/(ts3/1000),1)}.\n\n**Regla:** **a menor tₛ, el polo está más a la izquierda** (más lejos del eje imaginario). El polo de lazo abierto, en s = −{f(1/tau,1)}, es el punto de partida (K = 0); al subir K, el polo avanza hacia la izquierda, nunca hacia la derecha.\n\n**Trampa:** confundir el polo de lazo abierto (K = 0, tₛ = {f(3*tau*1000,0)} ms) con uno de los pedidos."
+  },
+  {
+   "id": "p5-k-ts-vel",
+   "bloque": "7 · Valores de las tablas de la práctica",
+   "tipo": "numerica",
+   "params": {
+    "KG": [
+     0.3,
+     0.5,
+     1,
+     2
+    ],
+    "tau": [
+     0.03,
+     0.05
+    ],
+    "ts": [
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.075
+    ],
+    "K": "=(pi*tau/ts-1)/KG"
+   },
+   "pregunta": "Sistema motorizado con G(s) = {pt(KG)}/({pt(tau)}s + 1) (rpm/V), realimentación unitaria y regulador proporcional de ganancia K_F. Con |ln 0,05| ≈ π, ¿qué valor de K_F da un tiempo de establecimiento de {f(ts*1000,0)} ms?",
+   "respuesta": "K",
+   "tolerancia": 0.02,
+   "unidad": "",
+   "explicacion": "**Qué se comprueba:** el cálculo de la tabla 1 de la práctica.\n\nEl polo de lazo cerrado está en s = −(1 + KG·K_F)/τ. Con L(0,05) ≈ −π, tₛ = π/σ ⇒ σ = π/{pt(ts,3)} = {f(pi/ts,2)}. Entonces 1 + {pt(KG)}·K_F = σ·τ = {f(pi/ts*tau,4)} ⇒ **K_F = {f(K,4)}**.\n\n**Comprobación de existencia:** solo hay solución si σ·τ > 1, es decir, tₛ < π·τ = {f(pi*tau,3)} s (el tₛ del lazo abierto)."
+  },
+  {
+   "id": "p5-limite-disc",
+   "bloque": "7 · Valores de las tablas de la práctica",
+   "tipo": "numerica",
+   "params": {
+    "tau": [
+     0.03,
+     0.05,
+     0.1
+    ],
+    "T": [
+     0.005,
+     0.01
+    ],
+    "KG": [
+     0.3,
+     0.5,
+     1,
+     2
+    ],
+    "a": "=exp(-T/tau)",
+    "b": "=KG*(1-a)",
+    "Kl": "=(1+a)/b"
+   },
+   "pregunta": "Control discreto de velocidad con equivalente discreto de G(s) = {pt(KG)}/({pt(tau)}s + 1) (ZOH), periodo de muestreo T = {f(T*1000,0)} ms y regulador proporcional de ganancia K_F. ¿Cuál es el valor máximo de K_F que mantiene el sistema estable?",
+   "respuesta": "Kl",
+   "tolerancia": 0.02,
+   "unidad": "",
+   "explicacion": "**Qué se comprueba:** el rango de estabilidad en el plano z (tabla 2).\n\nB₀G(z) = b/(z − a) con a = e^(−T/τ) = {f(a,4)} y b = KG(1 − a) = {f(b,4)}. El lazo cerrado tiene un único polo en z = a − K_F·b, que parte de z = a y se mueve **hacia la izquierda**. El sistema es estable mientras el polo esté dentro del círculo unidad: z > −1 ⇒ a − K_F·b > −1 ⇒ **K_F < (1 + a)/b = {f(Kl,3)}**.\n\nEn continuo el mismo sistema es estable para todo K_F; en discreto el retardo del muestreo impone un límite."
+  },
+  {
+   "id": "p5-pos-cont",
+   "bloque": "7 · Valores de las tablas de la práctica",
+   "tipo": "numerica",
+   "params": {
+    "que": [
+     0,
+     1
+    ],
+    "KG": [
+     2,
+     4,
+     5
+    ],
+    "tau": [
+     0.03,
+     0.05
+    ],
+    "tp": [
+     0.09,
+     0.12,
+     0.15,
+     0.195
+    ],
+    "w": "=pi/tp",
+    "sg": "=1/(2*tau)",
+    "K": "=tau*(w*w+sg*sg)/KG",
+    "Mp": "=100*exp(-pi*sg/w)",
+    "res": "=si(que==0,K,Mp)"
+   },
+   "pregunta": "Control continuo de posición con G(s) = {pt(KG)}/(s({pt(tau)}s + 1)) (°/s/V), realimentación unitaria y regulador proporcional K_F. {si(que==0,'¿Qué K_F da un tiempo de pico de '+f(tp*1000,0)+' ms?','¿Cuánto vale el máximo sobreimpulso (%) del sistema cuando K_F se ajusta para un tiempo de pico de '+f(tp*1000,0)+' ms?')}",
+   "respuesta": "res",
+   "tolerancia": 0.02,
+   "unidad": "",
+   "explicacion": "**Qué se comprueba:** el cálculo de la tabla 3 para tₚ.\n\nLa ecuación característica es s² + s/τ + KG·K_F/τ = 0. Los polos son −σ ± jω con **σ = 1/(2τ) = {f(sg,2)}, constante** (no depende de K_F), y ω² = KG·K_F/τ − σ².\n\ntₚ = π/ω ⇒ ω = π/{pt(tp,3)} = {f(w,2)} rad/s. Entonces **K_F = τ(ω² + σ²)/KG = {f(K,3)}**. El sobreimpulso es Mₚ = e^(−πσ/ω) = e^(−π·{f(sg,2)}/{f(w,2)}) = **{f(Mp,2)} %**.\n\n**Truco:** en este sistema tₛ = π/σ = {f(pi/sg*1000,0)} ms **no cambia** al subir K_F en la zona subamortiguada; solo cambian tₚ y Mₚ."
+  },
+  {
+   "id": "p5-oscila",
+   "bloque": "9 · ¿Puede oscilar la respuesta?",
+   "params": {
+    "q": [
+     0,
+     1,
+     2
+    ],
+    "tau": [
+     0.03,
+     0.05
+    ],
+    "KG": [
+     0.3,
+     2,
+     4
+    ],
+    "T": [
+     0.005,
+     0.01
+    ],
+    "a": "=exp(-T/tau)",
+    "b": "=0.3*(1-a)",
+    "Kd": "=a/b",
+    "Kc": "=1/(4*tau*KG)"
+   },
+   "pregunta": "{sel(q,'En el control **continuo** de velocidad de un motor con G(s) = KG/(τs+1) y regulador proporcional, ¿existe algún valor de K>0 para el que la respuesta presente oscilaciones?','En el control **discreto** de velocidad del mismo motor (equivalente con ZOH, T = '+f(T*1000,0)+' ms, G(s) = 0,3/('+pt(tau)+'s+1)) con regulador proporcional, ¿existe algún valor de K>0 para el que la respuesta oscile?','En el control **continuo de posición** con G(s) = '+pt(KG)+'/(s('+pt(tau)+'s+1)) y regulador proporcional, ¿existe algún valor de K>0 para el que la respuesta oscile?')}",
+   "opciones": [
+    {
+     "t": "No: el único polo de lazo cerrado se mueve por el eje real negativo para cualquier K",
+     "ok": "q==0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Sí: a partir de un cierto K el polo se hace complejo",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Sí: a partir de K = {f(KG,1)} el polo cruza al semiplano derecho",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Solo si K es muy pequeño",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "Sí: para K > {f(Kd,2)} el polo pasa a z < 0 y la respuesta alterna de signo en cada muestra (hasta K = {f((1+a)/b,2)}, donde se vuelve inestable)",
+     "ok": "q==1",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "No: un polo real nunca produce oscilaciones",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "No: para cualquier K el polo se queda entre 0 y 1",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Sí: el polo se hace complejo para K > {f(Kd,2)}",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Sí: para K > {f(Kc,3)} los polos pasan a ser complejos conjugados y aparece sobreimpulso",
+     "ok": "q==2",
+     "mostrar": "q==2"
+    },
+    {
+     "t": "No: es de primer orden",
+     "ok": "0",
+     "mostrar": "q==2"
+    },
+    {
+     "t": "Sí, pero solo cuando K es tan grande que el sistema se hace inestable",
+     "ok": "0",
+     "mostrar": "q==2"
+    },
+    {
+     "t": "No: los polos son siempre reales",
+     "ok": "0",
+     "mostrar": "q==2"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** relacionar la forma del LDR con la existencia de oscilaciones.\n\n{sel(q,'Con un único polo real en s = −(1 + KG·K)/τ, que solo se mueve por el eje real hacia la izquierda, **no hay oscilaciones** para ningún K.','En discreto, el polo de lazo cerrado z = a − K·b parte de z = a = '+f(a,4)+' y avanza hacia la izquierda. Cuando cruza z = 0 (K = a/b = '+f(Kd,2)+') se vuelve negativo: la respuesta alterna de signo muestra a muestra, que es una oscilación a la frecuencia de Nyquist. Sigue siendo estable hasta z = −1, en K = (1+a)/b = '+f((1+a)/b,2)+'. Es una diferencia importante con el caso continuo.','El LDR parte de los polos en 0 y en −1/τ = −'+f(1/tau,1)+', se juntan en s = −'+f(1/(2*tau),1)+' y se separan en vertical: a partir de K = 1/(4τ·KG) = '+f(Kc,3)+' los polos son complejos y hay sobreimpulso. Nunca se llega a inestabilidad.')}"
+  },
+  {
+   "id": "p5-centroide",
+   "bloque": "8 · Reglas de construcción del LDR",
+   "tipo": "numerica",
+   "params": {
+    "p2": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "p3": [
+     8,
+     10,
+     12,
+     15
+    ],
+    "cz": [
+     0,
+     1
+    ],
+    "z": [
+     3,
+     7
+    ],
+    "nAs": "=3-cz",
+    "sa": "=(-(p2+p3)+cz*z)/nAs"
+   },
+   "pregunta": "Un lazo cerrado con regulador proporcional tiene una cadena abierta con polos en s = 0, s = −{p2} y s = −{p3}{si(cz==1,' y un cero en s = −'+f(z,0),'')}. ¿Dónde está el punto de corte (centroide) de las asíntotas del LDR?",
+   "respuesta": "sa",
+   "tolerancia": 0.02,
+   "unidad": "",
+   "explicacion": "**Qué se comprueba:** una de las reglas de construcción del LDR.\n\nHay n = 3 polos y m = {cz} cero(s): n − m = {nAs} asíntotas. El centroide es σₐ = (Σ polos − Σ ceros)/(n − m) = ((0 − {p2} − {p3}){si(cz==1,' − (−'+f(z,0)+')','')})/{nAs} = **{f(sa,3)}**. Los ángulos de las asíntotas son (2q+1)·180°/{nAs}: {si(nAs==3,'60°, 180° y 300°','90° y 270°')}."
+  },
+  {
+   "id": "p5-tramos",
+   "bloque": "8 · Reglas de construcción del LDR",
+   "params": {
+    "q": [
+     0,
+     1
+    ],
+    "p2": [
+     2,
+     4,
+     5
+    ],
+    "p3": [
+     8,
+     10,
+     12
+    ],
+    "zz": [
+     6,
+     7
+    ]
+   },
+   "restricciones": [
+    "q==0 || (zz>p2 && zz<p3)"
+   ],
+   "pregunta": "Un lazo cerrado con regulador proporcional tiene una cadena abierta con polos en s = 0, s = −{p2} y s = −{p3}{si(q==1,' y un cero en s = −'+f(zz,0),'')}. ¿Qué tramos del eje real pertenecen al lugar de las raíces para K > 0?",
+   "opciones": [
+    {
+     "t": "[−{p2}, 0] y (−∞, −{p3}]",
+     "ok": "q==0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "[−{p3}, −{p2}] únicamente",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "(−∞, −{p3}] únicamente",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "[−{p2}, 0] únicamente",
+     "ok": "0",
+     "mostrar": "q==0"
+    },
+    {
+     "t": "[−{p2}, 0] y [−{p3}, −{zz}]",
+     "ok": "q==1",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "[−{p2}, 0] y (−∞, −{p3}]",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "[−{zz}, −{p2}] y (−∞, −{p3}]",
+     "ok": "0",
+     "mostrar": "q==1"
+    },
+    {
+     "t": "Todo el eje real negativo",
+     "ok": "0",
+     "mostrar": "q==1"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** la regla del eje real.\n\nUn punto del eje real pertenece al LDR (K > 0) si **a su derecha hay un número impar de polos y ceros reales** de la cadena abierta. {si(q==0,'Entre −'+f(p2,0)+' y 0 hay 1 (el polo en 0): impar, sí. Entre −'+f(p3,0)+' y −'+f(p2,0)+' hay 2: par, no. A la izquierda de −'+f(p3,0)+' hay 3: impar, sí.','Entre −'+f(p2,0)+' y 0 hay 1: sí. Entre −'+f(zz,0)+' y −'+f(p2,0)+' hay 2: no. Entre −'+f(p3,0)+' y −'+f(zz,0)+' hay 3 (los dos polos y el cero): sí. A la izquierda de −'+f(p3,0)+' hay 4: no. El cero «absorbe» una rama.')}"
+  }
+ ]
+}

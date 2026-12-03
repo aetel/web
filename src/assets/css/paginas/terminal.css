@@ -1,0 +1,53 @@
+.terminal {
+	--verde: #33ff66;
+	background: #0b0f0c;
+	color: var(--verde);
+	font-family: "AndaleMono", "Courier New", monospace;
+	font-size: 0.95rem;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: 0.05em;
+	text-shadow: 0 0 3px rgba(51, 255, 102, 0.6);
+	border-radius: var(--radius);
+	padding: 1.25rem;
+	min-height: 55vh;
+	cursor: text;
+}
+
+.terminal-salida p {
+	margin: 0 0 0.35rem;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.terminal-salida .eco { color: #9dffb4; }
+
+.terminal-linea {
+	display: flex;
+	gap: 0.6rem;
+	align-items: center;
+}
+
+.terminal-prompt { white-space: nowrap; }
+
+.terminal-linea input {
+	flex: 1;
+	min-width: 0;
+	background: transparent;
+	border: 0;
+	outline: 0;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-shadow: inherit;
+	caret-color: var(--verde);
+	caret-shape: block;
+}
+
+.terminal-ayuda { margin-top: 1rem; color: var(--color-muted); font-size: 0.9rem; }
+
+@media (max-width: 700px) {
+	.terminal { font-size: 0.85rem; padding: 1rem; }
+	.terminal-prompt { display: none; }
+}

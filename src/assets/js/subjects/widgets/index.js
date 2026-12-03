@@ -6,6 +6,7 @@ import { canvas } from "../lib/core.js";
 import { SBM_WIDGETS } from "./sbm/index.js";
 import { PROGRESO_WIDGETS } from "./progreso.js";
 import { SISTEMAS_CONTROL_WIDGETS } from "./sistemas-control/index.js";
+import { CTF_WIDGETS } from "./CTF/index.js";
 
 // Figura generada por codigo en una pagina: <div data-widget="figura" data-fig='{"tipo":"lugar", ...}'></div>
 function figura(root) {
@@ -23,5 +24,6 @@ export const REGISTRY = {
 	"quiz-dinamico": quiz,
 	...SBM_WIDGETS,
 	...PROGRESO_WIDGETS,
-	...SISTEMAS_CONTROL_WIDGETS
+	...SISTEMAS_CONTROL_WIDGETS,
+	...CTF_WIDGETS
 };

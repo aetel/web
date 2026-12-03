@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="{{ lang or site.defaultLang }}" class="bp">
+<head>
+{% include "partials/head.njk" %}
+</head>
+<body class="bp-body">
+{{ content | safe }}
+{% for s in js %}{% if s.src %}<script src="{{ s.src }}"{% if s.module %} type="module"{% else %} defer{% endif %}></script>{% else %}<script src="{{ s }}" defer></script>{% endif %}
+{% endfor %}
+</body>
+</html>

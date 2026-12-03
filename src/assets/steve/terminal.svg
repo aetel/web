@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   id="aetel-retro-terminal-svg"
+   viewBox="0 0 460 320"
+   width="100%"
+   height="100%"
+   preserveAspectRatio="xMidYMid meet"
+   version="1.1">
+  <style id="svg-styles">
+    .amber-text {
+      font-family: 'Consolas', 'Courier New', monospace;
+      fill: #ffb000;
+      filter: url(#phosphorGlow);
+      letter-spacing: 0.4px;
+    }
+    .amber-bright {
+      font-family: 'Consolas', 'Courier New', monospace;
+      fill: #ffd56b;
+      font-weight: bold;
+      filter: url(#phosphorGlowStrong);
+    }
+    .amber-dim {
+      font-family: 'Consolas', 'Courier New', monospace;
+      fill: #b87300;
+    }
+    .amber-stroke {
+      stroke: #ffb000;
+      fill: none;
+      filter: url(#phosphorGlow);
+    }
+    .cursor-blink {
+      animation: blinkAnim 1.1s steps(2, start) infinite;
+    }
+    @keyframes blinkAnim {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .power-led {
+      animation: pulseLed 3.2s ease-in-out infinite;
+    }
+    @keyframes pulseLed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .crt-flicker {
+      animation: flickerAnim 7s infinite;
+    }
+    @keyframes flickerAnim {
+      0%, 96%, 100% { opacity: 1; }
+      97% { opacity: 0.92; }
+      98% { opacity: 0.98; }
+      99% { opacity: 0.90; }
+    }
+
+    /* Clases interactivas para controles hardware */
+    .interactive-ctrl {
+      cursor: pointer;
+    }
+    .interactive-ctrl:hover {
+      filter: brightness(1.15);
+    }
+    .keypad-btn {
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .keypad-btn:hover rect.key-cap {
+      fill: #4f483d;
+    }
+    .keypad-btn.pressed rect.key-cap {
+      fill: #c78314;
+    }
+    .keypad-btn.pressed text {
+      fill: #1c1915;
+    }
+    .crt-off #terminal-display {
+      opacity: 0 !important;
+      animation: none !important;
+    }
+    .aux-active .amber-text { fill: #4dff88; }
+    .aux-active .amber-bright { fill: #b3ffcc; }
+    .aux-active .amber-dim { fill: #289e50; }
+    .aux-active .amber-stroke { stroke: #4dff88; }
+  </style>
+
+  <defs>
+    <linearGradient id="casingTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cfc5af" />
+      <stop offset="100%" stop-color="#aba088" />
+    </linearGradient>
+    <linearGradient id="casingFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bdb39c" />
+      <stop offset="55%" stop-color="#9e937c" />
+      <stop offset="100%" stop-color="#786e5a" />
+    </linearGradient>
+    <linearGradient id="casingBottomGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6b6250" />
+      <stop offset="100%" stop-color="#453f33" />
+    </linearGradient>
+    <linearGradient id="bezelInnerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26221d" />
+      <stop offset="50%" stop-color="#38332b" />
+      <stop offset="100%" stop-color="#1c1915" />
+    </linearGradient>
+    <linearGradient id="metalDriveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6b6459" />
+      <stop offset="50%" stop-color="#4e483f" />
+      <stop offset="100%" stop-color="#36312a" />
+    </linearGradient>
+
+    <radialGradient id="crtScreenGrad" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#2b1900" />
+      <stop offset="65%" stop-color="#170c00" />
+      <stop offset="100%" stop-color="#080400" />
+    </radialGradient>
+
+    <linearGradient id="glassGlareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffdf9e" stop-opacity="0.14" />
+      <stop offset="35%" stop-color="#ffb000" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="crtScanlines" width="4" height="3" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1.5" fill="#000000" fill-opacity="0.34" />
+      <rect x="0" y="1.5" width="4" height="1.5" fill="#ffb000" fill-opacity="0.02" />
+    </pattern>
+
+    <clipPath id="crtClip">
+      <path d="M 48,44
+               Q 166,37 284,44
+               Q 292,132 284,220
+               Q 166,227 48,220
+               Q 40,132 48,44 Z" />
+    </clipPath>
+
+    <filter id="phosphorGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.1" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="phosphorGlowStrong" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.1" result="blur1" />
+      <feGaussianBlur stdDeviation="0.7" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="chassisShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+
+    <!-- Logo AETEL Perceptrón -->
+    <g id="aetel-perceptron-mark">
+      <line x1="12" y1="18" x2="43" y2="33" stroke-width="3.2" stroke-linecap="round" />
+      <circle cx="12" cy="18" r="3.4" stroke="none" />
+      <line x1="12" y1="40" x2="40" y2="40" stroke-width="3.2" stroke-linecap="round" />
+      <circle cx="12" cy="40" r="4.6" stroke="none" />
+      <line x1="12" y1="62" x2="43" y2="47" stroke-width="3.2" stroke-linecap="round" />
+      <circle cx="12" cy="62" r="6.2" stroke="none" />
+      <circle cx="58" cy="40" r="18" fill="none" stroke-width="5.2" />
+      <path d="M 75,40 L 89,40 L 89,18 L 106,18" fill="none" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="miter" />
+      <path d="M 103,18 L 92,65 L 104,65 L 106.5,53 L 116,53 L 116,65 L 127,65 L 127,18 Z M 116,25 L 116,44 L 108.5,44 Z"
+            fill-rule="evenodd" stroke="none" />
+      <path d="M 103,14.5 L 246,14.5 L 246,54 L 266,54 L 266,65 L 234,65 L 234,25 L 211,25 L 211,35.5 L 228,35.5 L 228,45.5 L 211,45.5 L 211,54.5 L 230,54.5 L 230,65 L 198,65 L 198,25 L 184,25 L 184,65 L 171,65 L 171,25 L 145,25 L 145,35.5 L 162,35.5 L 162,45.5 L 145,45.5 L 145,54.5 L 164,54.5 L 164,65 L 132,65 L 132,25 L 103,25 Z"
+            stroke="none" />
+    </g>
+  </defs>
+
+  <!-- ================= CAPA 1: CHASIS COMPLETO DE TERMINAL ================= -->
+  <g id="layer-chassis" inkscape:groupmode="layer" inkscape:label="chassis" filter="url(#chassisShadow)">
+    <path d="M 24,8 L 436,8 L 452,24 L 8,24 Z"
+          fill="url(#casingTopGrad)" stroke="#26221b" stroke-width="1.5" />
+    <rect x="8" y="24" width="444" height="270" rx="9"
+          fill="url(#casingFrontGrad)" stroke="#26221b" stroke-width="1.6" />
+    <path d="M 14,294 L 446,294 L 434,310 L 26,310 Z"
+          fill="url(#casingBottomGrad)" stroke="#26221b" stroke-width="1.5" />
+    <rect x="16" y="31" width="428" height="255" rx="6"
+          fill="none" stroke="#5e5647" stroke-width="1.3" />
+
+    <g fill="#595244" stroke="#242019" stroke-width="1">
+      <circle cx="23" cy="38" r="3.5" />
+      <line x1="21" y1="36" x2="25" y2="40" stroke="#242019" stroke-width="1.1" />
+      <circle cx="437" cy="38" r="3.5" />
+      <line x1="435" y1="40" x2="439" y2="36" stroke="#242019" stroke-width="1.1" />
+      <circle cx="23" cy="279" r="3.5" />
+      <line x1="20.5" y1="279" x2="25.5" y2="279" stroke="#242019" stroke-width="1.1" />
+      <circle cx="437" cy="279" r="3.5" />
+      <line x1="437" y1="276.5" x2="437" y2="281.5" stroke="#242019" stroke-width="1.1" />
+    </g>
+  </g>
+
+  <!-- ================= CAPA 2: HARDWARE Y CONTROLES INTERACTIVOS ================= -->
+  <g id="layer-hardware" inkscape:groupmode="layer" inkscape:label="hardware">
+    <rect x="30" y="34" width="272" height="198" rx="11"
+          fill="url(#bezelInnerGrad)" stroke="#171411" stroke-width="1.8" />
+    <rect x="37" y="39" width="258" height="188" rx="9"
+          fill="#120f0c" stroke="#474036" stroke-width="1.1" />
+
+    <!-- PLACA METÁLICA INFERIOR CON EL LOGO AETEL PERCEPTRÓN (Único logo en la carcasa) -->
+    <g id="aetel-retro-badge" transform="translate(34, 241)">
+      <rect x="0" y="0" width="146" height="36" rx="2.5" fill="#1b1814" stroke="#4f483b" stroke-width="1.2" />
+      <circle cx="4.5" cy="4.5" r="1.2" fill="#756d5e" />
+      <circle cx="141.5" cy="4.5" r="1.2" fill="#756d5e" />
+      <circle cx="4.5" cy="31.5" r="1.2" fill="#756d5e" />
+      <circle cx="141.5" cy="31.5" r="1.2" fill="#756d5e" />
+
+      <use href="#aetel-perceptron-mark" transform="translate(7, 3.5) scale(0.36)" fill="#ece6d3" stroke="#ece6d3" />
+
+      <line x1="107" y1="6" x2="107" y2="30" stroke="#474036" stroke-width="0.8" />
+      <text x="125" y="14.5" font-family="monospace" font-size="4.2" font-weight="bold" fill="#d6cbb5" text-anchor="middle">MK.IV</text>
+      <rect x="111" y="19" width="28" height="8.5" rx="1" fill="#c78314" />
+      <text x="125" y="25" font-family="monospace" font-size="4.3" font-weight="bold" fill="#1c1915" text-anchor="middle">404</text>
+    </g>
+
+    <!-- PANEL DE INTERRUPTORES INTERACTIVOS (POWER, CRT, AUX, LOCK) -->
+    <g transform="translate(190, 241)">
+      <rect x="0" y="0" width="112" height="36" rx="2.5" fill="#38332b" stroke="#1c1915" stroke-width="1.1" />
+      <!-- LED Power -->
+      <circle id="led-power" cx="16" cy="15" r="4.5" fill="#ffb000" class="power-led" filter="url(#phosphorGlowStrong)" />
+      <text x="16" y="27.5" font-family="sans-serif" font-size="3.6" font-weight="bold" fill="#d6cbb5" text-anchor="middle">POWER</text>
+
+      <!-- Interruptor CRT (Enciende/Apaga la pantalla CRT) -->
+      <g id="ctrl-crt" class="interactive-ctrl" role="button" tabindex="0" aria-label="Interruptor CRT">
+        <rect x="35" y="9" width="20" height="12" rx="1.2" fill="#171411" stroke="#635b4b" stroke-width="0.9" />
+        <rect id="switch-crt-thumb" x="45" y="10.2" width="8.5" height="9.6" rx="0.8" fill="#c78314" />
+        <text x="45" y="27.5" font-family="sans-serif" font-size="3.4" fill="#b8ae98" text-anchor="middle">CRT</text>
+      </g>
+
+      <!-- Interruptor AUX (Alterna modo diagnóstico / fósforo verde-ámbar) -->
+      <g id="ctrl-aux" class="interactive-ctrl" role="button" tabindex="0" aria-label="Interruptor AUX">
+        <rect x="65" y="9" width="20" height="12" rx="1.2" fill="#171411" stroke="#635b4b" stroke-width="0.9" />
+        <rect id="switch-aux-thumb" x="66.5" y="10.2" width="8.5" height="9.6" rx="0.8" fill="#8f3b1e" />
+        <text x="75" y="27.5" font-family="sans-serif" font-size="3.4" fill="#b8ae98" text-anchor="middle">AUX</text>
+      </g>
+
+      <!-- Llave LOCK -->
+      <g id="ctrl-lock" class="interactive-ctrl" role="button" tabindex="0" aria-label="Cerradura LOCK">
+        <circle cx="97" cy="15" r="5.5" fill="#6b6459" stroke="#171411" stroke-width="1" />
+        <rect id="lock-key-slot" x="95.8" y="11" width="2.4" height="8" fill="#171411" transform="rotate(0 97 15)" />
+        <text x="97" y="27.5" font-family="sans-serif" font-size="3.4" fill="#b8ae98" text-anchor="middle">LOCK</text>
+      </g>
+    </g>
+
+    <!-- PANEL DERECHO -->
+    <g transform="translate(314, 35)">
+      <!-- Módulo 1: MAGNETIC TAPE UNIT INTERACTIVO -->
+      <g id="ctrl-tape-unit">
+        <rect x="0" y="0" width="122" height="68" rx="4" fill="url(#metalDriveGrad)" stroke="#24201a" stroke-width="1.3" />
+        <text x="61" y="10" font-family="sans-serif" font-size="4.8" font-weight="bold" fill="#d6cbb5" text-anchor="middle" letter-spacing="0.8">MAGNETIC TAPE UNIT</text>
+
+        <!-- Ranura de cinta (clic para insertar/extraer cinta) -->
+        <g id="tape-slot-area" class="interactive-ctrl">
+          <rect x="12" y="16" width="98" height="10" rx="1.5" fill="#14120f" stroke="#756d5e" stroke-width="0.9" />
+          <rect x="44" y="14" width="34" height="14" rx="1" fill="#26221c" />
+          <rect x="18" y="19.5" width="86" height="3" fill="#090806" />
+          <!-- Cartucho de cinta visible cuando está insertado -->
+          <g id="tape-cartridge-visual" opacity="0">
+            <rect x="20" y="17.2" width="82" height="7.6" rx="1" fill="#c78314" stroke="#1c1915" stroke-width="0.7" />
+            <text x="61" y="22.4" font-family="monospace" font-size="3.8" font-weight="bold" fill="#1c1915" text-anchor="middle">TAPE-04 // AETEL_BACKUP</text>
+          </g>
+        </g>
+
+        <!-- Botón EJECT / LOAD interactivo -->
+        <g id="btn-tape-eject" class="interactive-ctrl">
+          <rect x="74" y="32.5" width="34" height="9" rx="1.3" fill="#9e937c" stroke="#24201a" stroke-width="0.9" />
+          <text id="btn-tape-label" x="91" y="38.5" font-family="sans-serif" font-size="4.0" font-weight="bold" fill="#1c1915" text-anchor="middle">INSERT</text>
+        </g>
+        <rect id="tape-status-led" x="14" y="34.5" width="10" height="5" rx="0.8" fill="#ffb000" filter="url(#phosphorGlow)" />
+        <text id="tape-status-text" x="28" y="38.6" font-family="monospace" font-size="4.2" fill="#e6d9c1">NO TAPE</text>
+
+        <!-- Franja estado clearance -->
+        <rect x="12" y="47" width="98" height="15" rx="1.5" fill="#d49b2a" stroke="#24201a" stroke-width="0.9" />
+        <text id="tape-banner-title" x="61" y="53.5" font-family="sans-serif" font-size="4.1" font-weight="900" fill="#1c1915" text-anchor="middle">RESTRICTED ARCHIVE</text>
+        <text id="tape-banner-sub" x="61" y="59.2" font-family="monospace" font-size="3.8" font-weight="bold" fill="#1c1915" text-anchor="middle">CLEARANCE LEVEL 0</text>
+      </g>
+
+      <!-- Módulo 2: PAD NUMÉRICO DE 8 BOTONES (1 AL 8) EN LUGAR DEL LOGO REPETIDO -->
+      <g id="numeric-keypad-module" transform="translate(0, 75)">
+        <rect x="0" y="0" width="122" height="112" rx="4" fill="#2b2620" stroke="#14120f" stroke-width="1.3" />
+        <rect x="5" y="5" width="112" height="102" rx="2.5" fill="none" stroke="#474036" stroke-width="0.9" />
+
+        <!-- Visor LED de secuencia del teclado numérico -->
+        <rect x="12" y="10" width="98" height="14" rx="1.5" fill="#120d05" stroke="#595043" stroke-width="0.9" />
+        <text id="keypad-led-display" x="61" y="19.5" font-family="monospace" font-size="6.4" font-weight="bold" fill="#ffb000" text-anchor="middle" letter-spacing="2.2" filter="url(#phosphorGlow)">[ ---- ]</text>
+
+        <!-- Rejilla de 8 botones (4 columnas x 2 filas: 1..4 arriba, 5..8 abajo) -->
+        <!-- Fila 1: 1, 2, 3, 4 -->
+        <g class="keypad-btn" data-key="1" transform="translate(12, 31)">
+          <rect x="0" y="0" width="21.5" height="28" rx="2.5" fill="#171411" />
+          <rect class="key-cap" x="1" y="1" width="19.5" height="24.5" rx="2" fill="#3d372e" stroke="#6b6254" stroke-width="0.8" />
+          <text x="10.75" y="17" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ece6d3" text-anchor="middle">1</text>
+        </g>
+        <g class="keypad-btn" data-key="2" transform="translate(37.5, 31)">
+          <rect x="0" y="0" width="21.5" height="28" rx="2.5" fill="#171411" />
+          <rect class="key-cap" x="1" y="1" width="19.5" height="24.5" rx="2" fill="#3d372e" stroke="#6b6254" stroke-width="0.8" />
+          <text x="10.75" y="17" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ece6d3" text-anchor="middle">2</text>
+        </g>
+        <g class="keypad-btn" data-key="3" transform="translate(63, 31)">
+          <rect x="0" y="0" width="21.5" height="28" rx="2.5" fill="#171411" />
+          <rect class="key-cap" x="1" y="1" width="19.5" height="24.5" rx="2" fill="#3d372e" stroke="#6b6254" stroke-width="0.8" />
+          <text x="10.75" y="17" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ece6d3" text-anchor="middle">3</text>
+        </g>
+        <g class="keypad-btn" data-key="4" transform="translate(88.5, 31)">
+          <rect x="0" y="0" width="21.5" height="28" rx="2.5" fill="#171411" />
+          <rect class="key-cap" x="1" y="1" width="19.5" height="24.5" rx="2" fill="#3d372e" stroke="#6b6254" stroke-width="0.8" />
+          <text x="10.75" y="17" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ece6d3" text-anchor="middle">4</text>
+        </g>
+
+        <!-- Fila 2: 5, 6, 7, 8 -->
+        <g class="keypad-btn" data-key="5" transform="translate(12, 64)">
+          <rect x="0" y="0" width="21.5" height="28" rx="2.5" fill="#171411" />
+          <rect class="key-cap" x="1" y="1" width="19.5" height="24.5" rx="2" fill="#3d372e" stroke="#6b6254" stroke-width="0.8" />
+          <text x="10.75" y="17" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ece6d3" text-anchor="middle">5</text>
+        </g>
+        <g class="keypad-btn" data-key="6" transform="translate(37.5, 64)">
+          <rect x="0" y="0" width="21.5" height="28" rx="2.5" fill="#171411" />
+          <rect class="key-cap" x="1" y="1" width="19.5" height="24.5" rx="2" fill="#3d372e" stroke="#6b6254" stroke-width="0.8" />
+          <text x="10.75" y="17" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ece6d3" text-anchor="middle">6</text>
+        </g>
+        <g class="keypad-btn" data-key="7" transform="translate(63, 64)">
+          <rect x="0" y="0" width="21.5" height="28" rx="2.5" fill="#171411" />
+          <rect class="key-cap" x="1" y="1" width="19.5" height="24.5" rx="2" fill="#3d372e" stroke="#6b6254" stroke-width="0.8" />
+          <text x="10.75" y="17" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ece6d3" text-anchor="middle">7</text>
+        </g>
+        <g class="keypad-btn" data-key="8" transform="translate(88.5, 64)">
+          <rect x="0" y="0" width="21.5" height="28" rx="2.5" fill="#171411" />
+          <rect class="key-cap" x="1" y="1" width="19.5" height="24.5" rx="2" fill="#3d372e" stroke="#6b6254" stroke-width="0.8" />
+          <text x="10.75" y="17" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ece6d3" text-anchor="middle">8</text>
+        </g>
+
+        <text x="61" y="102" font-family="monospace" font-size="3.4" fill="#9e937c" text-anchor="middle" letter-spacing="0.6">OVERRIDE KEYPAD [1-8]</text>
+      </g>
+
+      <!-- Módulo 3: KNOBS INTERACTIVOS (FREQ y GAIN) + Rejilla -->
+      <g transform="translate(0, 194)">
+        <rect x="0" y="0" width="122" height="48" rx="4" fill="#464035" stroke="#24201a" stroke-width="1.3" />
+
+        <!-- Knob 1: FREQ -->
+        <g id="knob-freq" class="interactive-ctrl" transform="translate(24, 20)">
+          <circle cx="0" cy="0" r="11" fill="#24201a" stroke="#12100d" stroke-width="1" />
+          <circle cx="0" cy="0" r="7.8" fill="#6b6459" stroke="#8c8375" stroke-width="0.7" />
+          <line id="knob-freq-needle" x1="0" y1="0" x2="0" y2="-6.8" stroke="#ffb000" stroke-width="1.7" stroke-linecap="round" transform="rotate(-45)" />
+        </g>
+        <text id="label-freq" x="24" y="39" font-family="sans-serif" font-size="3.6" font-weight="bold" fill="#d6cbb5" text-anchor="middle">FREQ 88</text>
+
+        <!-- Knob 2: GAIN -->
+        <g id="knob-gain" class="interactive-ctrl" transform="translate(58, 20)">
+          <circle cx="0" cy="0" r="11" fill="#24201a" stroke="#12100d" stroke-width="1" />
+          <circle cx="0" cy="0" r="7.8" fill="#6b6459" stroke="#8c8375" stroke-width="0.7" />
+          <line id="knob-gain-needle" x1="0" y1="0" x2="0" y2="-6.8" stroke="#ffb000" stroke-width="1.7" stroke-linecap="round" transform="rotate(35)" />
+        </g>
+        <text id="label-gain" x="58" y="39" font-family="sans-serif" font-size="3.6" font-weight="bold" fill="#d6cbb5" text-anchor="middle">GAIN 75%</text>
+
+        <!-- Rejilla de altavoz integrada -->
+        <g fill="#1c1914">
+          <rect x="78" y="9" width="34" height="3.2" rx="1.4" />
+          <rect x="78" y="16" width="34" height="3.2" rx="1.4" />
+          <rect x="78" y="23" width="34" height="3.2" rx="1.4" />
+          <rect x="78" y="30" width="34" height="3.2" rx="1.4" />
+          <rect x="78" y="37" width="34" height="3.2" rx="1.4" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= CAPA 3: PANTALLA CRT ÁMBAR INTERACTIVA ================= -->
+  <g id="layer-crt-screen" inkscape:groupmode="layer" inkscape:label="screen" clip-path="url(#crtClip)">
+    <rect id="crt-bg-rect" x="36" y="38" width="260" height="192" fill="url(#crtScreenGrad)" />
+
+    <g id="terminal-display" class="crt-flicker">
+      <text x="56" y="60" class="amber-dim" font-size="6.6">AETEL-OS // PERCEPTRON MAINFRAME</text>
+      <text id="hud-telemetry" x="276" y="60" class="amber-dim" font-size="6.0" text-anchor="end">F:88Hz G:75%</text>
+      <line x1="56" y1="64" x2="276" y2="64" class="amber-stroke" stroke-width="0.8" />
+
+      <!-- Contenedor dinámico para el historial y mensajes del terminal -->
+      <g id="terminal-lines-group">
+        <rect x="60" y="70" width="212" height="44" rx="2.5" class="amber-stroke" stroke-width="1.1" />
+        <rect x="60" y="70" width="212" height="11" fill="#ffb000" fill-opacity="0.22" />
+        <text x="166" y="78.2" class="amber-bright" font-size="7.5" text-anchor="middle">⚠ SYSTEM FAULT // ERROR 404</text>
+        <text x="166" y="94.5" class="amber-bright" font-size="13.5" text-anchor="middle" letter-spacing="1.6">SECTOR NOT FOUND</text>
+        <text x="166" y="107.5" class="amber-text" font-size="6.8" text-anchor="middle">NODO DESCONOCIDO EN LA RED DE AETEL</text>
+
+        <text x="58" y="128" class="amber-text" font-size="6.6">&gt; MOUNT /AETEL/PERCEPTRON_NODE ... [ERR]</text>
+        <text x="58" y="139" class="amber-text" font-size="6.6">&gt; ESCRIBE 'HELP' PARA VER COMANDOS CTF</text>
+        <text x="58" y="150" class="amber-dim"  font-size="6.4">&gt; USA LOS DIALES, LA CINTA O EL PAD [1-8]</text>
+      </g>
+
+      <!-- Línea de entrada de comandos activa -->
+      <text id="terminal-prompt" x="58" y="191" class="amber-bright" font-size="7.4">GUEST@AETEL:~$ <tspan id="terminal-input-text"></tspan><tspan id="terminal-cursor" class="cursor-blink">█</tspan></text>
+
+      <!-- Barra de estado inferior -->
+      <line x1="56" y1="201" x2="276" y2="201" class="amber-stroke" stroke-width="0.6" stroke-dasharray="2,2" />
+      <text id="status-mem" x="56" y="210" class="amber-dim" font-size="6.0">MEM: 64K OK</text>
+      <text id="status-node" x="166" y="210" class="amber-dim" font-size="6.0" text-anchor="middle">[CTF-NODE-01]</text>
+      <text id="status-net" x="276" y="210" class="amber-dim" font-size="6.0" text-anchor="end">MADRID // ONLINE</text>
+    </g>
+
+    <rect x="36" y="38" width="260" height="192" fill="url(#crtScanlines)" pointer-events="none" />
+    <path d="M 48,44 Q 166,37 284,44 Q 292,132 284,220 Q 166,227 48,220 Q 40,132 48,44 Z"
+          fill="url(#glassGlareGrad)" stroke="#000000" stroke-width="4.5" stroke-opacity="0.58" pointer-events="none" />
+  </g>
+</svg>

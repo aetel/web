@@ -10,6 +10,8 @@
 {{ content | safe }}
 </main>
 {% include "partials/footer.njk" %}
+<script type="application/json" id="luces-datos">{{ luces | dump | safe }}</script>
+<script src="/assets/js/luces.js" type="module"></script>
 {# Front matter: css: [url...] (va en <head>), js: [url | { src, module }] (al final del body) #}
 {% for s in js %}{% if s.src %}<script src="{{ s.src }}"{% if s.module %} type="module"{% else %} defer{% endif %}></script>{% else %}<script src="{{ s }}" defer></script>{% endif %}
 {% endfor %}

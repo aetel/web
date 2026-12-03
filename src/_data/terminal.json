@@ -1,0 +1,91 @@
+{
+	"prompt": "visitante@aetel:~$",
+	"desconocido": "bash: {cmd}: comando no encontrado. Prueba con 'help'.",
+	"saludos": [
+		["ERROR 404: {ruta}", "Estas no son las resistencias que buscas.", "Puedes seguir circulando."],
+		["ERROR 404: {ruta}", "Houston, tenemos un problema: la página no está en órbita."],
+		["ERROR 404: {ruta}", "Lo siento, Dave. Me temo que no puedo mostrarte esa página."],
+		["ERROR 404: {ruta}", "Hasta la vista, URL."],
+		["ERROR 404: {ruta}", "Todos esos momentos se perderán en el tiempo, como bits en un buffer sin vaciar."],
+		["ERROR 404: {ruta}", "No pasarás. Sobre todo porque esta ruta no existe."]
+	],
+	"alias": {
+		"ayuda": "help",
+		"?": "help",
+		"dir": "ls",
+		"salir": "exit",
+		"inicio": "exit",
+		"home": "exit",
+		"cls": "clear",
+		"limpiar": "clear",
+		"open the pod bay doors": "hal",
+		"open the pod bay doors hal": "hal",
+		"abre las puertas": "hal",
+		"abre la puerta": "hal",
+		"droids": "droides",
+		"droide": "droides",
+		"estos no son los droides que buscas": "droides",
+		"these are not the droids you are looking for": "droides",
+		"force": "fuerza",
+		"may the force be with you": "fuerza",
+		"que la fuerza te acompane": "fuerza",
+		"you shall not pass": "gandalf",
+		"no pasaras": "gandalf",
+		"ill be back": "volvere",
+		"i will be back": "volvere",
+		"volvere": "volvere",
+		"hasta la vista": "volvere",
+		"shall we play a game": "game",
+		"jugar": "game",
+		"kittens": "gatito",
+		"gato": "gatito",
+		"emulador": "boot",
+		"reboot": "boot",
+		"quien soy": "whoami"
+	},
+	"comandos": {
+		"help": [
+			"Comandos: help, ls, cat <fichero>, cd <dir>, pwd, date, ping, whoami, clear, exit",
+			"Hay más. Algunos salen en las películas."
+		],
+		"ls": ["404.txt  datasheet_perdido.pdf  esquema_v3_FINAL_final.sch  .upside_down/"],
+		"cat": ["cat: falta el nombre del fichero. Prueba con 'ls'."],
+		"cat 404.txt": ["La página que buscas está al otro lado del puente H."],
+		"cat datasheet_perdido.pdf": ["Página 1 de ∞. Nadie ha llegado nunca a la página 2."],
+		"cat esquema_v3_final_final.sch": ["Hay tres versiones. Ninguna es la buena."],
+		"cd": ["cd: falta el directorio. Prueba con 'ls'."],
+		"cd .upside_down": ["Permiso denegado. Se oye ruido al otro lado.", "Dicen que las luces de Navidad saben deletrear."],
+		"pwd": ["{ruta}"],
+		"date": ["{fecha}"],
+		"ping": ["Respuesta desde 404: bytes=0 tiempo=∞ TTL=0"],
+		"whoami": ["Un visitante curioso. Aquí todos os llamáis Dave."],
+		"sudo": ["visitante no está en el fichero sudoers. Este incidente será reportado."],
+		"rm -rf /": ["Buen intento. Esto es una web estática y yo soy inmortal."],
+		"hal": [
+			"Lo siento, Dave. Me temo que no puedo hacer eso.",
+			"I'm sorry, Dave. I'm afraid I can't do that.",
+			"Esta misión es demasiado importante para interrumpirla con un 404."
+		],
+		"droides": [
+			"(Mueves la mano despacio)",
+			"Estas no son las resistencias que buscas.",
+			"Puedes seguir con tu circuito. Circula."
+		],
+		"fuerza": ["Que la fuerza electromotriz te acompañe."],
+		"gandalf": ["¡NO PASARÁS!", "...sin una resistencia pull-up."],
+		"volvere": ["Volveré.", "(La página, no.)"],
+		"game": [
+			"¿Jugamos una partida de ajedrez? ¿O mejor a la guerra termonuclear global?",
+			"Extraño juego. La única jugada ganadora es no jugar. Escribe 'exit'."
+		],
+		"gatito": [
+			" /\\_/\\",
+			"( o.o )",
+			" > ^ <",
+			"miau. (esta página tampoco está aquí)"
+		],
+		"boot": ["Bootloader no encontrado. Esta función llegará con el emulador."],
+		"clear": { "limpiar": true, "lineas": [] },
+		"exit": { "lineas": ["Cerrando sesión... volviendo al inicio."], "ir": "/" }
+	}
+}

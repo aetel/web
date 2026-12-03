@@ -95,8 +95,8 @@ export function codeBox(parent) {
 
 // Selector de planta + deslizador de ganancia K (se reconstruye al cambiar de planta) + botones con valores de K.
 // plantas: [{ id, txt }]; rango(pl) -> { min, max, paso }; inicial(pl) -> K; atajos(pl) -> [[texto, K], ...].
-export function panelK(controls, { titulo, plantas, rango, inicial, atajos, etiqueta = "Ganancia K", onChange }) {
-	const sel = select(controls, titulo, plantas.map((p) => [p.id, p.txt]), plantas[0].id, () => {
+export function panelK(controls, { titulo, plantas, rango, inicial, atajos, etiqueta = "Ganancia K", idInicial, onChange }) {
+	const sel = select(controls, titulo, plantas.map((p) => [p.id, p.txt]), idInicial || plantas[0].id, () => {
 		construye();
 		onChange();
 	});
@@ -120,5 +120,20 @@ export function panelK(controls, { titulo, plantas, rango, inicial, atajos, etiq
 		}
 	}
 	construye();
-	return { planta, get K() { return sk.value; } };
+	return { planta, get K() { return sk.value; }, set K(v) { sk.value = v; } };
+}
+
+// Casilla de verificacion con etiqueta. Devuelve { value (lectura y escritura), el }.
+export function casilla(parent, label, value, onInput) {
+	const lab = el("label", "wg-label", parent);
+	const inp = el("input", "", lab);
+	inp.type = "checkbox";
+	inp.checked = !!value;
+	lab.append(" " + label);
+	inp.addEventListener("change", onInput);
+	return {
+		el: inp,
+		get value() { return inp.checked; },
+		set value(v) { inp.checked = !!v; }
+	};
 }

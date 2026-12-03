@@ -1,0 +1,13 @@
+{
+	"desde": "11-29",
+	"hasta": "01-06",
+	"espera": 40,
+	"mensajes": ["FELIZ NAVIDAD", "AETEL", "HOLA", "RUN"],
+	"respuestas": {
+		"HELP": "RIGHT HERE",
+		"RUN": "TOO LATE",
+		"HOLA": "FELIZ NAVIDAD",
+		"AETEL": "SOMOS AETEL",
+		"EMU": "BOOT"
+	}
+}

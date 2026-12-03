@@ -1,0 +1,246 @@
+---
+layout: blueprint.njk
+title: UPS48-REV-C
+description: Documento interno. No distribuir.
+lang: es
+permalink: /intern/ups48-revc.html
+noindex: true
+eleventyExcludeFromCollections: true
+css:
+  - /assets/css/paginas/ups-blueprint.css
+js:
+  - src: /assets/js/paginas/ups-blueprint.js
+    module: true
+---
+<div class="bp-wrap">
+
+	<header class="bp-head">
+		<div>
+			<h1>CARGADOR UPS · RAMA DE CARGA HS-1/L1</h1>
+			<p class="bp-sub">Buck síncrono que carga el banco de plomo-ácido de 48&nbsp;V del UPS de respaldo de AETEL.
+				Sonda las puertas, la bobina y las bornas de entrada/salida; flashea un perfil de control distinto
+				y observa qué ve realmente <code>STEVE</code> por red.</p>
+		</div>
+		<div class="bp-docnum">
+			DOC <b>UPS48-REV-C</b><br>
+			HOJA 1/1 · ESCALA N/A<br>
+			ORIGEN: <span id="bp-origin">app/control.c</span>
+		</div>
+		<div class="bp-stamp">NO DISTRIBUIR</div>
+	</header>
+
+	<div class="bp-grid">
+
+		<section class="bp-panel">
+			<h2>Esquema simplificado <span class="bp-tag">rama HS-1 · Q3/Q5 fijos</span></h2>
+			<div class="bp-schem-wrap">
+				<svg class="bp-schem" viewBox="0 0 900 345" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Esquemático del cargador buck con puntas de sonda">
+
+					<!-- MCU + sensor -->
+					<rect class="ic" x="300" y="14" width="180" height="46"/>
+					<text class="lbl-title" x="390" y="33" text-anchor="middle">STM32F429ZI</text>
+					<text class="lbl-small" x="390" y="48" text-anchor="middle">HRTIM1 · ADC1 · OTA</text>
+
+					<rect class="ic" x="540" y="14" width="150" height="46"/>
+					<text class="lbl-title" x="615" y="33" text-anchor="middle">INA226</text>
+					<text class="lbl-small" x="615" y="48" text-anchor="middle">sensor V / I</text>
+					<line x1="480" y1="38" x2="540" y2="38"/>
+
+					<!-- lineas de PWM hacia el driver (informativo) -->
+					<path class="flow" d="M300,60 L300,75 L50,75 L50,130"/>
+					<text class="lbl-small" x="110" y="70">PWM1H / PWM1L</text>
+
+					<!-- lazo de realimentacion hacia el sensor -->
+					<path class="flow" d="M650,100 L650,90 L615,90 L615,60"/>
+
+					<!-- driver de puerta -->
+					<rect x="30" y="130" width="40" height="140" rx="2"/>
+					<text class="lbl-small" x="50" y="196" text-anchor="middle" transform="rotate(-90 50 196)">DRV EG3112</text>
+
+					<!-- bus de entrada (VIN) -->
+					<path d="M15,100 L70,100" stroke-dasharray="4 3"/>
+					<text class="lbl-node" x="16" y="88">VBUS</text>
+					<text class="lbl-small" x="16" y="118">+72&nbsp;V (bus)</text>
+					<line x1="70" y1="100" x2="170" y2="100"/>
+
+					<!-- C_IN -->
+					<line x1="100" y1="100" x2="100" y2="166"/>
+					<line x1="88" y1="166" x2="112" y2="166"/>
+					<line x1="88" y1="174" x2="112" y2="174"/>
+					<line x1="100" y1="174" x2="100" y2="300"/>
+					<text class="lbl-small" x="118" y="173">C_IN</text>
+
+					<!-- pata de conmutacion izquierda: Q2 / Q4 -->
+					<line x1="170" y1="100" x2="170" y2="130"/>
+					<rect x="150" y="130" width="40" height="36"/>
+					<text class="lbl-node" x="170" y="152" text-anchor="middle">Q2</text>
+					<line x1="170" y1="166" x2="170" y2="200"/>
+					<circle class="node" cx="170" cy="200" r="3" fill="#7fa9d6"/>
+					<text class="lbl-node" x="180" y="196">HS1</text>
+					<line x1="170" y1="200" x2="170" y2="235"/>
+					<rect x="150" y="235" width="40" height="36"/>
+					<text class="lbl-node" x="170" y="257" text-anchor="middle">Q4</text>
+					<line x1="170" y1="271" x2="170" y2="300"/>
+
+					<!-- puertas Q2/Q4 -->
+					<line x1="70" y1="148" x2="150" y2="148"/>
+					<g class="bp-probe" data-probe="g1h" tabindex="0" role="button" aria-pressed="false" aria-label="Sonda Gate1-H, puerta de Q2">
+						<circle class="ring" cx="100" cy="148" r="9"/>
+						<circle class="dot" cx="100" cy="148" r="2.4"/>
+						<text class="lbl-probe" x="100" y="136" text-anchor="middle">G1H</text>
+					</g>
+					<line x1="70" y1="253" x2="150" y2="253"/>
+					<g class="bp-probe" data-probe="g1l" tabindex="0" role="button" aria-pressed="false" aria-label="Sonda Gate1-L, puerta de Q4">
+						<circle class="ring" cx="100" cy="253" r="9"/>
+						<circle class="dot" cx="100" cy="253" r="2.4"/>
+						<text class="lbl-probe" x="100" y="276" text-anchor="middle">G1L</text>
+					</g>
+
+					<!-- VIN de la rama (punto de sonda sobre el carril de entrada) -->
+					<g class="bp-probe" data-probe="vin" tabindex="0" role="button" aria-pressed="false" aria-label="Sonda VIN, entrada de la rama">
+						<circle class="ring" cx="128" cy="100" r="9"/>
+						<circle class="dot" cx="128" cy="100" r="2.4"/>
+						<text class="lbl-probe" x="128" y="88" text-anchor="middle">VIN</text>
+					</g>
+
+					<!-- inductor L1 -->
+					<path d="M170,200 C185,180 200,220 215,200 C230,180 245,220 260,200 C275,180 290,220 305,200 C320,180 335,220 350,200 L430,200"/>
+					<text class="lbl-node" x="260" y="186" text-anchor="middle">L1 · 22&nbsp;µH</text>
+					<line x1="260" y1="200" x2="260" y2="163"/>
+					<g class="bp-probe" data-probe="l1" tabindex="0" role="button" aria-pressed="false" aria-label="Sonda sobre L1, corriente de bobina">
+						<circle class="ring" cx="260" cy="156" r="9"/>
+						<circle class="dot" cx="260" cy="156" r="2.4"/>
+						<text class="lbl-probe" x="260" y="144" text-anchor="middle">L1</text>
+					</g>
+
+					<!-- pata de conmutacion derecha: Q3 / Q5 (fijos) -->
+					<line x1="430" y1="100" x2="430" y2="130"/>
+					<rect class="fixed" x="410" y="130" width="40" height="36" opacity="0.55"/>
+					<text class="lbl-node" x="430" y="152" text-anchor="middle" opacity="0.7">Q3</text>
+					<line x1="430" y1="166" x2="430" y2="200" opacity="0.7"/>
+					<circle cx="430" cy="200" r="3" fill="#7fa9d6"/>
+					<text class="lbl-node" x="440" y="196">HS2</text>
+					<line x1="430" y1="200" x2="430" y2="235" opacity="0.7"/>
+					<rect class="fixed" x="410" y="235" width="40" height="36" opacity="0.55"/>
+					<text class="lbl-node" x="430" y="257" text-anchor="middle" opacity="0.7">Q5</text>
+					<line x1="430" y1="271" x2="430" y2="300" opacity="0.7"/>
+					<text class="lbl-small" x="478" y="192">Q3 ON / Q5 OFF</text>
+					<text class="lbl-small" x="478" y="204">(fijos de fábrica)</text>
+
+					<!-- bus de salida (VOUT) -->
+					<line x1="430" y1="100" x2="560" y2="100"/>
+					<line x1="490" y1="100" x2="490" y2="166"/>
+					<line x1="478" y1="166" x2="502" y2="166"/>
+					<line x1="478" y1="174" x2="502" y2="174"/>
+					<line x1="490" y1="174" x2="490" y2="300"/>
+					<text class="lbl-small" x="508" y="173">C_OUT</text>
+
+					<!-- shunt de salida -->
+					<path d="M560,100 L568,100 L572,90 L580,110 L588,90 L596,110 L604,90 L608,100 L616,100"/>
+					<text class="lbl-small" x="588" y="86" text-anchor="middle">R_SH</text>
+
+					<!-- cable hasta el banco -->
+					<path d="M616,100 C624,92 632,108 640,100 C648,92 656,108 664,100 L676,100"/>
+					<text class="lbl-small" x="640" y="86" text-anchor="middle">cable</text>
+
+					<g class="bp-probe" data-probe="vbat" tabindex="0" role="button" aria-pressed="false" aria-label="Sonda VOUT, salida hacia el banco de baterías">
+						<circle class="ring" cx="676" cy="100" r="9"/>
+						<circle class="dot" cx="676" cy="100" r="2.4"/>
+						<text class="lbl-probe" x="676" y="88" text-anchor="middle">VOUT</text>
+					</g>
+
+					<!-- banco de baterias -->
+					<line x1="676" y1="100" x2="710" y2="100"/>
+					<line x1="710" y1="100" x2="710" y2="128"/>
+					<g stroke="#7fa9d6">
+						<line x1="690" y1="132" x2="730" y2="132" stroke-width="2.4"/>
+						<line x1="700" y1="142" x2="720" y2="142"/>
+						<line x1="690" y1="160" x2="730" y2="160" stroke-width="2.4"/>
+						<line x1="700" y1="170" x2="720" y2="170"/>
+						<line x1="690" y1="188" x2="730" y2="188" stroke-width="2.4"/>
+						<line x1="700" y1="198" x2="720" y2="198"/>
+						<line x1="690" y1="216" x2="730" y2="216" stroke-width="2.4"/>
+						<line x1="700" y1="226" x2="720" y2="226"/>
+					</g>
+					<line x1="710" y1="226" x2="710" y2="300"/>
+					<text class="lbl-node" x="745" y="150">48&nbsp;V</text>
+					<text class="lbl-small" x="745" y="164">plomo-ácido</text>
+					<text class="lbl-small" x="745" y="177">4 × 12&nbsp;V serie</text>
+
+					<!-- carril de masa -->
+					<line x1="100" y1="300" x2="710" y2="300"/>
+					<path class="dim" d="M100,300 L100,308 M90,308 L110,308 M94,312 L106,312 M98,316 L102,316"/>
+					<path class="dim" d="M710,300 L710,308 M700,308 L720,308 M704,312 L716,312 M708,316 L712,316"/>
+					<text class="lbl-small" x="380" y="326" text-anchor="middle">GND / COM</text>
+
+					<text class="lbl-small" x="16" y="338">Rama HS-1 / L1 — Q3,Q5 fijos de fábrica · no forman parte de la superficie de ataque</text>
+				</svg>
+			</div>
+			<p class="bp-schem-note">
+				Cinco puntas disponibles: <b>G1H</b>/<b>G1L</b> (puertas de Q2/Q4), <b>L1</b> (corriente de bobina),
+				<b>VIN</b> (entrada de la rama) y <b>VOUT</b> (salida hacia el banco). Toca una punta para
+				engancharla a un canal del osciloscopio.
+			</p>
+		</section>
+
+		<div>
+			<section class="bp-panel" style="margin-bottom:1.1rem;">
+				<h2>Osciloscopio <span class="bp-tag" id="bp-scope-status">motor sin cargar</span></h2>
+				<div class="bp-scope-chans" id="bp-chans"></div>
+				<div class="bp-crt">
+					<canvas id="bp-cv" width="640" height="230"></canvas>
+					<div class="bp-crt-msg" id="bp-crt-msg">Toca una punta de sonda en el esquema para ver su forma de onda.</div>
+				</div>
+				<div class="bp-scope-foot">
+					<span id="bp-tdiv">t/div: —</span>
+					<span id="bp-trig">disparo: flanco G1H↑</span>
+				</div>
+			</section>
+
+			<section class="bp-panel">
+				<h2>Perfil de control <span class="bp-tag">simulado, no el firmware real</span></h2>
+
+				<div class="bp-radio-row" id="bp-presets">
+					<label class="bp-radio on" data-delta="0"><input type="radio" name="bp-preset" checked>firmware original</label>
+					<label class="bp-radio" data-delta="0.009"><input type="radio" name="bp-preset">perfil alterado</label>
+				</div>
+
+				<div class="bp-ctrl-row">
+					<label>Ajuste fino del ciclo de trabajo (Δton) <b id="bp-delta-val">+0.0&nbsp;%</b></label>
+					<input type="range" class="bp-slider" id="bp-delta" min="-10" max="12" step="1" value="0">
+				</div>
+
+				<button class="bp-flash-btn" id="bp-flash" type="button">
+					<span class="spin"></span><span id="bp-flash-label">flashear y resimular</span>
+				</button>
+
+				<div class="bp-loading-line" id="bp-loading" hidden>
+					<span>cargando motor de simulación…</span>
+					<div class="bar"><i></i></div>
+				</div>
+
+				<div class="bp-readout">
+					<table>
+						<tr><td>Ton (carga de L1)</td><td class="v" id="bp-ton">—</td><td class="delta" id="bp-ton-d"></td></tr>
+						<tr><td>I banco</td><td class="v" id="bp-ibat">—</td><td class="delta" id="bp-ibat-d"></td></tr>
+						<tr><td>V salida</td><td class="v" id="bp-vout">—</td><td class="delta" id="bp-vout-d"></td></tr>
+					</table>
+				</div>
+
+				<p class="bp-note">
+					<code>STEVE</code> solo ve lo que el STM32 reporta por red cada segundo: tensión y corriente
+					medias del INA226. No ve el PWM, ni la forma de onda de L1, ni cómo de rápido cambiaste el
+					ciclo de trabajo dentro de ese segundo.
+				</p>
+			</section>
+		</div>
+
+	</div>
+
+	<footer class="bp-titleblock">
+		<div><span>Documento</span><b>UPS48-REV-C</b></div>
+		<div><span>Sistema</span><b>Cargador UPS · AETEL</b></div>
+		<div><span>Clasificación</span><b>Interno</b></div>
+		<div><span>Firmware base</span><b id="bp-fwver">app/control.c · firmado</b></div>
+	</footer>
+</div>

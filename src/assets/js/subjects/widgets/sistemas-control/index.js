@@ -6,6 +6,7 @@ import { LAZO_WIDGETS } from "./lazo.js";
 import { P3_WIDGETS } from "./p3_rp.js";
 import { P4_WIDGETS } from "./p4_barrido.js";
 import { P4_PRUEBA_WIDGETS } from "./p4_prueba.js";
+import { P5_WIDGETS } from "./p5_ldr.js";
 import { ANATOMIA_WIDGETS } from "./anatomia.js";
 import { JUEGO_WIDGETS } from "./juego.js";
 
@@ -17,6 +18,7 @@ export const SISTEMAS_CONTROL_WIDGETS = {
 	...P3_WIDGETS,
 	...P4_WIDGETS,
 	...P4_PRUEBA_WIDGETS,
+	...P5_WIDGETS,
 	...ANATOMIA_WIDGETS,
 	...JUEGO_WIDGETS
 };
