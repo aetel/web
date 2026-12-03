@@ -41,6 +41,10 @@ let cur = app.fixed;
 // page layout (card widths and order, open panels, probes), kept in the browser
 const UI_KEY = "emu-ui:" + BOARD_ID;
 
+// baudrates del terminal serie; "auto" sigue al del firmware
+const BAUDS = [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600];
+const valid_baud = b => b === "auto" || BAUDS.includes(b);
+
 const valid_macro = m => !!m && typeof m.name === "string" && typeof m.data === "string";
 
 function ui_load() {
@@ -57,6 +61,8 @@ function ui_load() {
 		open: s.open || {},
 		probes: Array.isArray(s.probes) ? s.probes : [],
 		macros: Array.isArray(s.macros) ? s.macros.filter(valid_macro) : null,
+		baud: valid_baud(s.baud) ? s.baud : "auto",
+		gh: typeof s.gh === "string" ? s.gh.slice(0, 300) : "",
 	};
 }
 
@@ -939,6 +945,40 @@ function macro_bytes(text) {
 const hex_byte = b => b.toString(16).padStart(2, "0").toUpperCase();
 const hex_text = bytes => Array.from(bytes, hex_byte).join(" ");
 
+// USART1-3, UART4-5, USART6, UART7-8 (indice = part.uart); 0 y 5 cuelgan de APB2
+const USART_BASE = [0x40011000, 0x40004400, 0x40004800, 0x40004c00, 0x40005000, 0x40011400, 0x40007800, 0x40007c00];
+
+// baudrate que el firmware ha programado (BRR, OVER8, UE) con el reloj del RCC; 0 si el puerto no esta activo
+function firmware_baud(cpu, n) {
+	const base = USART_BASE[n];
+	if (base === undefined || !cpu || !cpu.wasm) {
+		return 0;
+	}
+	const rd = a => cpu.wasm.cm_dbg_read(a, 4) >>> 0;
+	const cr1 = rd(base + 0x0c);
+	const brr = rd(base + 0x08) & 0xffff;
+	if (!(cr1 & (1 << 13)) || !brr) {
+		return 0;
+	}
+	const cfgr = rd(0x40023808);
+	const pll = rd(0x40023804);
+	let sys = 16e6;
+	if (((cfgr >> 2) & 3) === 1) {
+		sys = 8e6;
+	} else if (((cfgr >> 2) & 3) === 2) {
+		const m = pll & 0x3f;
+		if (!m) {
+			return 0;
+		}
+		sys = ((pll >> 22) & 1 ? 8e6 : 16e6) / m * ((pll >> 6) & 0x1ff) / ((((pll >> 16) & 3) + 1) * 2);
+	}
+	const h = (cfgr >> 4) & 15;
+	const hclk = sys / (h < 8 ? 1 : [2, 4, 8, 16, 64, 128, 256, 512][h - 8]);
+	const pp = (cfgr >> (n === 0 || n === 5 ? 13 : 10)) & 7;
+	const pclk = hclk / (pp < 4 ? 1 : 2 ** (pp - 3));
+	return Math.round(pclk * (cr1 & (1 << 15) ? 2 : 1) / brr);
+}
+
 function console_part(part) {
 	const out = el("pre", { class: "emu-term" });
 	const input = el("input", { type: "text", autocomplete: "off", placeholder: "Enviar al puerto serie (Enter)" });
@@ -950,6 +990,42 @@ function console_part(part) {
 	const add = el("button", { type: "button", class: "emu-mini" }, "＋ Macro");
 	const restore = el("button", { type: "button", class: "emu-mini" }, "Restaurar ejemplos");
 	const macros = () => app.ui.macros;
+
+	const baud_sel = el("select", { "aria-label": "Baudrate del terminal" },
+		el("option", { value: "auto" }, "Auto (el del firmware)"),
+		...BAUDS.map(b => el("option", { value: String(b) }, b + " baudios")));
+	const baud_info = el("p", { class: "emu-info" }, "");
+	let mismatch = false;
+	const baud_sync = () => {
+		baud_sel.value = String(app.ui.baud);
+	};
+	// con un baudrate fijo distinto (>3 %) del del firmware, el terminal no se entiende, como en una conexion real
+	const baud_update = () => {
+		const fw = app.cpu ? firmware_baud(app.cpu, part.uart) : 0;
+		const want = app.ui.baud === "auto" ? fw : app.ui.baud;
+		mismatch = !!fw && !!want && Math.abs(fw - want) / want > 0.03;
+		baud_info.textContent = (fw ? "Firmware: " + fw + " baudios." : "Firmware: puerto sin configurar.") +
+			(mismatch ? " ⚠ El terminal está a " + want + ": se pierden los datos. Ajusta el baudrate." : "");
+		baud_info.classList.toggle("bad", mismatch);
+	};
+	baud_sel.addEventListener("change", () => {
+		app.ui.baud = baud_sel.value === "auto" ? "auto" : Number(baud_sel.value);
+		ui_save();
+		baud_update();
+	});
+	baud_sync();
+	document.addEventListener("emu-ui-load", () => {
+		baud_sync();
+		baud_update();
+	});
+	setInterval(baud_update, 500);
+	const tx_ok = () => {
+		baud_update();
+		if (mismatch) {
+			log("Puerto serie: baudrate del terminal distinto al del firmware, no se envía nada", "bad");
+		}
+		return !mismatch;
+	};
 
 	const fill_select = () => {
 		const keep = sel.selectedIndex;
@@ -1010,7 +1086,7 @@ function console_part(part) {
 	});
 	send.addEventListener("click", () => {
 		const m = macros()[sel.selectedIndex];
-		if (!m || !app.cpu) {
+		if (!m || !app.cpu || !tx_ok()) {
 			return;
 		}
 		try {
@@ -1026,6 +1102,8 @@ function console_part(part) {
 
 	$("emu-modules").append(el("section", { class: "card emu-card", "data-fixed": "console-" + part.uart, "data-kind": "console" },
 		el("h3", {}, part.label),
+		el("div", { class: "emu-cfgbar" }, baud_sel),
+		baud_info,
 		out,
 		form,
 		el("label", { class: "emu-check" }, hex, " Ver lo recibido en hexadecimal"),
@@ -1036,7 +1114,7 @@ function console_part(part) {
 			el("div", { class: "emu-cfgbar" }, add, restore))));
 	form.addEventListener("submit", e => {
 		e.preventDefault();
-		if (app.cpu) {
+		if (app.cpu && tx_ok()) {
 			app.cpu.uart_input(part.uart, new TextEncoder().encode(input.value + "\r"));
 		}
 		input.value = "";
@@ -1046,6 +1124,10 @@ function console_part(part) {
 		boot(cpu, emulator) {
 			out.textContent = "";
 			emulator.add_listener("cortex-m-uart" + part.uart, bytes => {
+				baud_update();
+				if (mismatch) {
+					bytes = Uint8Array.from(bytes, () => Math.floor(Math.random() * 256));
+				}
 				const stick = out.scrollTop + out.clientHeight >= out.scrollHeight - 4;
 				if (hex.checked) {
 					out.append(Array.from(bytes, b => hex_byte(b) + (b === 0xfe ? "\n" : " ")).join(""));
@@ -1064,7 +1146,7 @@ function console_part(part) {
 
 // what the "Guardar JSON" file holds: the wiring plus the page layout
 function export_text() {
-	return JSON.stringify({ mcu: app.board.mcu, parts: app.config.parts, layout: { w: app.ui.w, order: app.ui.order }, probes: app.ui.probes, macros: app.ui.macros }, null, "\t");
+	return JSON.stringify({ mcu: app.board.mcu, parts: app.config.parts, layout: { w: app.ui.w, order: app.ui.order }, probes: app.ui.probes, macros: app.ui.macros, baud: app.ui.baud }, null, "\t");
 }
 
 function config_text(pretty) {
@@ -1419,7 +1501,7 @@ function setup_config_card() {
 				throw new Error("falta la lista \"parts\"");
 			}
 			app.config.parts = clone(parts);
-			if (!Array.isArray(j) && (j.layout || j.probes || j.macros)) {
+			if (!Array.isArray(j) && (j.layout || j.probes || j.macros || j.baud)) {
 				if (j.layout) {
 					app.ui.w = j.layout.w || {};
 					app.ui.order = Array.isArray(j.layout.order) ? j.layout.order : [];
@@ -1429,6 +1511,9 @@ function setup_config_card() {
 				}
 				if (Array.isArray(j.macros)) {
 					app.ui.macros = j.macros.filter(valid_macro);
+				}
+				if (valid_baud(j.baud)) {
+					app.ui.baud = j.baud;
 				}
 				ui_save();
 				document.dispatchEvent(new CustomEvent("emu-ui-load"));
@@ -1526,6 +1611,207 @@ function load_firmware(buffer, name) {
 	$("emu-fwsize").textContent = (buffer.byteLength / 1024).toFixed(1) + " KB";
 	log("Firmware: " + name + " (" + buffer.byteLength + " bytes)");
 	boot();
+}
+
+// ---- firmware from a public GitHub repository ----
+// raw.githubusercontent.com and api.github.com send CORS headers, so the browser can read them directly
+
+const GH_MAX_BYTES = 16 * 1024 * 1024;
+const GH_NAME = /^[A-Za-z0-9_.-]+$/;
+const GH_ELF = /\.(axf|elf)$/i;
+const gh_path = p => p.split("/").map(encodeURIComponent).join("/");
+
+// "usuario/repo", "https://github.com/usuario/repo[/tree/rama]", "https://github.com/usuario/repo/blob/rama/ruta/proj.axf"
+// or a raw.githubusercontent.com link -> { owner, repo, ref, path } (path "" = look for it in the repository)
+function gh_parse(text) {
+	let t = String(text || "").trim().replace(/[?#].*$/, "").replace(/\/+$/, "");
+	let owner, repo, ref = "HEAD", path = "";
+	const raw = /^https?:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/i.exec(t);
+	if (raw) {
+		[, owner, repo, ref, path] = raw;
+	} else {
+		t = t.replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/\.git$/, "");
+		if (/^https?:/i.test(t)) {
+			throw new Error("Solo se admiten enlaces de github.com");
+		}
+		const parts = t.split("/").filter(Boolean);
+		[owner, repo] = parts;
+		if (parts[2] === "blob" && parts.length > 4) {
+			ref = parts[3];
+			path = parts.slice(4).join("/");
+		} else if (parts[2] === "tree" && parts.length > 3) {
+			ref = parts[3];
+		} else if (parts.length !== 2) {
+			throw new Error("Escribe usuario/repositorio o el enlace al repositorio o al archivo");
+		}
+	}
+	path = decodeURIComponent(path);
+	ref = decodeURIComponent(ref);
+	if (!GH_NAME.test(owner || "") || !GH_NAME.test(repo || "")) {
+		throw new Error("Nombre de usuario o repositorio no válido");
+	}
+	if (path && !GH_ELF.test(path)) {
+		throw new Error("El archivo debe ser .axf o .elf");
+	}
+	if (path.split("/").includes("..") || ref.split("/").includes("..")) {
+		throw new Error("Ruta no válida");
+	}
+	return { owner, repo, ref, path };
+}
+
+// .axf / .elf files of the repository (git tree), proj.axf and the shortest paths first
+async function gh_search(g) {
+	const r = await fetch("https://api.github.com/repos/" + g.owner + "/" + g.repo + "/git/trees/" + gh_path(g.ref) + "?recursive=1",
+		{ headers: { Accept: "application/vnd.github+json" } });
+	if (r.status === 404) {
+		throw new Error("No existe el repositorio o la rama, o es privado (solo funcionan los públicos)");
+	}
+	if (r.status === 403 || r.status === 429) {
+		throw new Error("GitHub limita las consultas desde esta red. Espera unos minutos o escribe la ruta del archivo (enlace «blob»)");
+	}
+	if (!r.ok) {
+		throw new Error("GitHub respondió HTTP " + r.status);
+	}
+	const j = await r.json();
+	const found = (j.tree || []).filter(f => f.type === "blob" && GH_ELF.test(f.path) && (f.size || 0) <= GH_MAX_BYTES).map(f => f.path);
+	const rank = p => (/(^|\/)proj\.axf$/i.test(p) ? 0 : 1);
+	found.sort((a, b) => rank(a) - rank(b) || a.length - b.length || a.localeCompare(b));
+	return { files: found, truncated: !!j.truncated };
+}
+
+async function gh_download(g) {
+	const url = "https://raw.githubusercontent.com/" + g.owner + "/" + g.repo + "/" + gh_path(g.ref) + "/" + gh_path(g.path);
+	const r = await fetch(url, { cache: "no-store" });
+	if (r.status === 404) {
+		throw new Error("No se encuentra " + g.path + " (¿está subido al repositorio? ¿es público?)");
+	}
+	if (!r.ok) {
+		throw new Error("GitHub respondió HTTP " + r.status);
+	}
+	const buf = await r.arrayBuffer();
+	if (buf.byteLength > GH_MAX_BYTES) {
+		throw new Error("El archivo es demasiado grande");
+	}
+	const b = new Uint8Array(buf);
+	if (b.length < 20 || b[0] !== 0x7f || b[1] !== 0x45 || b[2] !== 0x4c || b[3] !== 0x46) {
+		throw new Error(g.path + " no es un ejecutable ELF");
+	}
+	if (b[18] !== 0x28 || b[19] !== 0x00) {
+		throw new Error(g.path + " no es para ARM (compila para el STM32F429)");
+	}
+	return buf;
+}
+
+// panel "Cargar desde GitHub"; also ?repo=usuario/repo[&ref=rama][&path=ruta/proj.axf] in the page's address.
+// Returns true when the address asks for a repository (then the demo firmware is not loaded).
+function github_setup() {
+	const input = el("input", { type: "text", autocomplete: "off", spellcheck: "false", placeholder: "usuario/repositorio  ·  o enlace al archivo .axf", "aria-label": "Repositorio de GitHub" });
+	const find = el("button", { type: "button", class: "btn btn-outline" }, "Buscar y cargar");
+	const pick = el("select", { "aria-label": "Archivo compilado" });
+	const load = el("button", { type: "button", class: "btn btn-outline" }, "Cargar");
+	const msg = el("p", { class: "emu-info" }, "");
+	const choose = el("div", { class: "emu-cfgbar" }, pick, load);
+	choose.hidden = true;
+	const box = el("details", { class: "emu-log" }, el("summary", {}, "Cargar desde GitHub"),
+		el("p", { class: "emu-info" }, "Repositorio público con el .axf compilado subido (por ejemplo Objects/proj.axf). Si hay varios, eliges uno. GitHub puede tardar unos minutos en servir un archivo recién subido."),
+		el("div", { class: "emu-cfgbar" }, input, find), choose, msg);
+	$("emu-fw").closest(".emu-bar").after(box);
+
+	let target = null;
+	let busy = false;
+	const say = (t, bad) => {
+		msg.textContent = t;
+		msg.classList.toggle("bad", !!bad);
+	};
+	const guard = async fn => {
+		if (busy) {
+			return;
+		}
+		busy = true;
+		find.disabled = load.disabled = true;
+		try {
+			await fn();
+		} catch (e) {
+			say(e.message || String(e), true);
+			log("GitHub: " + (e.message || e), "bad");
+		}
+		busy = false;
+		find.disabled = load.disabled = false;
+	};
+	const fetch_and_boot = async g => {
+		say("Descargando " + g.path + "…");
+		const buf = await gh_download(g);
+		load_firmware(buf, g.repo + "/" + g.path);
+		say("Cargado " + g.owner + "/" + g.repo + "/" + g.path);
+	};
+	const search = async g => {
+		choose.hidden = true;
+		if (g.path) {
+			await fetch_and_boot(g);
+			return;
+		}
+		say("Buscando .axf/.elf en " + g.owner + "/" + g.repo + "…");
+		const { files, truncated } = await gh_search(g);
+		if (!files.length) {
+			throw new Error("No hay ningún .axf/.elf en el repositorio" + (truncated ? " (es muy grande, la búsqueda quedó incompleta: usa el enlace al archivo)" : "") + ". Sube el compilado o pega el enlace a su archivo");
+		}
+		target = g;
+		pick.replaceChildren(...files.map(f => el("option", { value: f }, f)));
+		if (files.length === 1) {
+			await fetch_and_boot({ ...g, path: files[0] });
+			return;
+		}
+		choose.hidden = false;
+		say("Hay " + files.length + " archivos: elige uno y pulsa Cargar.");
+	};
+	const go = (g) => {
+		app.ui.gh = input.value.trim();
+		ui_save();
+		return guard(() => search(g));
+	};
+	find.addEventListener("click", () => {
+		let g;
+		try {
+			g = gh_parse(input.value);
+		} catch (e) {
+			say(e.message, true);
+			return;
+		}
+		go(g);
+	});
+	input.addEventListener("keydown", e => {
+		if (e.key === "Enter") {
+			e.preventDefault();
+			find.click();
+		}
+	});
+	load.addEventListener("click", () => {
+		if (target && pick.value) {
+			guard(() => fetch_and_boot({ ...target, path: pick.value }));
+		}
+	});
+
+	input.value = app.ui.gh;
+	const q = new URLSearchParams(location.search);
+	if (!q.get("repo")) {
+		return false;
+	}
+	box.open = true;
+	try {
+		const g = gh_parse(q.get("repo"));
+		if (q.get("ref")) {
+			g.ref = q.get("ref");
+		}
+		if (q.get("path")) {
+			g.path = q.get("path");
+			gh_parse("a/b/blob/" + g.ref + "/" + g.path);
+		}
+		input.value = q.get("repo");
+		go(g);
+	} catch (e) {
+		say(e.message, true);
+	}
+	return true;
 }
 
 // ---- refresh, keyboard and statistics ----
@@ -1672,6 +1958,7 @@ async function main() {
 		}
 		e.target.value = "";
 	});
+	const from_github = github_setup();
 	$("emu-restart").addEventListener("click", () => {
 		if (app.firmware) {
 			log("Reinicio completo de la máquina");
@@ -1679,7 +1966,7 @@ async function main() {
 		}
 	});
 	requestAnimationFrame(frame);
-	if (board.firmware) {
+	if (board.firmware && !from_github) {
 		try {
 			const r = await fetch(BOARD_URL + board.firmware);
 			if (!r.ok) {
