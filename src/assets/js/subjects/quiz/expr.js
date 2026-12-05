@@ -224,12 +224,23 @@ export function calcula(src, env) {
 }
 
 // Sustituye {expresion} dentro de un texto por su valor. Los numeros se muestran con coma decimal y hasta 3 decimales.
+// Valor de una expresion ya evaluada, con coma decimal.
+function formatea(v) {
+	if (typeof v === "number") {
+		return isFinite(v) ? String(+v.toFixed(3)).replace(".", ",") : "infinito";
+	}
+	return String(v);
+}
+
+// {expr} se sustituye por su valor. Dentro de $...$ las llaves son de TeX, y se interpola con @{expr}.
 export function interpola(texto, env) {
-	return String(texto).replace(/\{([^{}]+)\}/g, (_, e) => {
-		const v = calcula(e, env);
-		if (typeof v === "number") {
-			return isFinite(v) ? String(+v.toFixed(3)).replace(".", ",") : "infinito";
-		}
-		return String(v);
-	});
+	return String(texto)
+		.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)/)
+		.map((trozo) => {
+			if (trozo.length > 1 && trozo.startsWith("$") && trozo.endsWith("$")) {
+				return trozo.replace(/@\{([^{}]+)\}/g, (_, e) => formatea(calcula(e, env)));
+			}
+			return trozo.replace(/\{([^{}]+)\}/g, (_, e) => formatea(calcula(e, env)));
+		})
+		.join("");
 }

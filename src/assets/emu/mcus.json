@@ -1,0 +1,17 @@
+{
+	"stm32f429zi": {
+		"name": "STM32F429ZI (Cortex-M4F)",
+		"runtime": "cortex-m",
+		"arch": "nucleo-f429",
+		"wasm": "v86-cm.wasm",
+		"supported": true
+	},
+	"ch32v003": {
+		"name": "CH32V003 (RISC-V, reloj binario)",
+		"runtime": "riscv-ch32",
+		"arch": "ch32v003",
+		"wasm": "v86-rv64.wasm",
+		"supported": false,
+		"note": "su máquina usa otra API (set_gpio_in, attach_rtc) y hace falta un adaptador en la web"
+	}
+}

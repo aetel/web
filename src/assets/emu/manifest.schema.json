@@ -1,0 +1,44 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Manifest de repositorio para el emulador de AETEL (aetel-emu.json)",
+	"type": "object",
+	"required": ["format", "version", "mcu"],
+	"properties": {
+		"$schema": { "type": "string" },
+		"format": { "const": "aetel-emu" },
+		"version": { "const": 1 },
+		"name": { "type": "string", "maxLength": 80 },
+		"description": { "type": "string" },
+		"mcu": { "type": "string", "description": "Una clave de mcus.json con \"supported\": true", "enum": ["stm32f429zi"] },
+		"svg": { "type": "string", "description": "Dibujo de la placa, ruta relativa en el repositorio (se sanea: sin scripts ni referencias externas)" },
+		"parts_json": { "type": "string", "description": "Posiciones de las piezas exportadas de KiCad (x, y como fracción del dibujo), para \"ref\" en onboard" },
+		"pins": { "type": "object", "description": "Pin del MCU -> id del elemento del SVG que lo representa (se resalta al cablearlo)", "additionalProperties": { "type": "string" } },
+		"onboard": {
+			"type": "array",
+			"description": "LEDs y pulsadores de la propia placa",
+			"items": {
+				"type": "object",
+				"required": ["type", "id", "pin"],
+				"properties": {
+					"type": { "enum": ["led", "button"] },
+					"id": { "type": "string" },
+					"pin": { "type": "string", "pattern": "^P[A-Ka-k]([0-9]|1[0-5])$" },
+					"label": { "type": "string" },
+					"at": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+					"ref": { "type": "string", "description": "Referencia de parts_json (alternativa a \"at\")" },
+					"color": { "type": "string" },
+					"active": { "enum": ["high", "low"] },
+					"key": { "type": "string", "maxLength": 1 },
+					"r": { "type": "number" }
+				}
+			}
+		},
+		"firmware": { "type": "string", "description": "Ruta del .axf/.elf compilado" },
+		"parts": { "type": "array", "description": "Módulos conectados: los mismos objetos que el JSON de conexionado del emulador", "items": { "type": "object", "required": ["id", "type"] } },
+		"presets": { "type": "array", "items": { "type": "object", "required": ["id", "parts"] } },
+		"layout": { "type": "object" },
+		"probes": { "type": "array" },
+		"macros": { "type": "array" },
+		"analog": { "type": "object", "description": "Reservado: ngspice y subsistemas analógicos (ver MANIFEST.md). Hoy se ignora." }
+	}
+}

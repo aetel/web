@@ -3,16 +3,6 @@ layout: base.njk
 title: Emuladores
 permalink: /emuladores/
 description: Simulador de la placa NUCLEO-F429ZI en el navegador, con pantalla LCD, LED RGB, joystick y sensores I2C.
-css:
-  - /assets/css/emuladores.css
-  - /assets/css/emu-config.css
-js:
-  - /assets/emu/libv86.js
-  - /assets/emu/dap.js
-  - /assets/emu/emu.js
-  - /assets/emu/emu-layout.js
-  - /assets/emu/emu-scope.js
-  - /assets/emu/emu-debug.js
 ---
 <section class="hero">
 	<div class="container">
@@ -24,6 +14,13 @@ js:
 
 <section class="section">
 	<div class="container">
+		<div class="callout">
+			<p><strong>Cómo se usa.</strong> Compila tu proyecto para el STM32F429ZI (por ejemplo con Keil MDK) y carga el ejecutable <code>.axf</code> o <code>.elf</code> con el botón de arriba. El simulador ejecuta las instrucciones del microcontrolador, no una aproximación: la pantalla, los LED, el joystick y los sensores reaccionan a lo que haga tu código.</p>
+			<p>Haz clic sobre la placa para usar el teclado: <kbd>Enter</kbd> es el pulsador B1, las flechas y <kbd>C</kbd> son el joystick.</p>
+			<p>Lo que hay conectado a la placa se elige en el panel <strong>Módulos conectados</strong>: cambia los pines o el bus (SPI1–6, I2C1–3), añade sensores y potenciómetros, o carga un JSON con tu conexionado. El simulador avisa si un pin no puede hacer esa función o si el firmware no lo ha configurado como toca.</p>
+			<p>Los paneles de debajo de la placa se despliegan con un clic. Los módulos (pantalla, LED RGB, sensores…) se mueven arrastrando su título y se ensanchan o estrechan arrastrando su borde derecho. La conexión y la disposición se guardan en este navegador; con <strong>Guardar JSON</strong> te las llevas a otro. Con doble clic en un pin de la placa colocas una sonda de osciloscopio (frecuencia, periodo, anchos de pulso y ciclo de trabajo).</p>
+		</div>
+
 		<div id="emu" class="emu" data-base="/assets/emu/" data-board="nucleo-f429zi" tabindex="0">
 			<div class="emu-bar">
 				<span class="emu-state" id="emu-state">Cargando</span>
@@ -69,12 +66,14 @@ js:
 			<li>Módulos (los eliges tú): pantallas LCD ST7565R, TFT ST7735 y OLED SSD1306; sensores LM75B (temperatura), INA226 (corriente y potencia) y BH1750 (luz) por I2C; potenciómetros en pines del ADC; LED, LED RGB, pulsadores y joystick en cualquier pin.</li>
 			<li>Aún no: Ethernet, USB, DAC, DMA ni disparos del ADC por temporizador.</li>
 		</ul>
-		<div class="callout">
-			<p><strong>Cómo se usa.</strong> Compila tu proyecto para el STM32F429ZI (por ejemplo con Keil MDK) y carga el ejecutable <code>.axf</code> o <code>.elf</code> con el botón de arriba. El simulador ejecuta las instrucciones del microcontrolador, no una aproximación: la pantalla, los LED, el joystick y los sensores reaccionan a lo que haga tu código.</p>
-			<p>Haz clic sobre la placa para usar el teclado: <kbd>Enter</kbd> es el pulsador B1, las flechas y <kbd>C</kbd> son el joystick.</p>
-			<p>Lo que hay conectado a la placa se elige en el panel <strong>Módulos conectados</strong>: cambia los pines o el bus (SPI1–6, I2C1–3), añade sensores y potenciómetros, o carga un JSON con tu conexionado. El simulador avisa si un pin no puede hacer esa función o si el firmware no lo ha configurado como toca.</p>
-			<p>Los paneles de debajo de la placa se despliegan con un clic. Los módulos (pantalla, LED RGB, sensores…) se mueven arrastrando su título y se ensanchan o estrechan arrastrando su borde derecho. La conexión y la disposición se guardan en este navegador; con <strong>Guardar JSON</strong> te las llevas a otro. Con doble clic en un pin de la placa colocas una sonda de osciloscopio (frecuencia, periodo, anchos de pulso y ciclo de trabajo).</p>
-		</div>
 	</div>
-	
 </section>
+
+<link rel="stylesheet" href="/assets/css/emuladores.css">
+<link rel="stylesheet" href="/assets/css/emu-config.css">
+<script src="/assets/emu/libv86.js" defer></script>
+<script src="/assets/emu/dap.js" defer></script>
+<script src="/assets/emu/emu.js" defer></script>
+<script src="/assets/emu/emu-layout.js" defer></script>
+<script src="/assets/emu/emu-scope.js" defer></script>
+<script src="/assets/emu/emu-debug.js" defer></script>

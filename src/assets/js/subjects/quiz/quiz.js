@@ -42,18 +42,44 @@ export function quiz(root) {
 		const total = Math.min(numero, plantillas.length);
 		const previo = () => (leer().tests[id] || { preguntas: {} });
 
-		const cab = el("div", "wg-quiz-cab", root);
-		if (data.titulo) {
-			el("h3", "wg-bloque", cab).textContent = data.titulo;
-		}
-		const hist = el("p", "wg-note", cab);
-		const marcador = el("p", "wg-note wg-score", cab);
-		const barra = el("div", "wg-row", cab);
+		const cajaIzq = el("div", "wg-caja-izq", root);
+		const cab = el("aside", "wg-lateral", cajaIzq);
+		const cabTop = el("div", "wg-lateral-cab", cab);
+		el("strong", "wg-lateral-t", cabTop).textContent = data.titulo || "Panel del test";
+		const bPlegar = el("button", "wg-plegar", cabTop);
+		const panel = el("div", "wg-lateral-cuerpo", cab);
+		const hist = el("p", "wg-note", panel);
+		const marcador = el("p", "wg-note wg-score", panel);
+		const barra = el("div", "wg-row", panel);
 		const bNuevo = el("button", "wg-opt", barra);
-		bNuevo.textContent = "Nuevo intento (datos y preguntas distintos)";
+		bNuevo.textContent = "Nuevo intento";
+		bNuevo.title = "Datos y preguntas distintos";
 		const bFiltro = el("button", "wg-opt", barra);
 		const bReset = el("button", "wg-opt", barra);
-		bReset.textContent = "Borrar mis resultados de este test";
+		bReset.textContent = "Borrar resultados";
+		bReset.title = "Borra mis resultados de este test";
+		const plegado = () => {
+			try {
+				return localStorage.getItem("asig.lat.plegado") === "1";
+			} catch (e) {
+				return false;
+			}
+		};
+		const aplicaPlegado = (v) => {
+			root.classList.toggle("lat-plegado", v);
+			bPlegar.textContent = v ? "Mostrar panel" : "Ocultar";
+			bPlegar.setAttribute("aria-expanded", String(!v));
+		};
+		aplicaPlegado(plegado());
+		bPlegar.addEventListener("click", () => {
+			const v = !root.classList.contains("lat-plegado");
+			try {
+				localStorage.setItem("asig.lat.plegado", v ? "1" : "0");
+			} catch (e) {
+				// sin almacenamiento: solo dura la sesion
+			}
+			aplicaPlegado(v);
+		});
 		const cuerpo = el("div", "wg-quiz-cuerpo", root);
 		const gr = Grupos(cuerpo);
 		let filtro = false;
@@ -71,7 +97,7 @@ export function quiz(root) {
 			marcador.textContent = (resp < total
 				? `Este intento: ${ok} aciertos de ${resp} respondidas (${total} preguntas)`
 				: `Resultado del intento: ${ok} de ${total}. ` + (ok >= total * 0.85 ? "Dominas el tema." : ok >= total * 0.6 ? "Vas bien: repasa las explicaciones de las falladas." : "Conviene repasar el tema y repetir el test.")) + (aviso ? " " + aviso : "");
-			bFiltro.textContent = filtro ? "Mostrar todas" : "Mostrar solo las falladas o nuevas";
+			bFiltro.textContent = filtro ? "Mostrar todas" : "Solo falladas o nuevas";
 			for (const [box, tid] of cajas) {
 				const p = previo().preguntas[tid];
 				box.hidden = filtro && !!p && p.ok;

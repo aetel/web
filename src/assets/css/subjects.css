@@ -106,7 +106,6 @@
 
 .wg-img { display: block; max-width: 100%; height: auto; margin: .6rem 0; background: #fff; border: 1px solid var(--color-border, #e6e6e6); border-radius: .4rem; }
 .wg-bloque { margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
-.wg-quiz-cab { position: sticky; top: 0; z-index: 2; padding: .4rem 0; background: var(--color-bg, #fff); border-bottom: 1px solid var(--color-border, #e6e6e6); }
 .wg-score { font-weight: 600; }
 .wg-logros { display: grid; gap: .35rem; margin: .4rem 0 1rem; }
 .wg-logro { opacity: .45; }
@@ -194,3 +193,44 @@
 .tema-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 .tema-card li a { font-weight: 600; text-decoration: none; }
 .tema-card .tag { margin-left: 0.4rem; }
+
+/* Panel lateral del test y indice de pagina: compactos en pantallas estrechas, en los margenes en las anchas */
+.wg-lateral, .asig-toc { margin: .2rem 0 .9rem; padding: .5rem .8rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); font-size: .9rem; }
+.wg-lateral-cab, .asig-toc-cab { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.wg-lateral-t { font-size: .9rem; }
+.wg-plegar { flex: none; font: inherit; font-size: .78rem; padding: .15rem .6rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-base); cursor: pointer; }
+.wg-plegar:hover { border-color: var(--color-primary); }
+.wg-lateral .wg-note { margin: .35rem 0 0; font-size: .82rem; }
+.wg-lateral .wg-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.wg-lateral .wg-opt { width: auto; margin: 0; padding: .3rem .75rem; font-size: .85rem; }
+.lat-plegado .wg-lateral-cuerpo, .lat-plegado .wg-indice { display: none; }
+.asig-toc-lista { margin: .5rem 0 0; padding: 0; list-style: none; }
+.asig-toc.plegado .asig-toc-lista { display: none; }
+.asig-toc-lista li { margin: 0; }
+.asig-toc-lista a { display: block; padding: .2rem .5rem; border-left: 3px solid transparent; color: var(--color-muted); text-decoration: none; line-height: 1.3; }
+.asig-toc-lista li.sub a { padding-left: 1.2rem; font-size: .85em; }
+.asig-toc-lista a:hover { color: var(--color-fg); }
+.asig-toc-lista a.act { border-left-color: var(--color-primary); color: var(--color-fg); font-weight: 600; }
+.asig-toc { display: none; }
+
+@media (min-width: 1400px) {
+	.asig-body { margin-inline: auto; position: relative; }
+	.wg-quiz { position: relative; }
+	.asig-toc { display: block; }
+	.asig-lat-caja, .wg-caja-izq { position: absolute; top: 0; bottom: 0; right: calc(100% + 1rem); width: 14rem; }
+	.wg-caja-der { position: absolute; top: 0; bottom: 0; left: calc(100% + 1rem); width: 14rem; }
+	.wg-lateral, .asig-toc, .wg-indice { position: sticky; top: 6rem; max-height: calc(100vh - 7.5rem); overflow-y: auto; margin: 0; }
+	.wg-lateral .wg-row { flex-direction: column; }
+	.wg-lateral .wg-opt { width: 100%; text-align: left; }
+	.wg-indice { flex-direction: column; flex-wrap: nowrap; gap: .3rem; padding: .5rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+	.wg-indice .wg-chip { width: 100%; justify-content: space-between; border-radius: .5rem; text-align: left; }
+	.wg-indice .wg-chip-t { flex: 1; }
+}
+
+/* Fichas arrastrables (p5-colocar) */
+.wg-fichas { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+.wg-ficha { font: inherit; font-size: .88rem; padding: .35rem .8rem; border: 2px solid var(--color-primary); border-radius: 999px; background: var(--color-base); cursor: grab; touch-action: none; user-select: none; }
+.wg-ficha.sel { background: var(--color-primary); color: #fff; }
+.wg-ficha.puesta:not(.sel) { border-style: dashed; opacity: .75; }
+.wg-fantasma { position: fixed; z-index: 1000; transform: translate(-50%, -120%); padding: .35rem .8rem; border-radius: 999px; background: var(--color-primary); color: #fff; font-size: .88rem; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.wg-fila-col { margin: .2rem 0; font-size: .9rem; }

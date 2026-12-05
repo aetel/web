@@ -125,3 +125,108 @@ fprintf('\nP6: polo de partida %.1f, ts con K=0: %.2f s\n', pole(G6), 3 / abs(po
 for i = 1:numel(ts6)
 	fprintf('P6: ts = %3d ms -> polo en s = %.0f, K = %.4f\n', round(ts6(i) * 1000), -sigma(i), K6(i))
 end
+
+%% Pregunta 7. Elegir la viñeta: G(s) = 500/(0.2 s + 1), ts = 304 ms (|ln 0.05| = pi)
+G7 = tf(500, [0.2 1]);
+ts7 = 0.304;
+sigma7 = pi / ts7;
+K7 = (sigma7 * 0.2 - 1) / 500;
+vinetas = [0.0004 0.00212 0.00369];
+polos_vineta = arrayfun(@(K) pole(feedback(K * G7, 1)), vinetas);
+fprintf('\nP7: sigma = pi/ts = %.2f -> polo pedido en s = %.2f\n', sigma7, -sigma7)
+for i = 1:numel(vinetas)
+	fprintf('P7: viñeta K = %.5f -> polo %.2f\n', vinetas(i), polos_vineta(i))
+end
+fprintf('P7: K = (sigma*tau - 1)/500 = %.5f V/rpm = %.2f mV/rpm\n', K7, K7 * 1000)
+
+%% Pregunta 8. Etiquetas en el plano z con zoom: B0G(z) = 0.0012(z + 0.9835)/((z-1)(z-0.9512)), T = 10 ms
+T8 = 0.01;
+n1 = 0.0012; c = 0.9835; a = 0.9512;
+num8 = n1 * [1 c];
+den8 = conv([1 -1], [1 -a]);
+BG8 = tf(num8, den8, T);
+figure('name', 'P8: LDR con zoom'); rlocus(BG8); axis([0.9 1.1 -0.5 0.5])
+
+zb = -c + sqrt((c + 1) * (c + a));
+ksb = ceil(-pi / log(zb) - 1e-9);
+Kc = -(zb - 1) * (zb - a) / (n1 * (zb + c));
+Kl = (1 - a) / (n1 * c);
+polos_Kl = roots(den8 + Kl * [0 num8]);
+fprintf('\nP8: punto de ruptura z = %.4f (K = %.4f), ts critico = %d muestras = %.2f s\n', zb, Kc, ksb, ksb * T8)
+fprintf('P8: oscilacion permanente: K = %.2f, polos %s\n', Kl, mat2str(polos_Kl.', 4))
+for kk = [1.5 2.5]
+	ks = ceil(ksb * kk);
+	r = exp(-pi / ks);
+	Kr = -(r - 1) * (r - a) / (n1 * (r + c));
+	Ks = (r^2 - a) / (n1 * c);
+	fprintf('P8: ts = %.2f s (ks = %d, |p| = %.4f): sobreamortiguado z = %.4f (K = %.3f); subamortiguado |p| = %.4f (K = %.3f)\n', ...
+		ks * T8, ks, r, r, Kr, r, Ks)
+end
+disp('P8: el ts critico es el minimo; sobre/subamortiguado ts mayor, por el eje real o por la rama compleja')
+
+%% Pregunta 9. Contar valores de K: polo de la cadena abierta en z = 0.95
+a9 = 0.95;
+for ks = [30 10 70]
+	r = exp(-pi / ks);
+	cortes = [r -r];
+	valen = cortes(cortes < a9 & cortes > -1);
+	fprintf('\nP9: ts de %d -> |p| = %.3f -> %d valor(es) de K (polos en %s)\n', ks, r, numel(valen), mat2str(valen, 3))
+end
+disp('P9: tp de 30 o de 10 -> 0 valores (el LDR no tiene parte imaginaria)')
+
+%% Pregunta 10. Contar valores de K: polos en 0 y -10
+a10 = 10;
+ts_critico = 2 * pi / a10;
+fprintf('\nP10: tiempo fijo de la rama vertical: %.0f ms\n', ts_critico * 1000)
+for ts = [0.3 0.5 0.7]
+	sigma = pi / ts;
+	if sigma < a10 / 2
+		fprintf('P10: ts = %.0f ms -> 1 valor, K = %.2f (polo lento en s = %.2f)\n', ts * 1000, sigma * (a10 - sigma), -sigma)
+	else
+		fprintf('P10: ts = %.0f ms -> 0 valores\n', ts * 1000)
+	end
+end
+for tp = [0.3 0.5]
+	w = pi / tp;
+	fprintf('P10: tp = %.0f ms -> 1 valor, K = w^2 + a^2/4 = %.2f\n', tp * 1000, w^2 + a10^2 / 4)
+end
+
+%% Pregunta 11. Justificar el efecto de K: B0G(z) = b/(z - a), T = 100 ms
+T11 = 0.1;
+a11 = exp(-T11 / 0.2);
+b11 = 1 * (1 - a11);
+BG11 = tf(b11, [1 -a11], T11);
+Ka = a11 / b11;
+Kl11 = (1 + a11) / b11;
+fprintf('\nP11: a = %.4f, b = %.4f, K = a/b = %.3f (polo en el origen), K = (1+a)/b = %.3f (limite)\n', a11, b11, Ka, Kl11)
+fprintf('%8s %10s %10s %10s %10s\n', 'K', 'polo', 'ts (ms)', 'tp (ms)', 'Mp (%)')
+for K = [0.1 0.5 1.5 Ka 2.5 Kl11 * 0.95]
+	p = pole(feedback(K * BG11, 1));
+	M = feedback(K * BG11, 1);
+	[y, t] = step(M, 4);
+	yf = dcgain(M);
+	Mp = max(0, 100 * (max(y) - yf) / yf);
+	if abs(p) < 1e-9
+		ts = T11 * 1000;
+		tp = NaN;
+	elseif p > 0
+		ts = ceil(-pi / log(abs(p)) - 1e-9) * T11 * 1000;
+		tp = NaN;
+	else
+		ts = ceil(-pi / log(abs(p)) - 1e-9) * T11 * 1000;
+		tp = T11 * 1000;
+	end
+	fprintf('%8.3f %10.4f %10.0f %10.0f %10.2f\n', K, p, ts, tp, Mp)
+end
+disp('P11: polo real positivo (ts baja), real negativo (alterna, tp = T, Mp = |p|, ts sube), |p| > 1 inestable')
+
+%% Pregunta 12. K para ts de 200 sin oscilacion: B0G(z) = 0.012(z + 0.9835)/((z-1)(z-0.9512))
+n12 = 0.012; c12 = 0.9835; a12 = 0.9512;
+ks12 = 200;
+r12 = exp(-pi / ks12);
+K12 = -(r12 - 1) * (r12 - a12) / (n12 * (r12 + c12));
+zb12 = -c12 + sqrt((c12 + 1) * (c12 + a12));
+fprintf('\nP12: |p| = %.5f; ks critico = %d (< %d: hay solucion sin oscilacion)\n', r12, ceil(-pi / log(zb12) - 1e-9), ks12)
+fprintf('P12: K = %.5f V/grado = %.2f x10^-3 V/grado\n', K12, K12 * 1000)
+M12 = feedback(K12 * tf(n12 * [1 c12], conv([1 -1], [1 -a12]), 0.01), 1);
+fprintf('P12: polos de lazo cerrado: %s\n', mat2str(pole(M12).', 5))

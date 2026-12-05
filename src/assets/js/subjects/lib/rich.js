@@ -5,8 +5,12 @@ import { el } from "./core.js";
 const SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9", "ₚ": "p", "ₛ": "s", "ₖ": "k", "ₙ": "n", "ₜ": "t" };
 const TOKEN_SUB = /([A-Za-z])([₀-₉ₚₛₖₙₜ]+)(\([sz]\))?/g;
 
+// La coma decimal pegada a cifras se protege (0{,}5) para que KaTeX no deje espacio tras ella.
+const coma = (tex) => tex.replace(/(\d),(?=\d)/g, "$1{,}");
+
 function mates(parent, tex, bloque) {
 	const s = el("span", bloque ? "tex tex-block" : "tex", parent);
+	tex = coma(tex);
 	s.dataset.tex = tex;
 	s.textContent = tex;
 	return s;

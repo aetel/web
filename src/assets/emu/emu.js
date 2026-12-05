@@ -18,6 +18,11 @@ const scope = () => ({ widgets: [], inputs: [], keys: new Map() });
 
 const app = {
 	board: null,
+	base: null,
+	base_svg: "",
+	mcus: {},
+	manifest: null,
+	transient: false,
 	buses: {},
 	config: { parts: [] },
 	preset: "custom",
@@ -211,6 +216,14 @@ const CATALOG = {
 		size: [128, 32],
 		defaults: { id: "lcd", type: "st7565r", bus: "spi1", pins: { SCK: "PA5", MOSI: "PA7", CS: "PD14", A0: "PF13", RST: "PA6" } },
 	},
+	st7920: {
+		label: "Pantalla gráfica 12864B V2.0 (ST7920, SPI serie)",
+		info: "Módulo 12864 de la impresora 3D (RepRap Full Graphic Smart Controller): CS es el pin RS del módulo (activo en alto), MOSI es R/W (SID) y SCK es E. Modo gráfico; el modo texto no se dibuja.",
+		bus: "spi",
+		signals: ["SCK", "MOSI", "CS", "RST"],
+		size: [128, 64],
+		defaults: { id: "lcd12864", type: "st7920", bus: "spi1", pins: { SCK: "PA5", MOSI: "PA7", CS: "PD14", RST: "PA6" } },
+	},
 	st7735: {
 		label: "Pantalla TFT ST7735 160×80 en color (SPI)",
 		bus: "spi",
@@ -253,6 +266,39 @@ const CATALOG = {
 		signals: ["SCL", "SDA"],
 		addr: "0x23",
 		defaults: { id: "bh1750", type: "bh1750", bus: "i2c1", addr: "0x23", value: 100, pins: { ...I2C_PINS } },
+	},
+	htu31d: {
+		label: "Temperatura y humedad HTU31D (I2C)",
+		bus: "i2c",
+		signals: ["SCL", "SDA"],
+		addr: "0x40",
+		defaults: { id: "htu31d", type: "htu31d", bus: "i2c1", addr: "0x40", value: 25, rh: 50, pins: { ...I2C_PINS } },
+	},
+	ms5607: {
+		label: "Barómetro MS5607 (I2C)",
+		bus: "i2c",
+		signals: ["SCL", "SDA"],
+		addr: "0x76",
+		defaults: { id: "ms5607", type: "ms5607", bus: "i2c1", addr: "0x76", value: 20, pressure: 1013.25, pins: { ...I2C_PINS } },
+	},
+	ltc2959: {
+		label: "Medidor de batería LTC2959 (I2C)",
+		bus: "i2c",
+		signals: ["SCL", "SDA"],
+		addr: "0x63",
+		defaults: { id: "ltc2959", type: "ltc2959", bus: "i2c1", addr: "0x63", bus_v: 12, current_ma: 500, temp: 25, shunt_mohm: 50, pins: { ...I2C_PINS } },
+	},
+	ms1s1: {
+		label: "Presión MS1S1 / MSP100 (SPI)",
+		bus: "spi",
+		signals: ["SCK", "MISO", "CS"],
+		defaults: { id: "ms1s1", type: "ms1s1", bus: "spi4", psi: 50, value: 25, pins: { SCK: "PE2", MISO: "PE5", CS: "PE4" } },
+	},
+	encoder: {
+		label: "Encoder rotatorio con pulsador",
+		signals: ["A", "B", "SW"],
+		active: true,
+		defaults: { id: "enc", type: "encoder", active: "low", pins: { A: "PE9", B: "PE11", SW: "PE13" } },
 	},
 	"sdcard-sdio": {
 		label: "Tarjeta SD (SDIO)",
@@ -436,10 +482,13 @@ function scope_svg_style(svg) {
 	});
 }
 
-async function load_svg(board) {
-	const text = await (await fetch(BOARD_URL + board.svg)).text();
+function load_svg(board, source) {
 	const holder = $("emu-svg");
-	holder.innerHTML = text;
+	if (typeof source === "string") {
+		holder.innerHTML = source;
+	} else {
+		holder.replaceChildren(document.importNode(source, true));
+	}
 	const svg = holder.querySelector("svg");
 	svg.removeAttribute("width");
 	svg.removeAttribute("height");
@@ -563,7 +612,7 @@ function display_widget(part, index) {
 	const [w, h] = CATALOG[catalog_key(part)].size;
 	const canvas = el("canvas", { class: "emu-lcd", width: w, height: h });
 	canvas.style.aspectRatio = w + " / " + h;
-	card(part, el("div", { class: "emu-bezel" }, canvas));
+	card({ ...part, info: part.info || CATALOG[catalog_key(part)].info }, el("div", { class: "emu-bezel" }, canvas));
 	const ctx = canvas.getContext("2d");
 	let image = ctx.createImageData(w, h);
 	let seen = -1;
@@ -745,6 +794,92 @@ function bh1750_widget(part, index) {
 	return { boot: apply };
 }
 
+function slider_row(label, min, max, step, value, unit, digits) {
+	const out = el("b", {}, "");
+	const input = el("input", { type: "range", min, max, step, value });
+	const show = () => {
+		out.textContent = Number(input.value).toFixed(digits) + " " + unit;
+	};
+	show();
+	return { input, show, row: el("label", { class: "emu-label" }, label + " ", out, input) };
+}
+
+// sensors with sliders: each slider is a parameter of the device (part_set); `defs` = [key, label, min, max, step, default, unit, digits]
+function slider_widget(part, index, info, defs) {
+	const rows = defs.map(([key, label, min, max, step, def, unit, digits]) => {
+		const r = slider_row(label, min, max, step, part[key] === undefined ? def : part[key], unit, digits);
+		return { key, ...r };
+	});
+	const apply = () => {
+		rows.forEach((r, n) => {
+			part[r.key] = Number(r.input.value);
+			r.show();
+			if (app.cpu) {
+				app.cpu.part_set(index, n, part[r.key]);
+			}
+		});
+	};
+	for (const r of rows) {
+		r.input.addEventListener("input", () => {
+			apply();
+			save_config();
+		});
+	}
+	card({ ...part, info: part.info || info }, ...rows.map(r => r.row));
+	apply();
+	return { boot: apply };
+}
+
+const htu31d_widget = (part, index) => slider_widget(part, index, "I2C, dirección " + (part.addr || "0x40") + " (0x41 con ADDR alto). Las lecturas llevan CRC-8.",
+	[["value", "Temperatura", -40, 125, 0.1, 25, "°C", 1], ["rh", "Humedad", 0, 100, 0.5, 50, "%", 1]]);
+const ms5607_widget = (part, index) => slider_widget(part, index, "I2C, dirección " + (part.addr || "0x76") + " (0x77 con CSB a masa). PROM con CRC-4; el firmware compensa D1 y D2.",
+	[["value", "Temperatura", -40, 85, 0.1, 20, "°C", 1], ["pressure", "Presión", 300, 1200, 0.25, 1013.25, "mbar", 2]]);
+const ltc2959_widget = (part, index) => slider_widget(part, index, "I2C, dirección " + (part.addr || "0x63") + ", shunt " + (part.shunt_mohm || 50) + " mΩ. La carga acumulada avanza con la corriente.",
+	[["bus_v", "Tensión", 0, 60, 0.1, 12, "V", 1], ["current_ma", "Corriente", -2000, 2000, 1, 500, "mA", 0], ["temp", "Temperatura", -20, 80, 0.5, 25, "°C", 1]]);
+const ms1s1_widget = (part, index) => slider_widget(part, index, "SPI de solo lectura (SCK, MISO, CS). Trama de 32 bits: estado, presión de 14 bits, temperatura de 11.",
+	[["psi", "Presión", 0, 100, 0.1, 50, "psi", 1], ["value", "Temperatura", -40, 125, 0.5, 25, "°C", 1]]);
+
+// A, B and SW to the pins: a turn is 4 steps of the quadrature code, one per animation frame so the firmware sees each one
+function encoder_widget(part) {
+	const low = part.active === "low";
+	const a = make_input(part.pins.A, part.active);
+	const b = make_input(part.pins.B, part.active);
+	const sw = make_input(part.pins.SW, part.active);
+	const level = (inp, l) => inp.set(low ? l === 0 : l === 1);
+	const code = [[0, 0], [1, 0], [1, 1], [0, 1]];
+	let phase = 0;
+	let chain = Promise.resolve();
+	const frame_wait = () => new Promise(r => requestAnimationFrame(() => r()));
+	const turn = dir => {
+		chain = chain.then(async () => {
+			for (let k = 0; k < 4; k++) {
+				phase = (phase + dir + 4) % 4;
+				level(a, code[phase][0]);
+				level(b, code[phase][1]);
+				await frame_wait();
+			}
+		});
+	};
+	const left = el("button", { type: "button", class: "btn btn-outline", "aria-label": "Girar a la izquierda" }, "↺");
+	const right = el("button", { type: "button", class: "btn btn-outline", "aria-label": "Girar a la derecha" }, "↻");
+	const push = el("button", { type: "button", class: "btn btn-outline", "aria-label": "Pulsador" }, "● Pulsar");
+	left.addEventListener("click", () => turn(-1));
+	right.addEventListener("click", () => turn(1));
+	bind_press(push, sw);
+	const spin = dir => ({ set(down) {
+		if (down) {
+			turn(dir);
+		}
+	} });
+	cur.keys.set("q", spin(-1));
+	cur.keys.set("w", spin(1));
+	cur.keys.set("e", sw);
+	card({ ...part, info: part.info || "Cada clic es una muesca (4 pasos A/B). Teclas: Q izquierda, W derecha, E pulsador." }, el("div", { class: "emu-cfgbar" }, left, push, right));
+	level(a, 1);
+	level(b, 1);
+	return {};
+}
+
 function ina226_widget(part, index) {
 	const volts = el("input", { type: "range", min: 0, max: 36, step: 0.05, value: part.bus_v === undefined ? 5 : part.bus_v });
 	const amps = el("input", { type: "range", min: -1000, max: 1000, step: 1, value: part.current_ma === undefined ? 100 : part.current_ma });
@@ -890,6 +1025,7 @@ function sdcard_widget(part, index) {
 
 const DYNAMIC = {
 	st7565r: display_widget,
+	st7920: display_widget,
 	st7735: display_widget,
 	ssd1306: display_widget,
 	led: led_widget,
@@ -900,6 +1036,11 @@ const DYNAMIC = {
 	lm75b: lm75b_widget,
 	bh1750: bh1750_widget,
 	ina226: ina226_widget,
+	htu31d: htu31d_widget,
+	ms5607: ms5607_widget,
+	ltc2959: ltc2959_widget,
+	ms1s1: ms1s1_widget,
+	encoder: encoder_widget,
 	sdcard: sdcard_widget,
 };
 
@@ -1154,6 +1295,9 @@ function config_text(pretty) {
 }
 
 function save_config() {
+	if (app.transient) {
+		return;
+	}
 	try {
 		localStorage.setItem(STORE_KEY, JSON.stringify({ preset: app.preset, parts: app.config.parts }));
 	} catch (e) {
@@ -1456,6 +1600,7 @@ function setup_config_card() {
 	}
 	const add = el("button", { type: "button", class: "btn btn-outline" }, "Añadir módulo");
 	const exp = el("button", { type: "button", class: "btn btn-outline" }, "Guardar JSON");
+	const man = el("button", { type: "button", class: "btn btn-outline", title: "aetel-emu.json para tu repositorio" }, "Guardar manifest");
 	const file = el("input", { type: "file", accept: ".json,application/json", hidden: "" });
 	const load = el("label", { class: "btn btn-outline" }, "Cargar JSON", file);
 	const reset = el("button", { type: "button", class: "btn btn-outline" }, "Restablecer");
@@ -1465,7 +1610,7 @@ function setup_config_card() {
 		el("div", { class: "emu-cfgbar" }, presets),
 		el("ul", { class: "emu-parts", id: "emu-partlist" }),
 		el("div", { class: "emu-cfgbar" }, add_type, add),
-		el("div", { class: "emu-cfgbar" }, exp, load, reset),
+		el("div", { class: "emu-cfgbar" }, exp, man, load, reset),
 		el("div", { class: "emu-warnbox", id: "emu-warnings", hidden: "" }));
 	$("emu-addons").prepend(panel_el);
 	panel(panel_el);
@@ -1484,6 +1629,13 @@ function setup_config_card() {
 	exp.addEventListener("click", () => {
 		const blob = new Blob([export_text() + "\n"], { type: "application/json" });
 		const a = el("a", { href: URL.createObjectURL(blob), download: "conexionado-" + BOARD_ID + ".json" });
+		document.body.append(a);
+		a.click();
+		a.remove();
+	});
+	man.addEventListener("click", () => {
+		const blob = new Blob([manifest_text() + "\n"], { type: "application/json" });
+		const a = el("a", { href: URL.createObjectURL(blob), download: "aetel-emu.json" });
 		document.body.append(a);
 		a.click();
 		a.remove();
@@ -1613,6 +1765,407 @@ function load_firmware(buffer, name) {
 	boot();
 }
 
+// ---- manifest of a repository (aetel-emu.json): the board, what is wired to it and the firmware ----
+// Format and examples: MANIFEST.md. Nothing in it is code: it is checked field by field, the drawing is
+// sanitized and the machine is always one of the built-in ones (mcus.json).
+
+const MANIFEST_NAMES = ["aetel-emu.json", "manifest.json"];
+const MANIFEST_MAX = 256 * 1024;
+const SVG_MAX = 2 * 1024 * 1024;
+const REL_PATH = /^[A-Za-z0-9_][A-Za-z0-9_ .\/-]*$/;
+const PIN_NAME = /^P[A-K](\d|1[0-5])$/i;
+const MAN_ID = /^[A-Za-z0-9_-]{1,32}$/;
+const MAX_PARTS = 64;
+
+const rel_ok = p => typeof p === "string" && p.length < 200 && REL_PATH.test(p) && !p.split("/").some(s => s === "" || s === "." || s === "..");
+
+// a copy with only plain data (no prototypes, bounded depth and size)
+function clean(v, depth = 0) {
+	if (typeof v === "string") {
+		return v.slice(0, 300);
+	}
+	if (typeof v === "number" || typeof v === "boolean") {
+		return v;
+	}
+	if (depth < 3 && Array.isArray(v)) {
+		return v.slice(0, 64).map(x => clean(x, depth + 1));
+	}
+	if (depth < 3 && v && typeof v === "object") {
+		return Object.fromEntries(Object.entries(v).filter(([k]) => k !== "__proto__").slice(0, 32).map(([k, x]) => [k, clean(x, depth + 1)]));
+	}
+	return null;
+}
+
+function parts_check(list, where, err, warn) {
+	if (!Array.isArray(list)) {
+		err('"' + where + '" debe ser una lista');
+		return [];
+	}
+	if (list.length > MAX_PARTS) {
+		err('"' + where + '" tiene más de ' + MAX_PARTS + " módulos");
+	}
+	const out = [];
+	const ids = new Set();
+	list.slice(0, MAX_PARTS).forEach((p, i) => {
+		const at = where + "[" + i + "]";
+		if (!p || typeof p !== "object" || Array.isArray(p)) {
+			err(at + ": debe ser un objeto");
+			return;
+		}
+		if (!MAN_ID.test(String(p.id || ""))) {
+			err(at + ': "id" debe ser texto de hasta 32 letras, cifras, _ o -');
+			return;
+		}
+		if (typeof p.type !== "string" || !DYNAMIC[p.type]) {
+			err(at + " (" + p.id + '): tipo "' + p.type + '" sin modelo en la web');
+			return;
+		}
+		if (ids.has(p.id)) {
+			warn(at + ': "id" repetido: ' + p.id);
+		}
+		ids.add(p.id);
+		const c = clean(p);
+		for (const [signal, pin] of Object.entries(c.pins || {})) {
+			if (typeof pin !== "string" || !(PIN_NAME.test(pin) || pin === "")) {
+				err(at + " (" + p.id + "): pin " + signal + ' no válido: "' + pin + '"');
+			}
+		}
+		out.push(c);
+	});
+	return out;
+}
+
+// -> { m, errors, warnings }; m is null if the manifest can't be used
+function manifest_check(j, mcus) {
+	const errors = [];
+	const warnings = [];
+	const err = t => errors.push(t);
+	const warn = t => warnings.push(t);
+	if (!j || typeof j !== "object" || Array.isArray(j)) {
+		return { m: null, errors: ["el manifest debe ser un objeto JSON"], warnings };
+	}
+	if (j.format !== "aetel-emu") {
+		err('falta "format": "aetel-emu"');
+	}
+	if (j.version !== 1) {
+		err('"version" debe ser 1');
+	}
+	const mcu = mcus && mcus[j.mcu];
+	if (!mcu) {
+		const ok = Object.keys(mcus || {}).filter(k => mcus[k].supported);
+		err('"mcu" desconocido: "' + j.mcu + '" (disponibles: ' + ok.join(", ") + ")");
+	} else if (!mcu.supported) {
+		err('"mcu" ' + j.mcu + " aún no tiene máquina en este emulador" + (mcu.note ? ": " + mcu.note : ""));
+	}
+	const m = { name: String(j.name || "Repositorio").slice(0, 80), mcu: j.mcu };
+	for (const k of ["svg", "firmware", "parts_json"]) {
+		if (j[k] === undefined) {
+			continue;
+		}
+		if (!rel_ok(j[k])) {
+			err('"' + k + '" debe ser una ruta relativa dentro del repositorio');
+		} else {
+			m[k] = j[k];
+		}
+	}
+	if (m.svg && !/\.svg$/i.test(m.svg)) {
+		err('"svg" debe terminar en .svg');
+	}
+	if (m.firmware && !GH_ELF.test(m.firmware)) {
+		err('"firmware" debe ser .axf o .elf');
+	}
+	if (m.parts_json && !/\.json$/i.test(m.parts_json)) {
+		err('"parts_json" debe terminar en .json');
+	}
+	m.parts = parts_check(j.parts === undefined ? [] : j.parts, "parts", err, warn);
+	if (Array.isArray(j.presets)) {
+		m.presets = [];
+		j.presets.slice(0, 8).forEach((p, i) => {
+			if (!p || !MAN_ID.test(String(p.id || "")) || p.id === "repo" || p.id === "default") {
+				err("presets[" + i + ']: "id" no válido');
+				return;
+			}
+			m.presets.push({ id: p.id, name: String(p.name || p.id).slice(0, 80), parts: parts_check(p.parts, "presets[" + i + "].parts", err, warn) });
+		});
+	}
+	if (j.pins !== undefined) {
+		m.pins = {};
+		for (const [pin, id] of Object.entries(j.pins && typeof j.pins === "object" ? j.pins : {})) {
+			if (PIN_NAME.test(pin) && typeof id === "string" && /^#?[A-Za-z0-9_.:-]{1,80}$/.test(id)) {
+				m.pins[pin.toUpperCase()] = id.replace(/^#/, "");
+			} else {
+				err('"pins": entrada no válida ' + pin);
+			}
+		}
+		if (!m.svg) {
+			warn('"pins" solo se usa con "svg" propio');
+		}
+	}
+	if (j.onboard !== undefined) {
+		m.onboard = [];
+		const list = Array.isArray(j.onboard) ? j.onboard : [];
+		list.slice(0, 32).forEach((o, i) => {
+			const at = "onboard[" + i + "]";
+			if (!o || (o.type !== "led" && o.type !== "button") || !MAN_ID.test(String(o.id || "")) || !PIN_NAME.test(String(o.pin || ""))) {
+				err(at + ': hace falta "type" (led o button), "id" y "pin"');
+				return;
+			}
+			const part = { type: o.type, id: o.id, pin: String(o.pin).toUpperCase(), label: String(o.label || o.id).slice(0, 40) };
+			if (Array.isArray(o.at) && o.at.length === 2 && o.at.every(Number.isFinite)) {
+				part.at = o.at;
+			} else if (typeof o.ref === "string" && MAN_ID.test(o.ref)) {
+				part.ref = o.ref;
+			} else {
+				err(at + ': hace falta "at": [x, y] (unidades del SVG) o "ref" (con "parts_json")');
+				return;
+			}
+			if (o.type === "led") {
+				part.color = /^#[0-9a-f]{3,8}$/i.test(o.color || "") ? o.color : "#ff3030";
+			} else {
+				part.active = o.active === "low" ? "low" : "high";
+				if (typeof o.key === "string" && o.key.length === 1) {
+					part.key = o.key;
+				}
+				if (Number.isFinite(o.r)) {
+					part.r = o.r;
+				}
+			}
+			m.onboard.push(part);
+		});
+		if (m.onboard.some(o => o.ref) && !m.parts_json) {
+			err('"ref" necesita "parts_json"');
+		}
+	}
+	if (j.layout && typeof j.layout === "object") {
+		m.layout = { w: clean(j.layout.w || {}), order: Array.isArray(j.layout.order) ? j.layout.order.slice(0, 64).map(String) : [] };
+	}
+	if (Array.isArray(j.probes)) {
+		m.probes = clean(j.probes);
+	}
+	if (Array.isArray(j.macros)) {
+		m.macros = j.macros.filter(valid_macro).slice(0, 32);
+	}
+	if (j.analog !== undefined) {
+		// reserved: ngspice and analogue subsystems (MANIFEST.md); it's read and kept but nothing runs it yet
+		m.analog = clean(j.analog);
+		warn('"analog": el motor analógico aún no está disponible; se ignora');
+	}
+	for (const k of Object.keys(j)) {
+		if (!["format", "version", "name", "mcu", "svg", "firmware", "parts_json", "parts", "presets", "pins", "onboard", "layout", "probes", "macros", "analog", "$schema", "description"].includes(k)) {
+			warn('campo desconocido: "' + k + '"');
+		}
+	}
+	return { m: errors.length ? null : m, errors, warnings };
+}
+
+// ---- the drawing of a board that isn't ours: only plain shapes, no scripts or outside references ----
+
+const SVG_OK = new Set(["svg", "g", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "tspan", "defs", "use",
+	"title", "desc", "style", "clippath", "mask", "lineargradient", "radialgradient", "stop", "pattern", "symbol", "metadata"]);
+
+function sanitize_svg(text) {
+	if (text.length > SVG_MAX) {
+		throw new Error("el SVG es demasiado grande");
+	}
+	const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+	const root = doc.documentElement;
+	if (!root || root.localName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) {
+		throw new Error("el SVG no es válido");
+	}
+	for (const node of [...doc.querySelectorAll("*")]) {
+		const tag = node.localName.toLowerCase();
+		if (!SVG_OK.has(tag)) {
+			node.remove();
+			continue;
+		}
+		if (tag === "style") {
+			node.textContent = node.textContent.replace(/@import[^;]*;?/gi, "").replace(/url\(\s*(['"]?)(?!#)[^)]*\)/gi, "url(#)");
+		}
+		for (const a of [...node.attributes]) {
+			const name = a.name.toLowerCase();
+			const value = a.value.trim();
+			const href = name === "href" || name.endsWith(":href");
+			if (name.startsWith("on") || (href && !value.startsWith("#")) || /javascript:|data:text\/html/i.test(value) ||
+				(name === "style" && /url\(\s*['"]?(?!#)|@import|expression\(/i.test(value))) {
+				node.removeAttribute(a.name);
+			}
+		}
+	}
+	return root;
+}
+
+// a file of the repository, as text
+async function gh_text(g, path, max) {
+	const r = await fetch("https://raw.githubusercontent.com/" + g.owner + "/" + g.repo + "/" + gh_path(g.ref) + "/" + gh_path(path), { cache: "no-store" });
+	if (r.status === 404) {
+		throw new Error("No se encuentra " + path + " en el repositorio");
+	}
+	if (!r.ok) {
+		throw new Error("GitHub respondió HTTP " + r.status);
+	}
+	const text = await r.text();
+	if (text.length > max) {
+		throw new Error(path + " es demasiado grande");
+	}
+	return text;
+}
+
+// aetel-emu.json at the repository's root (manifest.json too, if it says it is ours); null if there is none
+async function gh_find_manifest(g) {
+	for (const name of MANIFEST_NAMES) {
+		let text;
+		try {
+			text = await gh_text(g, name, MANIFEST_MAX);
+		} catch (e) {
+			continue;
+		}
+		if (name === MANIFEST_NAMES[0]) {
+			return text;
+		}
+		try {
+			if (JSON.parse(text).format === "aetel-emu") {
+				return text;
+			}
+		} catch (e) {
+			// (some other manifest.json)
+		}
+	}
+	return null;
+}
+
+// "ref": a part's place from the KiCad export (parts.json: x, y as fractions of the drawing) -> [x, y] in the SVG's units
+function place_refs(list, data, root) {
+	const vb = (root.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+	const [vx, vy, vw, vh] = vb.length === 4 && vb.every(Number.isFinite) ? vb : [0, 0, 100, 100];
+	const parts = (data && data.parts) || {};
+	const labels = (data && data.labels) || {};
+	return list.flatMap(o => {
+		if (!o.ref) {
+			return [o];
+		}
+		const p = parts[o.ref] || parts[labels[o.ref]];
+		if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+			log("parts_json: falta " + o.ref + " (" + o.id + ")", "warn");
+			return [];
+		}
+		const { ref, ...rest } = o;
+		return [{ ...rest, at: [vx + p.x * vw, vy + p.y * vh] }];
+	});
+}
+
+async function apply_manifest(g, m) {
+	const mcu = app.mcus[m.mcu];
+	let source = app.base_svg;
+	const board = { ...app.base, name: m.name, mcu: m.mcu, arch: mcu.arch, wasm: mcu.wasm };
+	if (m.svg) {
+		const root = sanitize_svg(await gh_text(g, m.svg, SVG_MAX));
+		for (const [pin, id] of Object.entries(m.pins || {})) {
+			const e = [...root.querySelectorAll("[id]")].find(x => x.getAttribute("id") === id);
+			if (!e) {
+				log("pins: no hay ningún elemento #" + id + " para " + pin, "warn");
+				continue;
+			}
+			e.setAttribute("class", ((e.getAttribute("class") || "") + " pin").trim());
+			e.setAttribute("data-stm", pin);
+		}
+		source = root;
+		board.svg = m.svg;
+		board.onboard = [];
+	}
+	if (m.onboard) {
+		let data = null;
+		if (m.parts_json) {
+			try {
+				data = JSON.parse(await gh_text(g, m.parts_json, MANIFEST_MAX));
+			} catch (e) {
+				log("parts_json: " + e.message, "warn");
+			}
+		}
+		const root = typeof source === "string" ? new DOMParser().parseFromString(source, "image/svg+xml").documentElement : source;
+		board.onboard = place_refs(m.onboard, data, root);
+	}
+	board.presets = [{ id: "repo", name: m.name + " (repositorio)", parts: m.parts, layout: m.layout, probes: m.probes }]
+		.concat(m.presets || [], [DEFAULT_PRESET]);
+	app.transient = true;
+	app.manifest = m;
+	app.firmware = null;
+	setup_board(board, source);
+	if (m.macros) {
+		app.ui.macros = clone(m.macros);
+	}
+	refresh_presets();
+	set_preset("repo");
+	if (m.firmware) {
+		load_firmware(await gh_download({ ...g, path: m.firmware }), g.repo + "/" + m.firmware);
+	} else {
+		log("El manifest no dice qué firmware cargar: súbelo o indica \"firmware\"", "warn");
+	}
+}
+
+async function load_manifest(g, text) {
+	let j;
+	try {
+		j = JSON.parse(text);
+	} catch (e) {
+		throw new Error("el manifest no es JSON válido: " + e.message);
+	}
+	const { m, errors, warnings } = manifest_check(j, app.mcus);
+	for (const w of warnings) {
+		log("manifest: " + w, "warn");
+	}
+	if (!m) {
+		throw new Error("manifest no válido: " + errors.join("; "));
+	}
+	await apply_manifest(g, m);
+	return m;
+}
+
+// back to the page's own board
+async function restore_board() {
+	app.transient = false;
+	app.manifest = null;
+	app.firmware = null;
+	setup_board(app.base, app.base_svg);
+	refresh_presets();
+	set_preset(app.base.presets[0].id);
+	if (app.base.firmware) {
+		try {
+			const r = await fetch(BOARD_URL + app.base.firmware);
+			if (r.ok) {
+				load_firmware(await r.arrayBuffer(), app.base.firmware);
+			}
+		} catch (e) {
+			log("No se pudo cargar el firmware de la placa: " + e.message, "warn");
+		}
+	}
+}
+
+function refresh_presets() {
+	const sel = $("emu-preset");
+	if (!sel) {
+		return;
+	}
+	sel.replaceChildren(el("option", { value: "custom" }, "Personalizada"), ...(app.board.presets || []).map(p => el("option", { value: p.id }, p.name)));
+	sel.value = app.preset;
+}
+
+// the board as it is now, as a manifest to save in the repository
+function manifest_text() {
+	const base = app.manifest || {};
+	const m = { format: "aetel-emu", version: 1, name: base.name || app.board.name, mcu: app.board.mcu };
+	for (const k of ["svg", "parts_json", "pins", "onboard"]) {
+		if (base[k]) {
+			m[k] = base[k];
+		}
+	}
+	m.firmware = base.firmware || "build/proj.axf";
+	m.parts = app.config.parts;
+	m.layout = { w: app.ui.w, order: app.ui.order };
+	m.probes = app.ui.probes;
+	m.macros = app.ui.macros;
+	return JSON.stringify(m, null, "\t");
+}
+
 // ---- firmware from a public GitHub repository ----
 // raw.githubusercontent.com and api.github.com send CORS headers, so the browser can read them directly
 
@@ -1650,8 +2203,8 @@ function gh_parse(text) {
 	if (!GH_NAME.test(owner || "") || !GH_NAME.test(repo || "")) {
 		throw new Error("Nombre de usuario o repositorio no válido");
 	}
-	if (path && !GH_ELF.test(path)) {
-		throw new Error("El archivo debe ser .axf o .elf");
+	if (path && !GH_ELF.test(path) && !/\.json$/i.test(path)) {
+		throw new Error("El archivo debe ser .axf, .elf o el manifest .json");
 	}
 	if (path.split("/").includes("..") || ref.split("/").includes("..")) {
 		throw new Error("Ruta no válida");
@@ -1709,12 +2262,17 @@ function github_setup() {
 	const find = el("button", { type: "button", class: "btn btn-outline" }, "Buscar y cargar");
 	const pick = el("select", { "aria-label": "Archivo compilado" });
 	const load = el("button", { type: "button", class: "btn btn-outline" }, "Cargar");
+	const back = el("button", { type: "button", class: "btn btn-outline" }, "Volver a la placa original");
+	back.addEventListener("click", () => {
+		restore_board();
+		say("Placa original");
+	});
 	const msg = el("p", { class: "emu-info" }, "");
 	const choose = el("div", { class: "emu-cfgbar" }, pick, load);
 	choose.hidden = true;
 	const box = el("details", { class: "emu-log" }, el("summary", {}, "Cargar desde GitHub"),
-		el("p", { class: "emu-info" }, "Repositorio público con el .axf compilado subido (por ejemplo Objects/proj.axf). Si hay varios, eliges uno. GitHub puede tardar unos minutos en servir un archivo recién subido."),
-		el("div", { class: "emu-cfgbar" }, input, find), choose, msg);
+		el("p", { class: "emu-info" }, "Repositorio público. Si tiene aetel-emu.json (placa, MCU, módulos y firmware; ver MANIFEST.md) se monta tal cual; si no, se busca el .axf compilado (por ejemplo Objects/proj.axf) y, si hay varios, eliges uno. GitHub puede tardar unos minutos en servir un archivo recién subido."),
+		el("div", { class: "emu-cfgbar" }, input, find), choose, el("div", { class: "emu-cfgbar" }, back), msg);
 	$("emu-fw").closest(".emu-bar").after(box);
 
 	let target = null;
@@ -1746,11 +2304,23 @@ function github_setup() {
 	};
 	const search = async g => {
 		choose.hidden = true;
+		if (g.path && /\.json$/i.test(g.path)) {
+			const m = await load_manifest(g, await gh_text(g, g.path, MANIFEST_MAX));
+			say("Manifest cargado: " + m.name);
+			return;
+		}
 		if (g.path) {
 			await fetch_and_boot(g);
 			return;
 		}
-		say("Buscando .axf/.elf en " + g.owner + "/" + g.repo + "…");
+		say("Buscando aetel-emu.json en " + g.owner + "/" + g.repo + "…");
+		const found = await gh_find_manifest(g);
+		if (found) {
+			const m = await load_manifest(g, found);
+			say("Manifest cargado: " + m.name + " (" + m.mcu + ")");
+			return;
+		}
+		say("Sin manifest; buscando .axf/.elf en " + g.owner + "/" + g.repo + "…");
 		const { files, truncated } = await gh_search(g);
 		if (!files.length) {
 			throw new Error("No hay ningún .axf/.elf en el repositorio" + (truncated ? " (es muy grande, la búsqueda quedó incompleta: usa el enlace al archivo)" : "") + ". Sube el compilado o pega el enlace a su archivo");
@@ -1903,10 +2473,15 @@ setInterval(() => {
 
 // ---- start ----
 
-async function main() {
-	const board = app.board = await (await fetch(BOARD_URL + "board.json")).json();
-	app.buses = await (await fetch(BASE + "buses.json")).json();
-	const overlay = await load_svg(board);
+// draws the board and its own parts (LEDs and buttons on it); also for another board loaded from a manifest
+function setup_board(board, source) {
+	app.board = board;
+	app.pin_els.clear();
+	app.fixed = scope();
+	for (const c of [...$("emu-chips").children]) {
+		c.remove();
+	}
+	const overlay = load_svg(board, source);
 	cur = app.fixed;
 	for (const part of board.onboard || []) {
 		try {
@@ -1918,6 +2493,19 @@ async function main() {
 			log("Pieza " + part.id + ": " + e.message, "bad");
 		}
 	}
+}
+
+async function main() {
+	const board = await (await fetch(BOARD_URL + "board.json")).json();
+	app.base = board;
+	app.buses = await (await fetch(BASE + "buses.json")).json();
+	try {
+		app.mcus = await (await fetch(BASE + "mcus.json")).json();
+	} catch (e) {
+		app.mcus = {};
+	}
+	app.base_svg = await (await fetch(BOARD_URL + board.svg)).text();
+	setup_board(board, app.base_svg);
 	board.presets = [DEFAULT_PRESET].concat((board.presets || []).filter(p => p.id !== DEFAULT_PRESET.id));
 	if (!app.ui.macros) {
 		app.ui.macros = clone(DEFAULT_MACROS);

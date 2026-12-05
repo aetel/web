@@ -16,6 +16,7 @@ if (!api || !mods || !work) {
 // width in columns (of 12): default, min, max
 const SIZES = {
 	st7565r: { def: 6, min: 4, max: 12 },
+	st7920: { def: 6, min: 4, max: 12 },
 	st7735: { def: 6, min: 4, max: 12 },
 	ssd1306: { def: 6, min: 4, max: 12 },
 	rgb_led: { def: 3, min: 2, max: 6 },
@@ -24,6 +25,11 @@ const SIZES = {
 	lm75b: { def: 4, min: 3, max: 12 },
 	bh1750: { def: 4, min: 3, max: 12 },
 	ina226: { def: 6, min: 4, max: 12 },
+	htu31d: { def: 4, min: 3, max: 12 },
+	ms5607: { def: 4, min: 3, max: 12 },
+	ltc2959: { def: 4, min: 3, max: 12 },
+	ms1s1: { def: 4, min: 3, max: 12 },
+	encoder: { def: 4, min: 3, max: 6 },
 	sdcard: { def: 6, min: 4, max: 12 },
 	console: { def: 6, min: 4, max: 12 },
 	scope: { def: 6, min: 4, max: 12 },

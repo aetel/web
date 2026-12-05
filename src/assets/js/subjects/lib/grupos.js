@@ -7,7 +7,10 @@ export function Grupos(cuerpo) {
 	nav.className = "wg-indice";
 	nav.setAttribute("aria-label", "Bloques del test");
 	nav.hidden = true;
-	cuerpo.before(nav);
+	const caja = document.createElement("div");
+	caja.className = "wg-caja-der";
+	caja.append(nav);
+	cuerpo.before(caja);
 	let lista = [];
 
 	return {

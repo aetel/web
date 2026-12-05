@@ -1,6 +1,7 @@
 // Monta todos los [data-widget] de la pagina y los redibuja al cambiar de ancho.
 import { REGISTRY } from "./widgets/index.js";
 import { typeset } from "./lib/rich.js";
+import { tablaContenidos } from "./lib/lateral.js";
 
 document.querySelectorAll("[data-widget]").forEach((root) => {
 	const mount = REGISTRY[root.dataset.widget];
@@ -20,3 +21,5 @@ document.querySelectorAll("[data-widget]").forEach((root) => {
 
 // Formulas ($...$ y .eq) y cajas de codigo de la propia pagina; los widgets lo hacen por su cuenta.
 typeset(document.querySelector(".asig-body") || document);
+
+tablaContenidos(document.querySelector(".asig-body"));
