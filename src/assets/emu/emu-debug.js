@@ -70,22 +70,29 @@ function wasm_target(cpu) {
 const dot = el("span", { class: "emu-state" }, "");
 const detail = el("p", { class: "emu-info" }, "");
 const attach = el("button", { type: "button", class: "btn btn-outline" }, "Conectar Keil (usbip attach)");
-const card = el("details", { class: "card emu-card emu-panel", "data-panel": "debug" },
-	el("summary", {}, "Depurador (Keil, CMSIS-DAP)"),
-	dot,
-	detail,
-	attach,
-	el("details", { class: "emu-log" },
-		el("summary", {}, "Cómo conectar"),
-		el("ol", { class: "emu-info" },
-			el("li", {}, "Una sola vez: instala el controlador usbip-win2 y el puente (usbip-bridge)."),
-			el("li", {}, "Arranca el puente y mantén esta página abierta."),
-			el("li", {}, "Pulsa «Conectar Keil» (o ejecuta: usbip attach -r 127.0.0.1 -b 1-1)."),
-			el("li", {}, "En Keil: Options for Target › Debug › Use: CMSIS-DAP Debugger. Debug › Start."))));
-document.getElementById("emu-addons").prepend(card);
-if (window.emu_api) {
-	window.emu_api.panel(card);
-}
+const os = (name, ...steps) => [el("h4", {}, name), el("ol", { class: "emu-info" }, ...steps.map(t => el("li", {}, t)))];
+const pop = el("div", { class: "card emu-debugpop", role: "dialog", "aria-label": "Depurador" },
+	dot, detail, attach,
+	...os("Windows (Keil)", "Una sola vez: instala usbip-win2.", "Arranca el puente: node usbip-bridge.js", "Pulsa «Conectar Keil» o ejecuta: usbip attach -r 127.0.0.1 -b 1-1", "En Keil: Options for Target › Debug › CMSIS-DAP Debugger."),
+	...os("Linux (OpenOCD)", "Arranca el puente: node usbip-bridge.js", "sudo modprobe vhci-hcd", "sudo usbip attach -r 127.0.0.1 -b 1-1", "openocd -f interface/cmsis-dap.cfg -f target/stm32f4x.cfg (L432: stm32l4x.cfg)"));
+pop.hidden = true;
+root.querySelector(".emu-bar").append(pop);
+// Icono "plug connect" de Denali Design (MIT), https://www.svgrepo.com/svg/445958/plug-connect/
+const plug = window.EmuToolbar.add({
+	id: "debug",
+	icon: '<g transform="scale(.5)" fill="currentColor" stroke="none"><path d="M25.6,25.6,22.2,29,19,25.8l3.4-3.4a2,2,0,0,0-2.8-2.8L16.2,23l-1.3-1.3a1.9,1.9,0,0,0-2.8,0l-3,3a9.8,9.8,0,0,0-3,7,9.1,9.1,0,0,0,1.8,5.6L4.6,40.6a1.9,1.9,0,0,0,0,2.8,1.9,1.9,0,0,0,2.8,0l3.2-3.2a10.1,10.1,0,0,0,5.9,1.9,10.2,10.2,0,0,0,7.1-2.9l3-3a2,2,0,0,0,.6-1.4,1.7,1.7,0,0,0-.6-1.4L25,31.8l3.4-3.4a2,2,0,0,0-2.8-2.8ZM20.8,36.4a6.1,6.1,0,0,1-8.5,0l-.4-.4a6.4,6.4,0,0,1-1.8-4.3,6,6,0,0,1,1.8-4.2l1.6-1.6,8.8,8.9Z"/><path d="M43.4,4.6a1.9,1.9,0,0,0-2.8,0L37.2,8a10,10,0,0,0-13,.9l-3,3a2,2,0,0,0-.6,1.4,1.7,1.7,0,0,0,.6,1.4L32.9,26.4a1.9,1.9,0,0,0,2.8,0l3-2.9a9.9,9.9,0,0,0,2.9-7.1A10.4,10.4,0,0,0,40,10.9l3.4-3.5A1.9,1.9,0,0,0,43.4,4.6Zm-7.5,16-1.6,1.6-8.9-8.9L27,11.8a5.9,5.9,0,0,1,8.5,0l.4.3a6.3,6.3,0,0,1,1.7,4.3A5.9,5.9,0,0,1,35.9,20.6Z"/></g>',
+	label: "Depurador",
+	description: "Estado de la conexión y cómo conectar",
+	order: 20,
+	onclick() {
+		pop.hidden = !pop.hidden;
+	}
+});
+document.addEventListener("keydown", e => {
+	if (e.key === "Escape") {
+		pop.hidden = true;
+	}
+});
 
 function render() {
 	let text;
@@ -103,6 +110,8 @@ function render() {
 		text = "Puente conectado · falta usbip attach";
 		kind = "warn";
 	}
+	plug.style.color = state.probe ? "var(--emu-ok, #1a7f37)" : "var(--emu-bad, #c62828)";
+	plug.setAttribute("aria-label", "Depurador: " + text);
 	dot.textContent = text;
 	dot.className = "emu-state " + kind;
 	detail.textContent = state.note;

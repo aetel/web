@@ -1,15 +1,11 @@
 ---
 layout: base.njk
 title: Emuladores
+sinPie: true
 permalink: /emuladores/
 description: "Emulador de placas NUCLEO (STM32F429ZI y L432KC) en el navegador: ejecuta el firmware con sus periféricos y módulos."
 ---
-<section class="hero emu-hero">
-	<div class="container emu-container">
-		<p class="breadcrumb"><a href="/">Inicio</a> / Servicios</p>
-		<h1>Emuladores</h1>
-	</div>
-</section>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Emuladores</h1>
 
 <section class="section">
 	<div class="container emu-container">
@@ -21,6 +17,7 @@ description: "Emulador de placas NUCLEO (STM32F429ZI y L432KC) en el navegador: 
 				<div id="emu" class="emu" data-base="/assets/emu/" data-board="nucleo-f429zi" data-signaling="" data-demo-repo="https://github.com/aetel/demo_FWs" data-demo-local="/assets/emu/demos/" tabindex="0">
 					<div class="emu-bar">
 						<span class="emu-state" id="emu-state">Cargando</span>
+						<span class="emu-perf"><span id="emu-fwname">—</span> (<span id="emu-fwsize">—</span>) · <span id="emu-mips">—</span> · velocidad <span id="emu-speed">—</span> · en marcha <span id="emu-uptime">—</span></span>
 						<div class="emu-actions" role="toolbar" aria-label="Herramientas del emulador">
 							<div class="emu-tb-group" data-group="target">
 								<button type="button" class="emu-tb-btn emu-tb-target" id="emu-board" data-tb="target" aria-label="Target: NUCLEO-F429ZI" aria-haspopup="listbox" aria-expanded="false" aria-controls="emu-target-menu" data-tip-name="Target" data-tip-text="Elige qué placa NUCLEO se emula. Cambiarlo recarga el emulador."><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span class="emu-tb-label">F429ZI</span></button>
@@ -44,21 +41,14 @@ description: "Emulador de placas NUCLEO (STM32F429ZI y L432KC) en el navegador: 
 
 					<div class="emu-main">
 						<div class="emu-left">
+							<div id="emu-addons" class="emu-panels">
+							</div>
 							<div class="card emu-board">
 								<div id="emu-svg"><p class="emu-muted">Cargando la placa…</p></div>
 								<div class="emu-chips" id="emu-chips"></div>
 								<p class="emu-pininfo" id="emu-pininfo">Cursor sobre un pin: funciones. Pin marcado: cableado a un módulo. Doble clic: sonda de osciloscopio.</p>
 							</div>
 
-						<div id="emu-addons" class="emu-panels">
-							<details class="card emu-card emu-panel" data-panel="stats">
-								<summary>Emulador</summary>
-								<div class="emu-row"><span>Firmware</span><b><span id="emu-fwname" style="color:inherit">—</span> · <span id="emu-fwsize" style="color:inherit">—</span></b></div>
-								<div class="emu-row"><span>Rendimiento</span><b id="emu-mips">—</b></div>
-								<div class="emu-row"><span>Velocidad respecto al tiempo real</span><b id="emu-speed">—</b></div>
-								<div class="emu-row"><span>Tiempo en marcha</span><b id="emu-uptime">—</b></div>
-							</details>
-						</div>
 						</div>
 
 						<div id="emu-work" class="emu-work"><div id="emu-modules"></div></div>
@@ -184,7 +174,7 @@ description: "Emulador de placas NUCLEO (STM32F429ZI y L432KC) en el navegador: 
 						<tr><td>Ethernet</td><td>Sí</td><td>No</td></tr>
 						<tr><td>Tarjeta SD (SDIO)</td><td>Sí</td><td>No</td></tr>
 						<tr><td>Temporizadores</td><td colspan="2">TIM1–8 en la F429; TIM1, TIM2, TIM6, TIM7, TIM15 y TIM16 en la L432</td></tr>
-						<tr><td>DMA</td><td colspan="2">Todavía no</td></tr>
+						<tr><td>DMA</td><td colspan="2">DMA1 y DMA2: memoria, USART, SPI, I2C y ADC. Sin disparo por temporizador ni DAC</td></tr>
 					</table>
 					<p>Los pines válidos de cada módulo salen de la tabla del target elegido, no de una genérica.</p>
 				</div>
@@ -197,7 +187,7 @@ description: "Emulador de placas NUCLEO (STM32F429ZI y L432KC) en el navegador: 
 						<li><strong>«Carga un firmware» y no arranca</strong>: no se ha cargado ningún archivo, o no es para ARM / no es del chip del target.</li>
 						<li><strong>Un sensor no responde</strong>: comprueba que los pines y el bus de su tarjeta coinciden con los de tu código, y la dirección I2C. El <strong>registro de eventos</strong> (abajo) explica los avisos.</li>
 						<li><strong>Un pin está marcado con un aviso</strong>: el firmware no lo ha configurado como tu módulo necesita (función alternativa, salida…).</li>
-						<li><strong>Va lento</strong>: mira el panel <strong>Emulador</strong>, que muestra la velocidad respecto al tiempo real. Los firmwares que esperan con bucles largos tardan más.</li>
+						<li><strong>Va lento</strong>: mira la barra superior, que muestra la velocidad respecto al tiempo real. Los firmwares que esperan con bucles largos tardan más.</li>
 						<li><strong>Quiero empezar de cero</strong>: borra los datos de este sitio en el navegador, o recarga con otro target.</li>
 						<li><strong>Una demo de repositorio no carga</strong>: si el repositorio es privado o sin red, usa la copia local de las demos.</li>
 					</ul>
@@ -215,6 +205,7 @@ description: "Emulador de placas NUCLEO (STM32F429ZI y L432KC) en el navegador: 
 <script src="/assets/emu/emu-firmware.js" defer></script>
 <script src="/assets/emu/emu-tips.js" defer></script>
 <script src="/assets/emu/emu-toolbar.js" defer></script>
+<script src="/assets/emu/emu-ui.js" defer></script>
 <script src="/assets/emu/emu-encoder-logic.js" defer></script>
 <script src="/assets/emu/emu.js" defer></script>
 <script src="/assets/emu/emu-help.js" defer></script>

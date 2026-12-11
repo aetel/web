@@ -127,6 +127,31 @@
 					]
 				}
 			}
+		},
+		{
+			"id": "dma-demo",
+			"name": "DMA",
+			"description": "Copia un texto de memoria a memoria por DMA y lo envía por el puerto serie, también por DMA.",
+			"tags": [
+				"dma",
+				"uart"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/dma-demo/target/f429/dma-demo-f429.emu.json",
+					"firmware": [
+						"prebuilt/dma-demo-f429.axf",
+						"prebuilt/dma-demo-f429.hex"
+					]
+				},
+				"stm32l432kc": {
+					"manifest": "projects/dma-demo/target/l432/dma-demo-l432.emu.json",
+					"firmware": [
+						"prebuilt/dma-demo-l432.axf",
+						"prebuilt/dma-demo-l432.hex"
+					]
+				}
+			}
 		}
 	]
 }

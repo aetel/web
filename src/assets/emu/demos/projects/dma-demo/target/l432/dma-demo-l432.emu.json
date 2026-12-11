@@ -1,0 +1,8 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "DMA · NUCLEO-L432KC",
+	"mcu": "stm32l432kc",
+	"firmware": "prebuilt/dma-demo-l432.axf",
+	"parts": []
+}

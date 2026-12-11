@@ -48,6 +48,9 @@ const app = {
 	ready: false,
 	firmware: null,
 	fixed: scope(),
+	// los terminales viven aparte de app.fixed: setup_board() vacía app.fixed al cargar un manifest o una demo
+	consoles: [],
+	consoles_ready: false,
 	dyn: scope(),
 	pin_els: new Map(),
 	marked: [],
@@ -559,7 +562,7 @@ function bind_press(target, input) {
 }
 
 const all_inputs = () => app.fixed.inputs.concat(app.dyn.inputs);
-const all_widgets = () => app.fixed.widgets.concat(app.dyn.widgets);
+const all_widgets = () => app.fixed.widgets.concat(app.consoles, app.dyn.widgets);
 const key_input = key => app.dyn.keys.get(key) || app.fixed.keys.get(key);
 
 // ---- the board's drawing ----
@@ -1541,11 +1544,35 @@ function firmware_baud(cpu, n) {
 	return Math.round(pclk * (cr1 & (1 << 15) ? 2 : 1) / brr);
 }
 
+// el divisor BRR es entero: el baudrate real rara vez es exacto
+function baud_note(fw) {
+	const std = BAUDS.find(b => Math.abs(fw - b) / b < 0.03);
+	return std && std !== fw ? " (≈ " + std + ", error " + (Math.abs(fw - std) / std * 100).toFixed(2) + " %)" : "";
+}
+
 function console_part(part) {
+	// lo que el terminal registra fuera de su tarjeta (eventos del documento, temporizador): se suelta en dispose()
+	const life = new AbortController();
 	const out = el("pre", { class: "emu-term" });
 	const input = el("input", { type: "text", autocomplete: "off", placeholder: "Enviar al puerto serie (Enter)" });
 	const form = el("form", { class: "emu-termin" }, input, el("button", { type: "submit", class: "btn btn-outline" }, "Enviar"));
 	const hex = el("input", { type: "checkbox" });
+	const swo_out = el("pre", { class: "emu-term" });
+	swo_out.hidden = true;
+	const source = el("select", { "aria-label": "Fuente del terminal" }, el("option", { value: "uart" }, "USART"), el("option", { value: "swo" }, "SWO (ITM 0)"));
+	const show_source = () => {
+		const swo = source.value === "swo";
+		swo_out.hidden = !swo;
+		out.hidden = swo;
+	};
+	source.addEventListener("change", show_source);
+	// al cambiar de firmware la consola empieza vacia, aunque la maquina nueva no llegue a arrancar
+	document.addEventListener("emu-stop", () => {
+		out.textContent = "";
+		swo_out.textContent = "";
+		source.value = "uart";
+		show_source();
+	}, { signal: life.signal });
 	const sel = el("select", { "aria-label": "Macro" });
 	const send = el("button", { type: "button", class: "btn btn-outline" }, "Enviar macro");
 	const rows = el("div", { class: "emu-macros" });
@@ -1566,7 +1593,7 @@ function console_part(part) {
 		const fw = app.cpu ? firmware_baud(app.cpu, part.uart) : 0;
 		const want = app.ui.baud === "auto" ? fw : app.ui.baud;
 		mismatch = !!fw && !!want && Math.abs(fw - want) / want > 0.03;
-		baud_info.textContent = (fw ? "Firmware: " + fw + " baudios." : "Firmware: puerto sin configurar.") +
+		baud_info.textContent = (fw ? "Firmware: " + fw + " baudios" + baud_note(fw) + "." : "Firmware: puerto sin configurar.") +
 			(mismatch ? " ⚠ El terminal está a " + want + ": se pierden los datos. Ajusta el baudrate." : "");
 		baud_info.classList.toggle("bad", mismatch);
 	};
@@ -1579,8 +1606,8 @@ function console_part(part) {
 	document.addEventListener("emu-ui-load", () => {
 		baud_sync();
 		baud_update();
-	});
-	setInterval(baud_update, 500);
+	}, { signal: life.signal });
+	const baud_timer = setInterval(baud_update, 500);
 	const tx_ok = () => {
 		baud_update();
 		if (mismatch) {
@@ -1659,21 +1686,23 @@ function console_part(part) {
 			log("Macro «" + m.name + "»: " + e.message, "bad");
 		}
 	});
-	document.addEventListener("emu-ui-load", all);
+	document.addEventListener("emu-ui-load", all, { signal: life.signal });
 	all();
 
-	$("emu-modules").append(el("section", { class: "card emu-card", "data-fixed": "console-" + part.uart, "data-kind": "console" },
+	const card = el("section", { class: "card emu-card", "data-fixed": "console-" + part.uart, "data-kind": "console" },
 		el("h3", {}, part.label),
-		el("div", { class: "emu-cfgbar" }, baud_sel),
+		el("div", { class: "emu-cfgbar" }, source, baud_sel),
 		baud_info,
 		out,
+		swo_out,
 		form,
 		el("label", { class: "emu-check" }, hex, " Ver lo recibido en hexadecimal"),
 		el("div", { class: "emu-cfgbar" }, sel, send),
 		el("details", { class: "emu-log" }, el("summary", {}, "Editar macros"),
 			el("p", { class: "emu-info" }, "Bytes en hex (0x01 o 01), texto entre comillas y {LEN} para la longitud total de la trama."),
 			rows,
-			el("div", { class: "emu-cfgbar" }, add, restore))));
+			el("div", { class: "emu-cfgbar" }, add, restore)));
+	$("emu-modules").append(card);
 	form.addEventListener("submit", e => {
 		e.preventDefault();
 		if (app.cpu && tx_ok()) {
@@ -1681,12 +1710,44 @@ function console_part(part) {
 		}
 		input.value = "";
 	});
-	const decoder = new TextDecoder();
+	const opt_uart = source.options[0];
+	const opt_swo = source.options[1];
+	// una marca en la fuente que no se ve cuando ya ha escrito algo
+	const mark = () => {
+		opt_uart.textContent = "USART" + (out.textContent && source.value !== "uart" ? " ●" : "");
+		opt_swo.textContent = "SWO (ITM 0)" + (swo_out.textContent && source.value !== "swo" ? " ●" : "");
+	};
+	source.addEventListener("change", mark);
+	document.addEventListener("emu-stop", mark, { signal: life.signal });
 	return {
 		boot(cpu, emulator) {
-			out.textContent = "";
+			// cada arranque lleva sus propios decodificadores: un carácter UTF-8 cortado no pasa a la emulación siguiente
+			const decoder = new TextDecoder();
 			const script_text = new TextDecoder();
+			const swo_text = new TextDecoder();
+			out.textContent = "";
+			swo_out.textContent = "";
+			let swo_seen = false;
+			// una máquina ya sustituida (su destroy() es asíncrono) no puede escribir en el terminal de la nueva
+			const current = () => app.emulator === emulator;
+			emulator.add_listener("cortex-m-swo", bytes => {
+				if (!current()) {
+					return;
+				}
+				// el primer byte por SWO cambia a SWO solo si la USART no ha escrito nada
+				if (!swo_seen && !out.textContent) {
+					source.value = "swo";
+					show_source();
+				}
+				swo_seen = true;
+				swo_out.textContent = (swo_out.textContent + swo_text.decode(bytes, { stream: true })).slice(-20000);
+				swo_out.scrollTop = swo_out.scrollHeight;
+				mark();
+			});
 			emulator.add_listener("cortex-m-uart" + part.uart, bytes => {
+				if (!current()) {
+					return;
+				}
 				if (script_host) {
 					script_host.uart(script_text.decode(bytes, { stream: true }));
 				}
@@ -1703,7 +1764,13 @@ function console_part(part) {
 				if (stick) {
 					out.scrollTop = out.scrollHeight;
 				}
+				mark();
 			});
+		},
+		dispose() {
+			life.abort();
+			clearInterval(baud_timer);
+			card.remove();
 		},
 	};
 }
@@ -2155,6 +2222,11 @@ function boot() {
 		set_state("Error en la configuración", "bad");
 	});
 	emulator.add_listener("emulator-ready", () => {
+		// una maquina ya sustituida puede terminar de arrancar tarde: no debe ocupar la consola ni ejecutarse
+		if (app.emulator !== emulator) {
+			emulator.destroy();
+			return;
+		}
 		const cpu = emulator.v86.cpu;
 		if (cpu.failed) {
 			return;
@@ -2166,7 +2238,12 @@ function boot() {
 		}
 		for (const w of all_widgets()) {
 			if (w.boot) {
-				w.boot(app.cpu, emulator);
+				try {
+					w.boot(app.cpu, emulator);
+				} catch (e) {
+					console.error(e);
+					log("Un módulo no ha arrancado: " + e.message, "bad");
+				}
 			}
 		}
 		const warnings = cpu.board_warnings();
@@ -3168,9 +3245,18 @@ setInterval(() => {
 
 // ---- start ----
 
+// the serial terminals of a board: rebuilt (not duplicated) whenever the board is set up again
+function build_consoles(board) {
+	for (const c of app.consoles) {
+		c.dispose();
+	}
+	app.consoles = (board.consoles || []).map(console_part);
+}
+
 // draws the board and its own parts (LEDs and buttons on it); also for another board loaded from a manifest
 function setup_board(board, source) {
 	app.board = board;
+	app.consoles_ready && build_consoles(board);
 	app.pin_els.clear();
 	app.fixed = scope();
 	for (const c of [...$("emu-chips").children]) {
@@ -3278,9 +3364,8 @@ async function main() {
 	for (const d of root.querySelectorAll("details[data-panel]")) {
 		panel(d);
 	}
-	for (const part of board.consoles || []) {
-		app.fixed.widgets.push(console_part(part));
-	}
+	build_consoles(board);
+	app.consoles_ready = true;
 	build_dynamic();
 	$("emu-fw").addEventListener("change", async e => {
 		const file = e.target.files[0];

@@ -307,7 +307,7 @@
 .emu-work {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
-	grid-auto-rows: 8px;
+	row-gap: 1rem;
 	grid-auto-flow: row dense;
 	column-gap: 1rem;
 	align-content: start;
@@ -318,7 +318,7 @@
 
 .emu-work .emu-card {
 	grid-column: span var(--w, 6);
-	align-self: start;
+	align-self: stretch;
 	position: relative;
 	margin: 0 !important;
 }
@@ -381,7 +381,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
-	margin-top: 0.75rem;
+	margin-bottom: 0.75rem;
 }
 
 .emu-panels > .emu-card { margin: 0; }
@@ -960,3 +960,11 @@
 @media (prefers-reduced-motion: reduce) {
 	.emu-help-sec > summary::after { transition: none; }
 }
+
+.emu.emu-noterm .emu-work [data-kind="console"] { display: none; }
+.emu-tb-btn[aria-pressed="true"] { color: var(--emu-ok, #1a7f37); }
+.emu-perf { margin-right: auto; margin-left: 0.75rem; font-size: 0.8rem; color: var(--emu-muted, #666); }
+
+.emu-bar { position: relative; flex-wrap: wrap; }
+.emu-debugpop { position: absolute; top: 100%; right: 0; z-index: 30; width: min(30rem, 100%); max-height: 70vh; overflow: auto; padding: 1rem; background: var(--emu-surface, #fff); }
+.emu-debugpop[hidden] { display: none; }

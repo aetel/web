@@ -12,6 +12,7 @@
 
 const REPLY_TIMEOUT = 300000;
 let owner_id;
+let tab_scripts = false;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
@@ -21,6 +22,7 @@ self.addEventListener("message", event =>
     if(event.data && event.data.type === "v86-guest-web-owner" && event.source)
     {
         owner_id = event.source.id;
+        tab_scripts = !!event.data.tab_scripts;
     }
 });
 
@@ -85,10 +87,25 @@ async function handle(request, client_id)
     const null_body = reply.status === 204 || reply.status === 205 || reply.status === 304 || request.method === "HEAD";
     try
     {
+        let headers = reply.headers;
+        if(request.mode === "navigate" && request.destination === "document")
+        {
+            // a page in its own tab has the site's origin: it is sandboxed (opaque origin, so it can't
+            // reach the emulator page) and, without the person's say-so, runs no scripts
+            headers = new Headers(headers);
+            headers.append("content-security-policy", tab_scripts ? "sandbox allow-scripts allow-forms" : "sandbox allow-forms");
+            headers.set("access-control-allow-origin", "*");
+        }
+        else if(request.mode === "cors")
+        {
+            // requests of that sandboxed page (opaque origin) to its own board
+            headers = new Headers(headers);
+            headers.set("access-control-allow-origin", "*");
+        }
         return new Response(null_body ? null : reply.body, {
             status: reply.status,
             statusText: reply.status_text,
-            headers: reply.headers,
+            headers,
         });
     }
     catch(e)

@@ -283,7 +283,7 @@ function draw(p, now, span, label) {
 	font(g, 11);
 	g.fillStyle = "rgba(200, 255, 210, 0.8)";
 	g.fillText(label, 6 * d, H - 5 * d);
-	if (!span) {
+	if (!span || !p.ch.length) {
 		return;
 	}
 	// trigger: latest rising edge of the first channel that leaves a whole window
@@ -519,7 +519,8 @@ function add_probe(saved) {
 	if (m) {
 		next_id = Math.max(next_id, Number(m[1]) + 1);
 	}
-	const specs = Array.isArray(saved.ch) && saved.ch.length ? saved.ch : saved.pin ? [{ pin: saved.pin, color: "green" }] : [{ pin: "", color: "green" }];
+	const chans = Array.isArray(saved.ch) ? saved.ch.filter(Boolean) : [];
+	const specs = chans.length ? chans : [{ pin: saved.pin || "", color: "green" }];
 	const p = { id: saved.id || "probe-" + next_id++, tb: saved.tb || "auto", ch: [], chbox: null, tbody: null, note: null, add: null, canvas: null, card: null };
 	for (const s of specs.slice(0, MAX_CH)) {
 		p.ch.push(make_channel(COLORS[s.color] ? s.color : "green", s.pin));

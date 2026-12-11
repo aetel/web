@@ -9,7 +9,7 @@
 <main>
 {{ content | safe }}
 </main>
-{% include "partials/footer.njk" %}
+{% if not sinPie %}{% include "partials/footer.njk" %}{% endif %}
 <script type="application/json" id="luces-datos">{{ luces | dump | safe }}</script>
 <script src="/assets/js/luces.js" type="module"></script>
 {# Front matter: css: [url...] (va en <head>), js: [url | { src, module }] (al final del body) #}

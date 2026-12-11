@@ -145,6 +145,9 @@ export const STRINGS = {
 		http_open: "Abrir página HTTP",
 		http_port: "Puerto",
 		http_close: "Cerrar página",
+		http_tab: "Abrir en pestaña nueva",
+		http_tab_blocked: "El navegador ha bloqueado la pestaña nueva: permite las ventanas emergentes de esta web.",
+		http_tab_note: "La pestaña nueva necesita que esta página del emulador siga abierta.",
 		http_scripts: "Ejecutar los scripts de la página (la página podría acceder al emulador)",
 		http_frame_title: "Página servida por la placa",
 		http_probe: "Buscar puertos abiertos",
@@ -319,6 +322,9 @@ export const STRINGS = {
 		http_open: "Open HTTP page",
 		http_port: "Port",
 		http_close: "Close page",
+		http_tab: "Open in new tab",
+		http_tab_blocked: "The browser blocked the new tab: allow pop-ups for this site.",
+		http_tab_note: "The new tab needs this emulator page to stay open.",
 		http_scripts: "Run the page's scripts (the page could reach the emulator)",
 		http_frame_title: "Page served by the board",
 		http_probe: "Look for open ports",
@@ -1892,7 +1898,7 @@ export async function init_net_ui(context) {
 		}
 	}
 
-	async function open_http(port) {
+	async function open_http(port, in_tab = false) {
 		const bw = context.board_web;
 		if (!bw || !win.navigator || !("serviceWorker" in win.navigator)) {
 			ui.http_message.textContent = t("http_no_sw");
@@ -1911,6 +1917,17 @@ export async function init_net_ui(context) {
 		}
 		bw.use(connector_from_stack(net.client, () => state.board.ip));
 		ui.http_message.textContent = "";
+		if (in_tab) {
+			bw.set_tab_scripts(http_scripts);
+			// la pestaña propia queda aislada por el service worker (CSP sandbox) y sin opener (se quita tras abrir, para poder detectar el bloqueo)
+			const tab = win.open(bw.url(port), "_blank");
+			if (!tab) {
+				ui.http_message.textContent = t("http_tab_blocked");
+				return false;
+			}
+			tab.opener = null;
+			return true;
+		}
 		ui.http_frame.setAttribute("sandbox", iframe_sandbox(http_scripts));
 		ui.http_frame.setAttribute("src", bw.url(port));
 		ui.http_frame.hidden = false;
@@ -2274,6 +2291,14 @@ export async function init_net_ui(context) {
 			}
 			open_http(port);
 		});
+		ui.http_tab = button(t("http_tab"), () => {
+			const port = parse_port(ui.http_port.value);
+			if (!port) {
+				ui.http_message.textContent = t("http_bad_port");
+				return;
+			}
+			open_http(port, true);
+		});
 		ui.http_probe = button(t("http_probe"), async () => {
 			ui.http_found.textContent = t("http_probing");
 			const open = await probe_ports();
@@ -2290,7 +2315,8 @@ export async function init_net_ui(context) {
 		ui.services_section = section(t("services"), false,
 			ui.svc_ip, field(t("http_port"), ui.http_port),
 			h("label", { class: "net-check" }, ui.http_scripts, " " + t("http_scripts")),
-			h("div", { class: "net-actions" }, ui.http_open, ui.http_probe, ui.http_close),
+			h("div", { class: "net-actions" }, ui.http_open, ui.http_tab, ui.http_probe, ui.http_close),
+			h("p", { class: "emu-muted" }, t("http_tab_note")),
 			ui.http_found, ui.http_message, ui.http_frame,
 			h("h4", {}, t("mqtt")), ui.mqtt_box, h("h4", {}, t("ftp")), ui.ftp_box);
 
@@ -2519,6 +2545,7 @@ export async function init_net_ui(context) {
 		const ip = state.board.ip;
 		ui.svc_ip.textContent = ip ? t("board_ip") + ": " + ip : t("services_none");
 		ui.http_open.disabled = !ip;
+		ui.http_tab.disabled = !ip;
 		ui.http_probe.disabled = !ip;
 		const mqtt_node = find_service("mqtt");
 		ui.mqtt_none.hidden = !!mqtt_node;

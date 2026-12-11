@@ -40,7 +40,6 @@ const SIZES = {
 	scope: { def: 6, min: 4, max: 12 },
 };
 const FALLBACK = { def: 6, min: 3, max: 12 };
-const ROW = 8;
 const GAP = 16;
 
 const ui = () => api.app.ui;
@@ -51,13 +50,6 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 let dragging = false;
 const seen = new WeakSet();
 
-// masonry: the row span follows the card's height
-const ro = new ResizeObserver(entries => {
-	for (const e of entries) {
-		const h = e.target.getBoundingClientRect().height;
-		e.target.style.gridRowEnd = "span " + Math.ceil((h + GAP) / ROW);
-	}
-});
 
 function apply_width(c) {
 	const s = size_of(c);
@@ -71,6 +63,10 @@ function sort() {
 	const kids = [...mods.children];
 	const rank = c => {
 		const i = order.indexOf(key(c));
+		// con modulos nuevos (sin sitio guardado), la consola no debe quedarse delante de ellos
+		if (key(c).startsWith("console") && kids.some(k => order.indexOf(key(k)) < 0)) {
+			return 2e6;
+		}
 		return i < 0 ? 1e6 : i;
 	};
 	const sorted = kids.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
@@ -190,7 +186,6 @@ function adopt(c) {
 	grip.title = "Arrastra para cambiar el ancho";
 	grip.addEventListener("pointerdown", e => start_resize(c, e));
 	c.append(grip);
-	ro.observe(c);
 }
 
 function refresh() {

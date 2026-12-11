@@ -33,6 +33,9 @@ const cache = new Map();
 const ws_sockets = new Map();
 const MAX_WS_PER_PAGE = 8;
 let registration = null;
+// si las páginas abiertas en una pestaña propia pueden ejecutar scripts (el service worker las aísla con CSP sandbox)
+let tab_scripts = false;
+let claim = () => {};
 
 function concat(chunks) {
 	const out = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
@@ -343,7 +346,7 @@ window.BoardWeb = {
 				}
 			};
 			window.addEventListener("message", ws_message);
-			const claim = () => reg.active && reg.active.postMessage({ type: "v86-guest-web-owner" });
+			claim = () => reg.active && reg.active.postMessage({ type: "v86-guest-web-owner", tab_scripts });
 			await active_worker(reg);
 			claim();
 			window.addEventListener("focus", claim);
@@ -358,6 +361,11 @@ window.BoardWeb = {
 	// who opens the WebSockets of the pages: fn(port, path, protocols) -> { on(event, fn), send, close }
 	set_ws_opener(fn) {
 		ws_opener = fn;
+	},
+	// scripts in the pages opened in their own tab (default: no)
+	set_tab_scripts(on) {
+		tab_scripts = !!on;
+		claim();
 	},
 	// where the pages of a port of the board are
 	url(port = 80) {

@@ -78,7 +78,7 @@
 			"type": "bh1750",
 			"bus": "i2c1",
 			"addr": "0x23",
-			"value": 300,
+			"value": 301,
 			"pins": {
 				"SCL": "PB8",
 				"SDA": "PB9"
@@ -133,7 +133,8 @@
 			"pins": {
 				"SCL": "PB8",
 				"SDA": "PB9"
-			}
+			},
+			"noise_mg": 0
 		},
 		{
 			"id": "ms1s1",
@@ -156,42 +157,54 @@
 				"B": "PE11",
 				"SW": "PE13"
 			}
+		},
+		{
+			"id": "lcd12864",
+			"type": "st7920",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PD14",
+				"RST": "PA6"
+			}
 		}
 	],
 	"layout": {
 		"w": {
-			"lcd": 12,
-			"oled": 12,
-			"joy": 6,
-			"enc": 6,
-			"ina226": 6,
-			"lm75b": 6,
-			"htu31d": 6,
+			"lcd": 4,
+			"oled": 4,
+			"joy": 4,
+			"enc": 4,
+			"ina226": 4,
+			"lm75b": 4,
+			"htu31d": 4,
 			"ms5607": 6,
-			"ltc2959": 6,
+			"ltc2959": 4,
 			"ms1s1": 6,
-			"bh1750": 6,
-			"adxl345": 6,
-			"rgb": 6,
+			"bh1750": 4,
+			"adxl345": 4,
+			"rgb": 4,
 			"console-2": 12,
-			"probe-2": 12
+			"probe-2": 12,
+			"lcd12864": 4
 		},
 		"order": [
 			"lcd",
 			"oled",
+			"lcd12864",
 			"joy",
 			"enc",
-			"ina226",
+			"rgb",
 			"lm75b",
 			"htu31d",
-			"ms5607",
-			"ltc2959",
-			"ms1s1",
 			"bh1750",
+			"ina226",
+			"ltc2959",
+			"ms5607",
+			"ms1s1",
 			"adxl345",
-			"rgb",
-			"console-2",
-			"probe-2"
+			"console-2"
 		]
 	},
 	"probes": [
@@ -199,20 +212,40 @@
 			"id": "probe-2",
 			"tb": "50000",
 			"ch": [
-				{
-					"pin": "PB0",
-					"color": "green"
-				},
-				{
-					"pin": "PB7",
-					"color": "blue"
-				},
-				{
-					"pin": "PB14",
-					"color": "red"
-				}
+				null,
+				null,
+				null
 			]
 		}
 	],
-	"macros": []
+	"macros": [],
+	"network": {
+		"version": 1,
+		"networks": [
+			{
+				"id": "lan0",
+				"type": "switch",
+				"subnet": "10.48.11.0/24",
+				"gateway": {
+					"ip": "10.48.11.1",
+					"dhcp": {
+						"start": "10.48.11.242",
+						"end": "10.48.11.242"
+					},
+					"dns": "static",
+					"ntp": true,
+					"internet": "none"
+				}
+			}
+		],
+		"nodes": [
+			{
+				"id": "board1",
+				"type": "nucleo-f429",
+				"network": "lan0",
+				"mac": "auto",
+				"ip": "dhcp"
+			}
+		]
+	}
 }
