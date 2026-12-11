@@ -4,7 +4,19 @@
 		"runtime": "cortex-m",
 		"arch": "nucleo-f429",
 		"wasm": "v86-cm.wasm",
-		"supported": true
+		"supported": true,
+		"board": "nucleo-f429zi",
+		"board_name": "NUCLEO-F429ZI"
+	},
+	"stm32l432kc": {
+		"name": "STM32L432KC (Cortex-M4F, 80 MHz)",
+		"runtime": "cortex-m",
+		"arch": "nucleo-f429",
+		"wasm": "v86-cm.wasm",
+		"supported": true,
+		"note": "GPIO, USART, temporizadores (con encoder), EXTI, RTC, SPI1/3, I2C1/3 y ADC1; DMA aún no",
+		"board": "nucleo-l432kc",
+		"board_name": "NUCLEO-L432KC"
 	},
 	"ch32v003": {
 		"name": "CH32V003 (RISC-V, reloj binario)",

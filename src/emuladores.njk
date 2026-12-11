@@ -2,70 +2,208 @@
 layout: base.njk
 title: Emuladores
 permalink: /emuladores/
-description: Simulador de la placa NUCLEO-F429ZI en el navegador, con pantalla LCD, LED RGB, joystick y sensores I2C.
+description: "Emulador de placas NUCLEO (STM32F429ZI y L432KC) en el navegador: ejecuta el firmware con sus periféricos y módulos."
 ---
-<section class="hero">
-	<div class="container">
+<section class="hero emu-hero">
+	<div class="container emu-container">
 		<p class="breadcrumb"><a href="/">Inicio</a> / Servicios</p>
 		<h1>Emuladores</h1>
-		<p class="lede">Ejecuta en el navegador el firmware de una placa NUCLEO-F429ZI con sus módulos, sin instalar nada.</p>
 	</div>
 </section>
 
 <section class="section">
-	<div class="container">
-		<div class="callout">
-			<p><strong>Cómo se usa.</strong> Compila tu proyecto para el STM32F429ZI (por ejemplo con Keil MDK) y carga el ejecutable <code>.axf</code> o <code>.elf</code> con el botón de arriba. El simulador ejecuta las instrucciones del microcontrolador, no una aproximación: la pantalla, los LED, el joystick y los sensores reaccionan a lo que haga tu código.</p>
-			<p>Haz clic sobre la placa para usar el teclado: <kbd>Enter</kbd> es el pulsador B1, las flechas y <kbd>C</kbd> son el joystick.</p>
-			<p>Lo que hay conectado a la placa se elige en el panel <strong>Módulos conectados</strong>: cambia los pines o el bus (SPI1–6, I2C1–3), añade sensores y potenciómetros, o carga un JSON con tu conexionado. El simulador avisa si un pin no puede hacer esa función o si el firmware no lo ha configurado como toca.</p>
-			<p>Los paneles de debajo de la placa se despliegan con un clic. Los módulos (pantalla, LED RGB, sensores…) se mueven arrastrando su título y se ensanchan o estrechan arrastrando su borde derecho. La conexión y la disposición se guardan en este navegador; con <strong>Guardar JSON</strong> te las llevas a otro. Con doble clic en un pin de la placa colocas una sonda de osciloscopio (frecuencia, periodo, anchos de pulso y ciclo de trabajo).</p>
-		</div>
-
-		<div id="emu" class="emu" data-base="/assets/emu/" data-board="nucleo-f429zi" tabindex="0">
-			<div class="emu-bar">
-				<span class="emu-state" id="emu-state">Cargando</span>
-				<div class="emu-actions">
-					<label class="btn btn-outline">Cargar firmware (.axf / .elf)<input type="file" id="emu-fw" accept=".axf,.elf" hidden></label>
-					<button type="button" class="btn btn-outline" id="emu-restart">Reiniciar</button>
+	<div class="container emu-container">
+		<div class="callout emu-firstrun" id="emu-firstrun" hidden>
+					<p><strong>Primera vez.</strong> La placa arranca con una demo. Carga un <code>.axf</code>, <code>.elf</code>, <code>.hex</code> o <code>.bin</code> con el icono de la bandeja, o desde un repositorio. Haz clic en la placa para usar el teclado.</p>
+					<p class="emu-firstrun-btns"><button type="button" class="btn btn-outline" id="emu-firstrun-help">Ver la ayuda</button> <button type="button" class="btn btn-outline" id="emu-firstrun-ok">Entendido</button></p>
 				</div>
-			</div>
 
-			<div class="emu-main">
-				<div class="emu-left">
-					<div class="card emu-board">
-						<div id="emu-svg"><p class="emu-muted">Cargando la placa…</p></div>
-						<div class="emu-chips" id="emu-chips"></div>
-						<p class="emu-pininfo" id="emu-pininfo">Pasa el cursor sobre un pin de los conectores ST Zio para ver sus funciones. Los pines cableados a un módulo aparecen marcados. Doble clic en un pin: sonda de osciloscopio.</p>
+				<div id="emu" class="emu" data-base="/assets/emu/" data-board="nucleo-f429zi" data-signaling="" data-demo-repo="https://github.com/aetel/demo_FWs" data-demo-local="/assets/emu/demos/" tabindex="0">
+					<div class="emu-bar">
+						<span class="emu-state" id="emu-state">Cargando</span>
+						<div class="emu-actions" role="toolbar" aria-label="Herramientas del emulador">
+							<div class="emu-tb-group" data-group="target">
+								<button type="button" class="emu-tb-btn emu-tb-target" id="emu-board" data-tb="target" aria-label="Target: NUCLEO-F429ZI" aria-haspopup="listbox" aria-expanded="false" aria-controls="emu-target-menu" data-tip-name="Target" data-tip-text="Elige qué placa NUCLEO se emula. Cambiarlo recarga el emulador."><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span class="emu-tb-label">F429ZI</span></button>
+								<div class="emu-tb-menu" id="emu-target-menu" role="listbox" aria-label="Target" hidden>
+									<div role="option" tabindex="-1" data-board="nucleo-f429zi" aria-selected="true">NUCLEO-F429ZI</div>
+									<div role="option" tabindex="-1" data-board="nucleo-l432kc" aria-selected="false">NUCLEO-L432KC</div>
+								</div>
+							</div>
+							<div class="emu-tb-group" data-group="machine">
+								<button type="button" class="emu-tb-btn" id="emu-fw-btn" data-tb="firmware" aria-label="Cargar firmware" data-tip-name="Cargar firmware" data-tip-text="Abre un .axf, .elf, .hex o .bin de tu proyecto y lo ejecuta en el target."><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></button>
+								<input type="file" id="emu-fw" accept=".axf,.elf,.hex,.ihx,.bin" hidden>
+								<button type="button" class="emu-tb-btn" id="emu-restart" data-tb="restart" aria-label="Reiniciar" data-tip-name="Reiniciar" data-tip-text="Vuelve a arrancar el firmware desde el principio."><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg></button>
+							</div>
+							<div class="emu-tb-group" data-group="tools"></div>
+							<div class="emu-tb-group emu-tb-morebox" data-group="more">
+								<button type="button" class="emu-tb-btn" data-tb="more" aria-label="Más herramientas" aria-haspopup="menu" aria-expanded="false" aria-controls="emu-more-menu" data-tip-name="Más herramientas" data-tip-text="Las herramientas que no caben en una pantalla estrecha." hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+								<div class="emu-tb-menu emu-tb-more" id="emu-more-menu" role="menu" aria-label="Más herramientas" hidden></div>
+							</div>
+						</div>
 					</div>
 
-				<div id="emu-addons" class="emu-panels">
-					<details class="card emu-card emu-panel" data-panel="stats">
-						<summary>Emulador</summary>
-						<div class="emu-row"><span>Firmware</span><b><span id="emu-fwname" style="color:inherit">—</span> · <span id="emu-fwsize" style="color:inherit">—</span></b></div>
-						<div class="emu-row"><span>Rendimiento</span><b id="emu-mips">—</b></div>
-						<div class="emu-row"><span>Velocidad respecto al tiempo real</span><b id="emu-speed">—</b></div>
-						<div class="emu-row"><span>Tiempo en marcha</span><b id="emu-uptime">—</b></div>
+					<div class="emu-main">
+						<div class="emu-left">
+							<div class="card emu-board">
+								<div id="emu-svg"><p class="emu-muted">Cargando la placa…</p></div>
+								<div class="emu-chips" id="emu-chips"></div>
+								<p class="emu-pininfo" id="emu-pininfo">Cursor sobre un pin: funciones. Pin marcado: cableado a un módulo. Doble clic: sonda de osciloscopio.</p>
+							</div>
+
+						<div id="emu-addons" class="emu-panels">
+							<details class="card emu-card emu-panel" data-panel="stats">
+								<summary>Emulador</summary>
+								<div class="emu-row"><span>Firmware</span><b><span id="emu-fwname" style="color:inherit">—</span> · <span id="emu-fwsize" style="color:inherit">—</span></b></div>
+								<div class="emu-row"><span>Rendimiento</span><b id="emu-mips">—</b></div>
+								<div class="emu-row"><span>Velocidad respecto al tiempo real</span><b id="emu-speed">—</b></div>
+								<div class="emu-row"><span>Tiempo en marcha</span><b id="emu-uptime">—</b></div>
+							</details>
+						</div>
+						</div>
+
+						<div id="emu-work" class="emu-work"><div id="emu-modules"></div></div>
+					</div>
+
+					<details class="emu-log">
+						<summary>Registro de eventos</summary>
+						<div id="emu-log"></div>
 					</details>
 				</div>
+
+		<button type="button" class="emu-helptab" id="emu-help-open" aria-controls="emu-help" aria-expanded="false">Ayuda</button>
+		<div class="emu-helpscrim" id="emu-help-scrim" hidden></div>
+		<aside class="emu-help" id="emu-help" aria-label="Ayuda" hidden>
+			<div class="emu-help-head"><h2>Ayuda</h2><button type="button" class="emu-help-x" id="emu-help-close" aria-label="Cerrar la ayuda">×</button></div>
+			<p class="emu-help-lede">Esto es un simulador: ejecuta las instrucciones de tu firmware tal cual, y la pantalla, los LED y los sensores reaccionan a lo que haga tu código. Abre el apartado que necesites.</p>
+
+			<details class="emu-help-sec" open>
+				<summary>Empezar en un minuto</summary>
+				<div class="emu-help-body">
+					<ol>
+						<li><strong>Elige el target</strong> (la placa): NUCLEO-F429ZI o NUCLEO-L432KC. Cada una tiene sus propios periféricos (ver «Qué tiene cada target»).</li>
+						<li>La primera vez se carga una <strong>demo</strong> para que veas algo funcionando. Para usar la tuya, pulsa <strong>Cargar firmware</strong> y elige un <code>.axf</code>, <code>.elf</code>, <code>.hex</code> o <code>.bin</code> de tu ordenador, o <strong>cárgalo desde un repositorio</strong>.</li>
+						<li>Añade lo que tengas conectado en el panel <strong>Módulos conectados</strong> (sensores, pantallas, LED, potenciómetros…).</li>
+						<li>Mira la <strong>consola serie</strong> para ver lo que escribe tu firmware.</li>
+					</ol>
+					<p>Si algo no funciona, mira «Si algo falla» más abajo.</p>
 				</div>
-
-				<div id="emu-work" class="emu-work"><div id="emu-modules"></div></div>
-			</div>
-
-			<details class="emu-log">
-				<summary>Registro de eventos</summary>
-				<div id="emu-log"></div>
 			</details>
-		</div>
 
-		<h2 style="margin-top:2rem">Qué está modelado</h2>
-		<ul>
-			<li>CPU Cortex-M4F a 180 MHz con FPU, SysTick y controlador de interrupciones; RTOS (Keil RTX) incluido.</li>
-			<li>Reloj (RCC, PLL), alimentación, GPIO, EXTI, temporizadores TIM1–8, USART/UART, SPI1–6, I2C1–3, ADC1–3 y RTC.</li>
-			<li>Placa: LD1, LD2, LD3, pulsador B1 y puerto serie virtual del ST-LINK (USART3).</li>
-			<li>Módulos (los eliges tú): pantallas LCD ST7565R, TFT ST7735 y OLED SSD1306; sensores LM75B (temperatura), INA226 (corriente y potencia) y BH1750 (luz) por I2C; potenciómetros en pines del ADC; LED, LED RGB, pulsadores y joystick en cualquier pin.</li>
-			<li>Aún no: Ethernet, USB, DAC, DMA ni disparos del ADC por temporizador.</li>
-		</ul>
+			<details class="emu-help-sec">
+				<summary>Preparar tu firmware</summary>
+				<div class="emu-help-body">
+					<ul>
+						<li>Compila para el microcontrolador del target elegido (Cortex-M4F): STM32F429ZI o STM32L432KC. Un ejecutable de otro chip no arranca o falla enseguida.</li>
+						<li><strong>.axf / .elf</strong>: lo que generan Keil MDK y GCC; lleva sus propias direcciones.</li>
+						<li><strong>.hex</strong> (Intel HEX): también lleva sus direcciones.</li>
+						<li><strong>.bin</strong>: es solo el contenido; se carga al principio de la flash (<code>0x08000000</code>). Si el tuyo va en otra dirección, hay que indicarlo en el manifest (campo <code>firmware_address</code>).</li>
+						<li>Tu código no necesita nada especial: usa las HAL y los registros como en la placa real.</li>
+					</ul>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>La placa y el teclado</summary>
+				<div class="emu-help-body">
+					<p>Haz clic sobre la placa para que reciba el teclado.</p>
+					<table class="emu-help-keys">
+						<tr><td><kbd>Enter</kbd></td><td>Pulsador de usuario (B1)</td></tr>
+						<tr><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> y <kbd>C</kbd></td><td>Joystick, si lo has añadido</td></tr>
+						<tr><td><kbd>Esc</kbd></td><td>Cierra esta ayuda</td></tr>
+					</table>
+					<p>Pasa el cursor por un pin de los conectores para ver sus funciones. Los pines que tienen algo conectado aparecen marcados. Con <strong>doble clic</strong> en un pin pones una sonda de osciloscopio.</p>
+					<p>Cada módulo explica cómo se usa en su propia tarjeta (la línea gris bajo su título), y también tiene sus teclas si las usa.</p>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>Módulos conectados</summary>
+				<div class="emu-help-body">
+					<ul>
+						<li><strong>Añadir</strong>: elige un módulo del desplegable. Cada uno viene con pines por defecto válidos para el target.</li>
+						<li><strong>Cambiar pines o bus</strong>: en la tarjeta del módulo. El simulador avisa si un pin no puede hacer esa función (por ejemplo, un SCL en un pin sin I2C) o si el firmware no lo ha configurado como toca.</li>
+						<li><strong>Presets</strong>: conjuntos de módulos ya montados.</li>
+						<li><strong>Mover y redimensionar</strong>: arrastra el título de una tarjeta para moverla y su borde derecho para ensancharla o estrecharla.</li>
+						<li><strong>Guardar JSON</strong> descarga tu conexionado; también puedes cargar uno.</li>
+					</ul>
+					<p>Todo se guarda en este navegador, así que al volver lo encuentras como lo dejaste.</p>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>Consola serie</summary>
+				<div class="emu-help-body">
+					<p>Muestra lo que el firmware escribe por el puerto serie virtual del ST-LINK: <strong>USART3</strong> en la F429 y <strong>USART2</strong> en la L432. Lo que escribas en la consola le llega al firmware como si lo enviases desde un terminal.</p>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>Osciloscopio y sondas</summary>
+				<div class="emu-help-body">
+					<p>El botón <strong>Osciloscopio</strong> abre uno nuevo. Añade canales con <strong>doble clic en un pin</strong> de la placa: verás la señal y sus medidas (frecuencia, periodo, anchos de pulso y ciclo de trabajo). Sirve para comprobar PWM, relojes de bus, pulsos de un sensor…</p>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>Cargar desde un repositorio</summary>
+				<div class="emu-help-body">
+					<p>En el panel del repositorio puedes escribir:</p>
+					<ul>
+						<li><code>usuario/repositorio</code> o el enlace a un repositorio de GitHub, GitLab, Codeberg o Gitea/Forgejo.</li>
+						<li>El enlace directo a un archivo: <code>.axf</code>, <code>.elf</code>, <code>.hex</code>, <code>.bin</code> o un manifest <code>.json</code>.</li>
+					</ul>
+					<p>La página busca primero un <strong>manifest</strong> (<code>Manifest.json</code>, <code>aetel-emu.json</code> o <code>manifest.json</code>) y, si no hay, un firmware: <code>proj.axf</code>, luego otros <code>.axf</code>/<code>.elf</code>, luego <code>.hex</code> y <code>.bin</code>.</p>
+					<p>Si el repositorio trae un <strong>índice de demos</strong>, verás una tarjeta por demo, con su descripción, las placas para las que hay configuración y, si hay varios firmwares, un selector. «Cargar» la carga en este target; «Abrir en…» abre la página con el otro.</p>
+					<p>Puedes compartir un enlace con la demo ya elegida: la propia página usa <code>?repo=…&amp;path=…</code> en su dirección.</p>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>Manifest: guardar y compartir tu configuración</summary>
+				<div class="emu-help-body">
+					<p>Un manifest es un archivo JSON que dice cómo configurar el emulador para un proyecto. Con <strong>Guardar manifest</strong> descargas el tuyo (target, módulos conectados, disposición y el firmware si lo cargaste desde un repositorio) para subirlo a tu repositorio; así cualquiera que abra tu enlace lo ve igual.</p>
+					<p>Un manifest también puede llevar el dibujo de tu placa (SVG), una red virtual y un <strong>script</strong> en JavaScript que reacciona a lo que hace el microcontrolador (por ejemplo, encender los LED de tu PCB). Ese script corre aislado: no puede salir a internet ni tocar la página. Todos los campos están descritos en <code>MANIFEST.md</code>.</p>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>Red (Ethernet)</summary>
+				<div class="emu-help-body">
+					<p>Solo la <strong>F429</strong> tiene Ethernet. En el panel <strong>Red</strong> eliges cómo sale a internet: sin red, a través del navegador (peticiones HTTP, con las limitaciones de CORS) o por un relé. También puedes montar una red virtual con DHCP, DNS, NTP y servidores simulados (web, MQTT, FTP) para probar sin salir de la página. Nunca se guardan contraseñas en la configuración.</p>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>Qué tiene cada target</summary>
+				<div class="emu-help-body">
+					<table class="emu-help-table">
+						<tr><th></th><th>F429ZI</th><th>L432KC</th></tr>
+						<tr><td>SPI</td><td>SPI1–6</td><td>SPI1, SPI3</td></tr>
+						<tr><td>I2C</td><td>I2C1–3</td><td>I2C1, I2C3</td></tr>
+						<tr><td>ADC</td><td>ADC1–3</td><td>ADC1</td></tr>
+						<tr><td>Ethernet</td><td>Sí</td><td>No</td></tr>
+						<tr><td>Tarjeta SD (SDIO)</td><td>Sí</td><td>No</td></tr>
+						<tr><td>Temporizadores</td><td colspan="2">TIM1–8 en la F429; TIM1, TIM2, TIM6, TIM7, TIM15 y TIM16 en la L432</td></tr>
+						<tr><td>DMA</td><td colspan="2">Todavía no</td></tr>
+					</table>
+					<p>Los pines válidos de cada módulo salen de la tabla del target elegido, no de una genérica.</p>
+				</div>
+			</details>
+
+			<details class="emu-help-sec">
+				<summary>Si algo falla</summary>
+				<div class="emu-help-body">
+					<ul>
+						<li><strong>«Carga un firmware» y no arranca</strong>: no se ha cargado ningún archivo, o no es para ARM / no es del chip del target.</li>
+						<li><strong>Un sensor no responde</strong>: comprueba que los pines y el bus de su tarjeta coinciden con los de tu código, y la dirección I2C. El <strong>registro de eventos</strong> (abajo) explica los avisos.</li>
+						<li><strong>Un pin está marcado con un aviso</strong>: el firmware no lo ha configurado como tu módulo necesita (función alternativa, salida…).</li>
+						<li><strong>Va lento</strong>: mira el panel <strong>Emulador</strong>, que muestra la velocidad respecto al tiempo real. Los firmwares que esperan con bucles largos tardan más.</li>
+						<li><strong>Quiero empezar de cero</strong>: borra los datos de este sitio en el navegador, o recarga con otro target.</li>
+						<li><strong>Una demo de repositorio no carga</strong>: si el repositorio es privado o sin red, usa la copia local de las demos.</li>
+					</ul>
+				</div>
+			</details>
+		</aside>
 	</div>
 </section>
 
@@ -73,7 +211,13 @@ description: Simulador de la placa NUCLEO-F429ZI en el navegador, con pantalla L
 <link rel="stylesheet" href="/assets/css/emu-config.css">
 <script src="/assets/emu/libv86.js" defer></script>
 <script src="/assets/emu/dap.js" defer></script>
+<script src="/assets/emu/emu-repo.js" defer></script>
+<script src="/assets/emu/emu-firmware.js" defer></script>
+<script src="/assets/emu/emu-tips.js" defer></script>
+<script src="/assets/emu/emu-toolbar.js" defer></script>
+<script src="/assets/emu/emu-encoder-logic.js" defer></script>
 <script src="/assets/emu/emu.js" defer></script>
+<script src="/assets/emu/emu-help.js" defer></script>
 <script src="/assets/emu/emu-layout.js" defer></script>
 <script src="/assets/emu/emu-scope.js" defer></script>
 <script src="/assets/emu/emu-debug.js" defer></script>

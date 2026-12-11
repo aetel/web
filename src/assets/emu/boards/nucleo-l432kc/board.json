@@ -1,0 +1,222 @@
+{
+	"name": "NUCLEO-L432KC",
+	"mcu": "stm32l432kc",
+	"arch": "nucleo-f429",
+	"network": false,
+	"wasm": "v86-cm.wasm",
+	"svg": "nucleo_l432kc.svg",
+	"firmware": "demo.axf",
+	"demo": "projects/sensors-demo/target/l432/sensors-demo-l432.emu.json",
+	"hide_kinds": ["sdio", "sdcard-sdio"],
+	"onboard": [
+		{
+			"id": "ld3",
+			"type": "led",
+			"label": "LD3",
+			"color": "#22c55e",
+			"pin": "PB3",
+			"at": [259.6, 778.8],
+			"size": [10, 18]
+		}
+	],
+	"consoles": [
+		{
+			"id": "vcp",
+			"label": "Consola serie · USART2 (ST-LINK VCP, PA2/PA3)",
+			"uart": 1
+		}
+	],
+	"presets": [
+		{
+			"id": "default",
+			"name": "Placa sola (LD3 y consola serie)",
+			"parts": []
+		},
+		{
+			"id": "i2c",
+			"name": "Sensores I2C1 (LM75B y BH1750)",
+			"parts": [
+				{
+					"id": "lm75b",
+					"type": "lm75b",
+					"bus": "i2c1",
+					"addr": "0x48",
+					"value": 25,
+					"pins": {
+						"SCL": "PB6",
+						"SDA": "PB7"
+					}
+				},
+				{
+					"id": "bh1750",
+					"type": "bh1750",
+					"bus": "i2c1",
+					"addr": "0x23",
+					"value": 100,
+					"pins": {
+						"SCL": "PB6",
+						"SDA": "PB7"
+					}
+				}
+			]
+		},
+		{
+			"id": "spi",
+			"name": "Pantalla ST7565R por SPI1",
+			"parts": [
+				{
+					"id": "lcd",
+					"type": "st7565r",
+					"bus": "spi1",
+					"pins": {
+						"SCK": "PA5",
+						"MOSI": "PA7",
+						"CS": "PA4",
+						"A0": "PA3",
+						"RST": "PA2"
+					}
+				}
+			]
+		},
+		{
+			"id": "encoder",
+			"name": "Encoder en TIM2 (PA0, PA1; pulsador PA8)",
+			"parts": [
+				{
+					"id": "enc",
+					"type": "encoder",
+					"active": "low",
+					"pins": {
+						"A": "PA0",
+						"B": "PA1",
+						"SW": "PA8"
+					}
+				}
+			]
+		},
+		{
+			"id": "analog",
+			"name": "Potenciómetro (PA0), LDR (PA1) y 2 dígitos de 7 segmentos",
+			"parts": [
+				{
+					"id": "pot",
+					"type": "potentiometer",
+					"value": 1.65,
+					"pin": "PA0"
+				},
+				{
+					"id": "ldr",
+					"type": "ldr",
+					"value": 300,
+					"pin": "PA1"
+				},
+				{
+					"id": "seg",
+					"type": "sevenseg",
+					"digits": 2,
+					"common": "cathode",
+					"drive": "npn_high",
+					"pins": {
+						"A": "PB0",
+						"B": "PB1",
+						"C": "PA8",
+						"D": "PA9",
+						"E": "PA10",
+						"F": "PA11",
+						"G": "PA12",
+						"DP": "PB4",
+						"DIG1": "PB5",
+						"DIG2": "PC14"
+					}
+				}
+			]
+		}
+	],
+	"gpio": ["PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7", "PA8", "PA9", "PA10", "PA11", "PA12", "PA13", "PA14", "PA15", "PB0", "PB1", "PB2", "PB3", "PB4", "PB5", "PB6", "PB7", "PC14", "PC15", "PH3"],
+	"defaults": {
+		"buses": {
+			"i2c": {
+				"bus": "i2c1",
+				"pins": {
+					"SCL": "PB6",
+					"SDA": "PB7"
+				}
+			},
+			"spi": {
+				"bus": "spi1",
+				"pins": {
+					"SCK": "PA5",
+					"MISO": "PA6",
+					"MOSI": "PA7",
+					"CS": "PA4",
+					"DC": "PA3",
+					"A0": "PA3",
+					"RST": "PA2"
+				}
+			}
+		},
+		"parts": {
+			"adxl34x-i2c": {
+				"pins": {
+					"INT1": "PB0",
+					"INT2": "PB1"
+				}
+			},
+			"adxl34x-spi": {
+				"pins": {
+					"INT1": "PB0",
+					"INT2": "PB1"
+				}
+			},
+			"encoder": {
+				"pins": {
+					"A": "PA0",
+					"B": "PA1",
+					"SW": "PA8"
+				}
+			},
+			"led": {
+				"pin": "PB0"
+			},
+			"button": {
+				"pin": "PB1"
+			},
+			"rgb_led": {
+				"pins": {
+					"R": "PA8",
+					"G": "PA11",
+					"B": "PA12"
+				}
+			},
+			"joystick": {
+				"pins": {
+					"UP": "PA8",
+					"DOWN": "PA11",
+					"LEFT": "PA12",
+					"RIGHT": "PB0",
+					"CENTER": "PB1"
+				}
+			},
+			"potentiometer": {
+				"pin": "PA0"
+			},
+			"ldr": {
+				"pin": "PA1"
+			},
+			"sevenseg": {
+				"pins": {
+					"A": "PB0",
+					"B": "PB1",
+					"C": "PA8",
+					"D": "PA9",
+					"E": "PA10",
+					"F": "PA11",
+					"G": "PA12",
+					"DP": "PB4",
+					"DIG1": "PB5",
+					"DIG2": "PC14"
+				}
+			}
+		}
+	}
+}

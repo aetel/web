@@ -597,14 +597,20 @@ document.addEventListener("emu-stop", () => {
 });
 document.addEventListener("emu-ui-load", rebuild);
 
-const bar = document.querySelector("#emu .emu-actions");
-if (bar) {
-	const add = el("button", { type: "button", class: "btn btn-outline" }, "＋ Osciloscopio");
-	add.addEventListener("click", () => {
-		add_probe({});
-		save();
+if (window.EmuToolbar) {
+	window.EmuToolbar.add({
+		id: "scope",
+		group: "tools",
+		order: 100,
+		secondary: true,
+		label: "Osciloscopio",
+		description: "Añade un osciloscopio y analizador lógico para ver los pines de la placa.",
+		icon: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M6 13l3-5 3 7 3-5 3 3"/><path d="M8 21h8"/>',
+		onclick() {
+			add_probe({});
+			save();
+		},
 	});
-	bar.prepend(add);
 }
 
 // double click on a board pin: new channel on the last scope (or a new scope)

@@ -5,6 +5,7 @@
 	"wasm": "v86-cm.wasm",
 	"svg": "nucleo_f429zi.svg",
 	"firmware": "proj.axf",
+	"demo": "projects/sensors-demo/target/f429/sensors-demo-f429.emu.json",
 	"onboard": [
 		{
 			"id": "ld1",

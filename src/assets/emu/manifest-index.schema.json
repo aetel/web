@@ -1,0 +1,115 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Índice de un repositorio de demos para el emulador de AETEL (Manifest.json)",
+	"type": "object",
+	"required": [
+		"format",
+		"version",
+		"demos"
+	],
+	"properties": {
+		"format": {
+			"const": "aetel-emu-index"
+		},
+		"version": {
+			"const": 1
+		},
+		"name": {
+			"type": "string",
+			"maxLength": 80
+		},
+		"description": {
+			"type": "string",
+			"maxLength": 400
+		},
+		"default": {
+			"type": "string",
+			"description": "id de la demo con la que empieza una primera visita"
+		},
+		"demos": {
+			"type": "array",
+			"minItems": 1,
+			"maxItems": 64,
+			"items": {
+				"type": "object",
+				"required": [
+					"id",
+					"targets"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+					},
+					"name": {
+						"type": "string",
+						"maxLength": 80
+					},
+					"description": {
+						"type": "string",
+						"maxLength": 400
+					},
+					"tags": {
+						"type": "array",
+						"maxItems": 8,
+						"items": {
+							"type": "string",
+							"maxLength": 24
+						}
+					},
+					"targets": {
+						"type": "object",
+						"description": "por microcontrolador (stm32f429zi, stm32l432kc…)",
+						"minProperties": 1,
+						"maxProperties": 8,
+						"additionalProperties": {
+							"type": "object",
+							"required": [
+								"manifest"
+							],
+							"properties": {
+								"manifest": {
+									"type": "string",
+									"pattern": "\\.json$",
+									"description": "Ruta relativa a la raíz del repositorio de la configuración (un manifest aetel-emu)"
+								},
+								"firmware": {
+									"type": "array",
+									"maxItems": 8,
+									"description": "Firmwares que ofrece; el primero es el que se carga",
+									"items": {
+										"oneOf": [
+											{
+												"type": "string",
+												"pattern": "(?i)\\.(axf|elf|hex|ihx|bin)$"
+											},
+											{
+												"type": "object",
+												"required": [
+													"path"
+												],
+												"properties": {
+													"path": {
+														"type": "string"
+													},
+													"name": {
+														"type": "string",
+														"maxLength": 60
+													}
+												}
+											}
+										]
+									}
+								},
+								"notes": {
+									"type": "string",
+									"maxLength": 200
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

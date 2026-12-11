@@ -1,44 +1,235 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "Manifest de repositorio para el emulador de AETEL (aetel-emu.json)",
+	"title": "Manifest de repositorio para el emulador de AETEL (Manifest.json)",
 	"type": "object",
-	"required": ["format", "version", "mcu"],
+	"required": [
+		"format",
+		"version",
+		"mcu"
+	],
 	"properties": {
-		"$schema": { "type": "string" },
-		"format": { "const": "aetel-emu" },
-		"version": { "const": 1 },
-		"name": { "type": "string", "maxLength": 80 },
-		"description": { "type": "string" },
-		"mcu": { "type": "string", "description": "Una clave de mcus.json con \"supported\": true", "enum": ["stm32f429zi"] },
-		"svg": { "type": "string", "description": "Dibujo de la placa, ruta relativa en el repositorio (se sanea: sin scripts ni referencias externas)" },
-		"parts_json": { "type": "string", "description": "Posiciones de las piezas exportadas de KiCad (x, y como fracción del dibujo), para \"ref\" en onboard" },
-		"pins": { "type": "object", "description": "Pin del MCU -> id del elemento del SVG que lo representa (se resalta al cablearlo)", "additionalProperties": { "type": "string" } },
+		"$schema": {
+			"type": "string"
+		},
+		"format": {
+			"const": "aetel-emu"
+		},
+		"version": {
+			"const": 1
+		},
+		"name": {
+			"type": "string",
+			"maxLength": 80
+		},
+		"description": {
+			"type": "string"
+		},
+		"mcu": {
+			"type": "string",
+			"description": "Una clave de mcus.json con \"supported\": true",
+			"enum": [
+				"stm32f429zi",
+				"stm32l432kc"
+			]
+		},
+		"svg": {
+			"type": "string",
+			"description": "Dibujo de la placa, ruta relativa en el repositorio (se sanea: sin scripts ni referencias externas)"
+		},
+		"parts_json": {
+			"type": "string",
+			"description": "Posiciones de las piezas exportadas de KiCad (x, y como fracción del dibujo), para \"ref\" en onboard"
+		},
+		"pins": {
+			"type": "object",
+			"description": "Pin del MCU -> id del elemento del SVG que lo representa (se resalta al cablearlo)",
+			"additionalProperties": {
+				"type": "string"
+			}
+		},
 		"onboard": {
 			"type": "array",
 			"description": "LEDs y pulsadores de la propia placa",
 			"items": {
 				"type": "object",
-				"required": ["type", "id", "pin"],
+				"required": [
+					"type",
+					"id",
+					"pin"
+				],
 				"properties": {
-					"type": { "enum": ["led", "button"] },
-					"id": { "type": "string" },
-					"pin": { "type": "string", "pattern": "^P[A-Ka-k]([0-9]|1[0-5])$" },
-					"label": { "type": "string" },
-					"at": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-					"ref": { "type": "string", "description": "Referencia de parts_json (alternativa a \"at\")" },
-					"color": { "type": "string" },
-					"active": { "enum": ["high", "low"] },
-					"key": { "type": "string", "maxLength": 1 },
-					"r": { "type": "number" }
+					"type": {
+						"enum": [
+							"led",
+							"button"
+						]
+					},
+					"id": {
+						"type": "string"
+					},
+					"pin": {
+						"type": "string",
+						"pattern": "^P[A-Ka-k]([0-9]|1[0-5])$"
+					},
+					"label": {
+						"type": "string"
+					},
+					"at": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"ref": {
+						"type": "string",
+						"description": "Referencia de parts_json (alternativa a \"at\")"
+					},
+					"color": {
+						"type": "string"
+					},
+					"active": {
+						"enum": [
+							"high",
+							"low"
+						]
+					},
+					"key": {
+						"type": "string",
+						"maxLength": 1
+					},
+					"r": {
+						"type": "number"
+					}
 				}
 			}
 		},
-		"firmware": { "type": "string", "description": "Ruta del .axf/.elf compilado" },
-		"parts": { "type": "array", "description": "Módulos conectados: los mismos objetos que el JSON de conexionado del emulador", "items": { "type": "object", "required": ["id", "type"] } },
-		"presets": { "type": "array", "items": { "type": "object", "required": ["id", "parts"] } },
-		"layout": { "type": "object" },
-		"probes": { "type": "array" },
-		"macros": { "type": "array" },
-		"analog": { "type": "object", "description": "Reservado: ngspice y subsistemas analógicos (ver MANIFEST.md). Hoy se ignora." }
+		"firmware": {
+			"type": "string",
+			"description": "Ruta del .axf/.elf compilado (en el repositorio del manifest, o en firmware_repo) El firmware: .axf o .elf, o un Intel HEX (.hex) o un binario (.bin, que se carga en firmware_address).",
+			"pattern": "(?i)\\.(axf|elf|hex|ihx|bin)$"
+		},
+		"parts": {
+			"type": "array",
+			"description": "Módulos conectados: los mismos objetos que el JSON de conexionado del emulador",
+			"items": {
+				"type": "object",
+				"required": [
+					"id",
+					"type"
+				],
+				"properties": {
+					"steps": {
+						"enum": [
+							1,
+							2,
+							4
+						],
+						"description": "Solo encoder: cambios de A/B por muesca (4 por defecto)"
+					},
+					"detents": {
+						"enum": [
+							12,
+							16,
+							20,
+							24,
+							30
+						],
+						"description": "Solo encoder: muescas por vuelta (20 por defecto)"
+					},
+					"bounce": {
+						"type": "boolean",
+						"description": "Solo encoder: rebotes de contacto antes de cada cambio (falso por defecto)"
+					}
+				}
+			}
+		},
+		"presets": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": [
+					"id",
+					"parts"
+				]
+			}
+		},
+		"layout": {
+			"type": "object"
+		},
+		"probes": {
+			"type": "array"
+		},
+		"macros": {
+			"type": "array"
+		},
+		"analog": {
+			"type": "object",
+			"description": "Reservado: ngspice y subsistemas analógicos (ver MANIFEST.md). Hoy se ignora."
+		},
+		"firmware_repo": {
+			"type": "string",
+			"maxLength": 200,
+			"description": "Repositorio del firmware si no es el del manifest: usuario/repo, enlace de GitHub, GitLab o Codeberg, gitlab:servidor/grupo/repo, gitea:servidor/usuario/repo o enlace directo"
+		},
+		"firmware_ref": {
+			"type": "string",
+			"maxLength": 100,
+			"description": "Rama, etiqueta o commit de firmware_repo (por defecto, la rama predeterminada)"
+		},
+		"firmware_address": {
+			"type": "string",
+			"pattern": "^0x[0-9a-fA-F]{1,8}$",
+			"default": "0x08000000",
+			"description": "Dirección donde se carga un firmware .bin (por defecto el inicio de la flash)"
+		},
+		"script": {
+			"type": "string",
+			"pattern": "\\.js$",
+			"description": "Código JavaScript del repositorio (ruta relativa) que reacciona a lo que hace el microcontrolador: enciende elementos del dibujo SVG, escribe textos, pulsa entradas. Se ejecuta aislado (sin acceso a la página ni a la red); la API está en MANIFEST.md"
+		},
+		"network": {
+			"description": "Red virtual: { \"mode\": \"none\" | \"fetch\" | \"wisp\" }, o una topología { \"version\": 1, \"networks\": [...], \"nodes\": [...] } como la del editor del panel Red. Solo en placas con Ethernet. No puede llevar contraseñas.",
+			"oneOf": [
+				{
+					"type": "object",
+					"required": [
+						"mode"
+					],
+					"additionalProperties": false,
+					"properties": {
+						"mode": {
+							"enum": [
+								"none",
+								"fetch",
+								"wisp"
+							]
+						}
+					}
+				},
+				{
+					"type": "object",
+					"required": [
+						"version",
+						"networks",
+						"nodes"
+					],
+					"properties": {
+						"version": {
+							"const": 1
+						},
+						"networks": {
+							"type": "array",
+							"minItems": 1
+						},
+						"nodes": {
+							"type": "array",
+							"minItems": 1
+						}
+					}
+				}
+			]
+		}
 	}
 }

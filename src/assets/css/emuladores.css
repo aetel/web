@@ -8,6 +8,7 @@
 	--emu-accent: var(--color-primary, #00a79d);
 	--emu-accent-dark: var(--color-primary-dark, #007d75);
 	--emu-muted: var(--color-muted, #5a5a5a);
+	position: relative;
 	outline: none;
 }
 
@@ -20,15 +21,11 @@
 }
 
 .emu-actions {
+	position: relative;
 	margin-left: auto;
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-}
-
-.emu-actions .btn {
-	padding: 0.45rem 1.1rem;
-	font-size: 0.92rem;
+	flex-wrap: nowrap;
+	align-items: center;
 }
 
 .emu-state {
@@ -162,21 +159,6 @@
 .emu-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
 .emu-info { margin: 0 0 0.7rem; font-size: 0.85rem; color: var(--emu-muted); }
 .emu-muted { color: var(--emu-muted); }
-
-.emu-wires {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.35rem;
-	margin: 0.8rem 0 0;
-}
-
-.emu-wires span {
-	padding: 0.05rem 0.55rem;
-	border-radius: 999px;
-	background: rgba(0, 167, 157, 0.12);
-	color: var(--emu-accent-dark);
-	font: 0.78rem/1.6 ui-monospace, Menlo, Consolas, monospace;
-}
 
 .emu-bezel {
 	padding: 0.7rem;
@@ -541,3 +523,440 @@
 }
 
 .emu-macrorow .emu-sum.bad { color: var(--emu-bad); }
+
+/* ---- ayuda: aviso de la primera vez y cajón lateral ---- */
+.emu-firstrun { margin-bottom: 1rem; }
+.emu-firstrun[hidden] { display: none; }
+.emu-firstrun-btns { margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.emu-firstrun-btns .btn { padding: 0.35rem 1rem; font-size: 0.88rem; }
+
+.emu-helptab {
+	position: fixed;
+	right: 0;
+	top: 40%;
+	z-index: 40;
+	padding: 0.7rem 0.45rem;
+	writing-mode: vertical-rl;
+	font: inherit;
+	font-weight: 700;
+	font-size: 0.85rem;
+	letter-spacing: 0.04em;
+	color: #fff;
+	background: var(--color-primary, #00a79d);
+	border: 0;
+	border-radius: 8px 0 0 8px;
+	cursor: pointer;
+	box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.emu-helptab:hover { background: var(--color-primary-dark, #007d75); }
+
+.emu-help {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 60;
+	width: min(26rem, 92vw);
+	padding: 1rem 1.25rem 2rem;
+	overflow-y: auto;
+	font-size: 0.92rem;
+	background: var(--color-base, #fff);
+	border-left: 1px solid var(--emu-line, #e6e6e6);
+	box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+}
+
+.emu-help[hidden], .emu-helpscrim[hidden] { display: none; }
+.emu-help-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.emu-help-head h2 { margin: 0; font-size: 1.15rem; }
+.emu-help-x { font: inherit; font-size: 1.6rem; line-height: 1; border: 0; background: none; cursor: pointer; color: var(--emu-muted, #5a5a5a); }
+.emu-helpscrim { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.25); }
+
+/* ---- pantalla ancha: la web de AETEL deja de ser un folio ----
+   Estrecha (ventana a un lado) se queda como estaba: una columna tipo A4. */
+@media (min-width: 1280px) {
+	.emu-container { max-width: min(96vw, 112rem); }
+	.emu-main { grid-template-columns: minmax(28rem, 4fr) minmax(0, 8fr); gap: 1.5rem; }
+	/* placa y paneles se quedan a la vista mientras se recorren los módulos */
+	.emu-left {
+		position: sticky;
+		top: 4.5rem;
+		max-height: calc(100vh - 5rem);
+		overflow-y: auto;
+		padding-right: 0.25rem;
+	}
+	#emu-svg svg { max-height: 62vh; }
+}
+
+@media (min-width: 1900px) {
+	.emu-main { grid-template-columns: minmax(32rem, 3fr) minmax(0, 9fr); }
+}
+
+
+/* los pines del conector se pueden señalar (info), sondear (doble clic) y quedan marcados si hay algo cableado */
+#emu .pin[data-stm] { cursor: pointer; }
+#emu .pin[data-stm]:hover { stroke: var(--emu-accent, #00a79d); stroke-width: 1.5px; }
+
+/* seven-segment display */
+.emu-seg {
+	display: block;
+	width: 100%;
+	max-width: 14rem;
+	padding: 0.5rem;
+	border-radius: 0.5rem;
+	background: #111;
+}
+
+.emu-seg polygon,
+.emu-seg circle {
+	fill: #ef4444;
+	opacity: 0.1;
+}
+
+/* the demos of a repository's index */
+.emu-demos {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+	gap: 0.75rem;
+	margin: 0.75rem 0;
+}
+
+.emu-demo {
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--color-border, #d4d4d8);
+	border-radius: 0.5rem;
+}
+
+.emu-demo h4 {
+	margin: 0 0 0.25rem;
+}
+
+.emu-demo-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.5rem;
+}
+
+.emu-demo-row strong {
+	flex: 1 1 8rem;
+}
+
+.emu-demo-row.mine strong::after {
+	content: " · esta placa";
+	font-weight: 400;
+	opacity: 0.7;
+}
+
+.emu-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin: 0.25rem 0;
+}
+
+.emu-tags span {
+	padding: 0 0.5rem;
+	border-radius: 999px;
+	background: rgba(127, 127, 127, 0.18);
+	font-size: 0.8em;
+}
+
+/* barra de iconos */
+.emu-tb-group {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.15rem;
+}
+
+.emu-tb-group:empty { display: none; }
+.emu-tb-group.emu-tb-morebox { margin-left: 0; padding-left: 0; border-left: 0; }
+.emu-tb-morebox .emu-tb-btn { margin-left: 0.15rem; }
+
+.emu-tb-group + .emu-tb-group:not(:empty):not(.emu-tb-morebox) {
+	margin-left: 0.4rem;
+	padding-left: 0.4rem;
+	border-left: 1px solid var(--emu-line, #d0d0d0);
+}
+
+.emu-tb-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 6px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--color-text, #1b1b1b);
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.emu-tb-btn[hidden] { display: none; }
+.emu-tb-btn:hover { background: var(--emu-surface, #f6f6f6); border-color: var(--emu-line, #d0d0d0); }
+.emu-tb-btn:active { background: var(--emu-line, #e6e6e6); }
+.emu-tb-btn:focus-visible { outline: 2px solid var(--emu-accent-dark, #007d75); outline-offset: 1px; }
+.emu-tb-btn svg { flex: none; }
+.emu-tb-label { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.emu-tb-target[aria-expanded="true"] { background: var(--emu-surface, #f6f6f6); border-color: var(--emu-line, #d0d0d0); }
+
+/* el estado de la máquina, sin mover nada: un punto en la esquina del botón */
+.emu-actions[data-status="warn"] #emu-fw-btn::after,
+.emu-actions[data-status="bad"] #emu-restart::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--emu-warn, #d8b400);
+	box-shadow: 0 0 0 2px var(--color-base, #fff);
+}
+
+.emu-actions[data-status="bad"] #emu-restart::after { background: var(--emu-bad, #c0392b); }
+
+.emu-tb-menu {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	z-index: 70;
+	min-width: 11rem;
+	padding: 0.25rem;
+	border: 1px solid var(--emu-line, #d0d0d0);
+	border-radius: 8px;
+	background: var(--color-base, #fff);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.emu-tb-menu[hidden] { display: none; }
+.emu-tb-more { left: auto; right: 0; }
+
+.emu-tb-menu [role="option"],
+.emu-tb-item {
+	display: block;
+	width: 100%;
+	min-height: 32px;
+	padding: 0.4rem 0.7rem;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.88rem;
+	text-align: left;
+	cursor: pointer;
+}
+
+.emu-tb-menu [role="option"][aria-selected="true"] { font-weight: 700; color: var(--emu-accent-dark, #007d75); }
+.emu-tb-menu [role="option"]:hover,
+.emu-tb-item:hover { background: var(--emu-surface, #f6f6f6); }
+.emu-tb-menu [role="option"]:focus-visible,
+.emu-tb-item:focus-visible { outline: 2px solid var(--emu-accent-dark, #007d75); outline-offset: -2px; }
+
+/* el único tooltip, compartido */
+.emu-tip {
+	position: absolute;
+	z-index: 80;
+	max-width: 18rem;
+	padding: 0.45rem 0.65rem;
+	border-radius: 6px;
+	background: var(--emu-tip-bg, #1f2328);
+	color: var(--emu-tip-fg, #fff);
+	font-size: 0.82rem;
+	line-height: 1.35;
+	pointer-events: none;
+	animation: emu-tip-in 0.12s ease-out;
+}
+
+.emu-tip[hidden] { display: none; }
+.emu-tip strong { display: block; }
+.emu-tip span { display: block; opacity: 0.9; }
+.emu-tip kbd { display: inline-block; margin-top: 0.25rem; padding: 0 0.3rem; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 4px; background: transparent; color: inherit; font-size: 0.75rem; }
+.emu-tip kbd[hidden] { display: none; }
+
+.emu-tip-arrow {
+	position: absolute;
+	left: var(--arrow, 50%);
+	width: 8px;
+	height: 8px;
+	margin-left: -4px;
+	background: inherit;
+	transform: rotate(45deg);
+}
+
+.emu-tip[data-side="bottom"] .emu-tip-arrow { top: -4px; }
+.emu-tip[data-side="top"] .emu-tip-arrow { bottom: -4px; }
+
+@keyframes emu-tip-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.emu-tip { animation: none; }
+}
+
+@media (pointer: coarse) {
+	.emu-tb-btn { min-width: 44px; height: 44px; }
+	.emu-tb-menu [role="option"], .emu-tb-item { min-height: 44px; }
+}
+
+/* módulo encoder */
+.emu-enc {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	margin-top: 0.6rem;
+}
+
+.emu-enc-knob {
+	flex: 0 0 auto;
+	width: 120px;
+	height: 120px;
+	touch-action: none;
+	user-select: none;
+	cursor: grab;
+	border-radius: 50%;
+}
+
+.emu-enc-knob:active { cursor: grabbing; }
+.emu-enc-knob:focus-visible { outline: 2px solid var(--emu-accent-dark, #007d75); outline-offset: 2px; }
+.emu-enc-disc { fill: var(--emu-surface, #f6f6f6); stroke: var(--emu-muted, #5a5a5a); stroke-width: 1.5; }
+.emu-enc-mark { stroke: var(--emu-accent-dark, #007d75); stroke-width: 3; stroke-linecap: round; }
+.emu-enc-tick { stroke: var(--emu-muted, #5a5a5a); stroke-width: 1.5; stroke-linecap: round; }
+.emu-enc-cap { fill: var(--color-base, #fff); stroke: var(--emu-muted, #5a5a5a); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.emu-enc-cap.down { fill: var(--emu-line, #e6e6e6); transform: scale(0.9); }
+
+.emu-enc-side {
+	flex: 1 1 9rem;
+	min-width: 0;
+	display: grid;
+	gap: 0.5rem;
+}
+
+.emu-enc-sigs { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+.emu-enc-sig { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; }
+.emu-enc-sig b { min-width: 0.7rem; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--emu-muted, #5a5a5a); }
+
+.emu-enc-led {
+	width: 0.8rem;
+	height: 0.8rem;
+	border-radius: 50%;
+	border: 1px solid var(--emu-muted, #5a5a5a);
+	background: transparent;
+}
+
+.emu-enc-sig.on .emu-enc-led { background: var(--emu-ok, #2e8b57); border-color: var(--emu-ok, #2e8b57); }
+
+.emu-enc-pos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; font-size: 0.88rem; }
+.emu-enc-pos .btn { padding: 0.2rem 0.8rem; font-size: 0.82rem; min-height: 32px; }
+.emu-enc-count { min-width: 3ch; font-weight: 700; font-variant-numeric: tabular-nums; }
+.emu-enc-dir { font-size: 1.1rem; }
+
+.emu-enc-opts { font-size: 0.85rem; }
+.emu-enc-opts summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.emu-enc-opt { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.25rem 0; }
+.emu-enc-opt select { font: inherit; padding: 0.2rem 0.4rem; border: 1px solid var(--emu-line, #d0d0d0); border-radius: 6px; background: var(--color-base, #fff); }
+
+.emu-enc-help { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--emu-muted, #5a5a5a); }
+
+@media (pointer: coarse) {
+	.emu-enc-pos .btn { min-height: 44px; }
+	.emu-enc-opts summary { min-height: 44px; }
+}
+
+/* aspecto técnico y denso: bordes finos, sin sombras, cifras en monoespaciada, color solo para estados */
+#emu {
+	--emu-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+#emu .card {
+	border-radius: 6px;
+	box-shadow: none;
+}
+
+#emu .emu-card { padding: 0.6rem 0.8rem; }
+#emu .emu-card h3 {
+	margin: 0 0 0.35rem;
+	font-size: 0.82rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--color-text, #1b1b1b);
+}
+
+#emu .emu-info { margin: 0 0 0.45rem; font-size: 0.78rem; }
+#emu .emu-row,
+#emu .emu-label { font-size: 0.82rem; }
+#emu .emu-row b,
+#emu .emu-label b,
+#emu .emu-read b,
+#emu .emu-enc-count,
+#emu .emu-mips,
+#emu .emu-num,
+#emu .emu-state { font-family: var(--emu-mono); font-variant-numeric: tabular-nums; }
+#emu .emu-state { font-size: 0.8rem; font-weight: 500; border-radius: 4px; padding: 0.15rem 0.6rem; }
+#emu .emu-main { gap: 0.75rem; }
+#emu .emu-bar { margin-bottom: 0.6rem; }
+#emu .emu-pininfo { font-size: 0.76rem; font-family: var(--emu-mono); min-height: 2.4em; margin-top: 0.4rem; }
+#emu .btn { border-width: 1px; border-radius: 6px; padding: 0.25rem 0.8rem; font-size: 0.82rem; font-weight: 500; }
+
+/* the help drawer: sections that fold */
+.emu-help-lede { margin: 0 0 0.8rem; color: var(--emu-muted, #5a5a5a); }
+
+.emu-help-sec { border-top: 1px solid var(--emu-line, #e6e6e6); }
+.emu-help-sec:last-of-type { border-bottom: 1px solid var(--emu-line, #e6e6e6); }
+
+.emu-help-sec > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.65rem 0.1rem;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.emu-help-sec > summary::-webkit-details-marker { display: none; }
+
+.emu-help-sec > summary::after {
+	content: "";
+	flex: none;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform 0.15s;
+	opacity: 0.6;
+}
+
+.emu-help-sec[open] > summary::after { transform: rotate(-135deg); }
+.emu-help-sec > summary:focus-visible { outline: 2px solid var(--color-primary, #00a79d); outline-offset: 2px; border-radius: 4px; }
+.emu-help-sec > summary:hover { color: var(--color-primary-dark, #007d75); }
+
+.emu-help-body { padding: 0 0.1rem 0.9rem; }
+.emu-help-body > :first-child { margin-top: 0; }
+.emu-help-body > :last-child { margin-bottom: 0; }
+.emu-help-body ul, .emu-help-body ol { margin: 0.4rem 0; padding-left: 1.2rem; }
+.emu-help-body li { margin: 0.3rem 0; }
+
+.emu-help-keys, .emu-help-table { width: 100%; margin: 0.5rem 0; border-collapse: collapse; font-size: 0.88rem; }
+.emu-help-keys td, .emu-help-table td, .emu-help-table th { padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--emu-line, #e6e6e6); text-align: left; vertical-align: top; }
+.emu-help-keys td:first-child { white-space: nowrap; }
+.emu-help-table th { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+	.emu-help-sec > summary::after { transition: none; }
+}
