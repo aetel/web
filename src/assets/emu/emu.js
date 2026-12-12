@@ -25,6 +25,79 @@ if (window.EmuToolbar) {
 	});
 }
 
+// ?embed=1: the page without the site's header, footer, lights or help (for an iframe of the pair page, /emuladores/duo/)
+const EMBED_Q = new URLSearchParams(location.search);
+if (EMBED_Q.get("embed") === "1") {
+	document.documentElement.classList.add("emu-embed");
+}
+// ?bridge=1 inside such an iframe: the board's serial bytes go up to the parent page, which delivers them to the other board.
+// The level of the TX pin goes too (tx=PB10, default) and is driven into the other board's RX pin (rx=PB11): a firmware that holds
+// its TX low to put the other board to sleep and releases it to wake it (an EXTI edge on the RX pin) works across the pair
+function bridge_pin(text, fallback) {
+	const m = /^P([A-K])(\d{1,2})$/i.exec(text || fallback);
+	return m && Number(m[2]) < 16 ? { port: m[1].toUpperCase().charCodeAt(0) - 65, pin: Number(m[2]) } : null;
+}
+const BRIDGE = {
+	on: EMBED_Q.get("bridge") === "1" && window.parent !== window,
+	cpu: null,
+	uart: -1,
+	tx: bridge_pin(EMBED_Q.get("tx"), "PB10"),
+	rx: bridge_pin(EMBED_Q.get("rx"), "PB11"),
+	level: null,
+	timer: 0,
+};
+// what the TX pin shows: the output register if it is an output, high if it is a UART's (idle) or an input (pull-up), low if analog
+function bridge_tx_level(cpu) {
+	const base = 0x40020000 + 0x400 * BRIDGE.tx.port;
+	const mode = (cpu.wasm["cm_dbg_read"](base, 4) >>> (2 * BRIDGE.tx.pin)) & 3;
+	if (mode === 1) {
+		return ((cpu.wasm["cm_dbg_read"](base + 0x14, 4) >>> BRIDGE.tx.pin) & 1) === 1;
+	}
+	return mode !== 3;
+}
+if (BRIDGE.on) {
+	// for the pair page's tests and for debugging from the console
+	window.emu_bridge = BRIDGE;
+	window.addEventListener("message", e => {
+		const d = e.data;
+		if (e.source !== window.parent || e.origin !== location.origin || !d || !BRIDGE.cpu) {
+			return;
+		}
+		if (d.type === "emu-uart-in" && d.uart === BRIDGE.uart && d.bytes instanceof Uint8Array) {
+			BRIDGE.cpu.uart_input(d.uart, d.bytes);
+		} else if (d.type === "emu-pin-in" && BRIDGE.rx) {
+			BRIDGE.cpu.gpio_in(BRIDGE.rx.port, BRIDGE.rx.pin, !!d.level);
+		}
+	});
+}
+function bridge_boot(cpu, emulator, uart) {
+	if (!BRIDGE.on) {
+		return;
+	}
+	BRIDGE.cpu = cpu;
+	BRIDGE.uart = uart;
+	BRIDGE.level = null;
+	emulator.add_listener("cortex-m-uart" + uart, bytes => {
+		if (app.emulator === emulator) {
+			window.parent.postMessage({ type: "emu-uart-out", uart, bytes: Uint8Array.from(bytes) }, location.origin);
+		}
+	});
+	clearInterval(BRIDGE.timer);
+	if (BRIDGE.tx) {
+		BRIDGE.timer = setInterval(() => {
+			if (app.emulator !== emulator) {
+				return;
+			}
+			const level = bridge_tx_level(cpu);
+			if (level !== BRIDGE.level) {
+				BRIDGE.level = level;
+				window.parent.postMessage({ type: "emu-pin", level }, location.origin);
+			}
+		}, 2);
+	}
+	window.parent.postMessage({ type: "emu-bridge-ready", uart }, location.origin);
+}
+
 const NS = "http://www.w3.org/2000/svg";
 
 const $ = id => document.getElementById(id);
@@ -1730,6 +1803,7 @@ function console_part(part) {
 			let swo_seen = false;
 			// una máquina ya sustituida (su destroy() es asíncrono) no puede escribir en el terminal de la nueva
 			const current = () => app.emulator === emulator;
+			bridge_boot(cpu, emulator, part.uart);
 			emulator.add_listener("cortex-m-swo", bytes => {
 				if (!current()) {
 					return;

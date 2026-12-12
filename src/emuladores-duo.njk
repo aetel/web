@@ -1,0 +1,38 @@
+---
+layout: base.njk
+title: Emuladores · Dos placas conectadas
+sinPie: true
+permalink: /emuladores/duo/
+description: "Dos placas NUCLEO emuladas a la vez, unidas por el puerto serie USART3."
+---
+<section class="section">
+	<div class="container emu-container" id="duo">
+		<h1>Dos placas conectadas</h1>
+		<p>Cada placa es un emulador completo. Esta página pasa los bytes del USART3 de una a la otra (TX de una a RX de la otra) a la velocidad indicada. También pasa el nivel del pin TX al pin RX de la otra, para despertarla (el flanco que la saca de STOP). Mantén las dos visibles: el navegador frena lo que no se ve.</p>
+		<div class="duo-form">
+			<label>Repositorio <input id="duo-repo" type="text" placeholder="usuario/GardenISE o local:/ruta/" size="34"></label>
+			<label>Placa A <input id="duo-path-a" type="text" size="22"></label>
+			<label>Placa B <input id="duo-path-b" type="text" size="22"></label>
+			<label>Baudios <input id="duo-baud" type="number" min="300" step="100" style="width:7rem"></label>
+			<label>Pin TX <input id="duo-tx" type="text" placeholder="PB10" size="5"></label>
+			<label>Pin RX <input id="duo-rx" type="text" placeholder="PB11" size="5"></label>
+			<button type="button" class="btn" id="duo-go">Cargar las dos</button>
+		</div>
+		<p id="duo-msg" role="status"></p>
+		<p id="duo-stats" class="duo-stats" role="status"></p>
+		<div class="duo-grid">
+			<iframe id="duo-a" title="Placa A" loading="eager"></iframe>
+			<iframe id="duo-b" title="Placa B" loading="eager"></iframe>
+		</div>
+	</div>
+</section>
+<link rel="stylesheet" href="/assets/css/emuladores.css">
+<style>
+.duo-form { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; margin: 1rem 0; }
+.duo-form label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; }
+.duo-stats { font-family: ui-monospace, monospace; font-size: 0.85rem; }
+.duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.duo-grid iframe { width: 100%; height: 1100px; border: 1px solid var(--border, #ccc); border-radius: 8px; background: #fff; }
+@media (max-width: 1100px) { .duo-grid { grid-template-columns: 1fr; } }
+</style>
+<script src="/assets/emu/emu-duo.js" defer></script>
