@@ -10,6 +10,7 @@
 // through innerHTML. Room passwords live in a closure variable while a room is
 // joined: never in localStorage, in a link or in the topology.
 import { parse_mac, mac_to_string, ethertype, is_valid_frame } from "./vnet/frame.js";
+import { parse_dhcp } from "./vnet/dhcp.js";
 import { validate_topology, build_topology, NodeRegistry, parse_cidr, ip_to_int, int_to_ip } from "./vnet/topology.js";
 import { BusPort } from "./vnet/bus_port.js";
 import { Port } from "./vnet/port.js";
@@ -147,7 +148,7 @@ export const STRINGS = {
 		http_close: "Cerrar página",
 		http_tab: "Abrir en pestaña nueva",
 		http_tab_blocked: "El navegador ha bloqueado la pestaña nueva: permite las ventanas emergentes de esta web.",
-		http_tab_note: "La pestaña nueva necesita que esta página del emulador siga abierta.",
+		http_tab_note: "La pestaña nueva necesita que esta página del emulador siga abierta. Con «permitir scripts» marcado, los scripts de la placa corren con el origen de esta web: solo para firmware tuyo.",
 		http_scripts: "Ejecutar los scripts de la página (la página podría acceder al emulador)",
 		http_frame_title: "Página servida por la placa",
 		http_probe: "Buscar puertos abiertos",
@@ -324,7 +325,7 @@ export const STRINGS = {
 		http_close: "Close page",
 		http_tab: "Open in new tab",
 		http_tab_blocked: "The browser blocked the new tab: allow pop-ups for this site.",
-		http_tab_note: "The new tab needs this emulator page to stay open.",
+		http_tab_note: "The new tab needs this emulator page to stay open. With “allow scripts” on, the board's scripts run with this site's origin: only for your own firmware.",
 		http_scripts: "Run the page's scripts (the page could reach the emulator)",
 		http_frame_title: "Page served by the board",
 		http_probe: "Look for open ports",
@@ -851,6 +852,23 @@ export function learn_from_frame(frame) {
 		return { mac, ip: null };
 	}
 	return { mac, ip: ip.join(".") };
+}
+
+// { mac, ip } of the client a DHCP ACK is for (the frame goes TO the board: it is the lease it was given), else null.
+// The board's own frames say nothing until it sends one with its address, and a DHCP client may stay quiet for long
+export function learn_from_dhcp_ack(frame) {
+	if (!is_valid_frame(frame) || ethertype(frame) !== 0x0800 || frame.length < 14 + 20 + 8 || frame[14] >> 4 !== 4 || frame[14 + 9] !== 17) {
+		return null;
+	}
+	const udp = 14 + (frame[14] & 15) * 4;
+	if (frame.length < udp + 8 || ((frame[udp] << 8) | frame[udp + 1]) !== 67 || ((frame[udp + 2] << 8) | frame[udp + 3]) !== 68) {
+		return null;
+	}
+	const msg = parse_dhcp(frame.subarray(udp + 8));
+	if (!msg || msg.op !== 2 || msg.type !== 5 || !msg.yiaddr) {
+		return null;
+	}
+	return { mac: mac_to_string(msg.chaddr, 0), ip: int_to_ip(msg.yiaddr) };
 }
 
 // ---- impairments ----
@@ -1629,16 +1647,31 @@ export async function init_net_ui(context) {
 			random: Math.random,
 		});
 		sw.attach(client);
-		net = { topology, built, sw, board_port, client, rtc: null, offs: [], network };
+		net = { topology, built, sw, board_port, client, rtc: null, offs: [], network, lease_ip: null };
 		net.offs.push(sw.add_tap(({ port, frame }) => {
 			if (port !== net.board_port) {
+				// the gateway's DHCP ACK to the board: its address, whatever it sends (or not) afterwards
+				const lease = learn_from_dhcp_ack(frame);
+				if (lease && lease.mac === state.board.mac) {
+					net.lease_ip = lease.ip;
+					if (lease.ip !== state.board.ip) {
+						dispatch({ type: "board", board: { ip: lease.ip } });
+					}
+				}
 				return;
 			}
 			const seen = learn_from_frame(frame);
 			if (seen) {
 				const patch = { mac: seen.mac };
 				if (seen.ip) {
-					patch.ip = seen.ip;
+					// while the gateway's lease stands, another source address in the board's frames (a probe, a stale
+					// static address) does not replace it
+					if (!net.lease_ip || seen.ip === net.lease_ip) {
+						patch.ip = seen.ip;
+					}
+				} else if (ethertype(frame) === 0x0800) {
+					// an IPv4 frame from 0.0.0.0 is a DHCP client starting again: the old lease is no longer the board's
+					net.lease_ip = null;
 				}
 				if (patch.ip !== state.board.ip || seen.mac !== state.board.mac) {
 					dispatch({ type: "board", board: patch });
@@ -1919,7 +1952,7 @@ export async function init_net_ui(context) {
 		ui.http_message.textContent = "";
 		if (in_tab) {
 			bw.set_tab_scripts(http_scripts);
-			// la pestaña propia queda aislada por el service worker (CSP sandbox) y sin opener (se quita tras abrir, para poder detectar el bloqueo)
+			// la pestaña propia: sin scripts por CSP del service worker salvo que se permitan; sin opener (se quita tras abrir, para detectar el bloqueo)
 			const tab = win.open(bw.url(port), "_blank");
 			if (!tab) {
 				ui.http_message.textContent = t("http_tab_blocked");

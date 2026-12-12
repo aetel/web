@@ -88,19 +88,12 @@ async function handle(request, client_id)
     try
     {
         let headers = reply.headers;
-        if(request.mode === "navigate" && request.destination === "document")
+        if(request.mode === "navigate" && request.destination === "document" && !tab_scripts)
         {
-            // a page in its own tab has the site's origin: it is sandboxed (opaque origin, so it can't
-            // reach the emulator page) and, without the person's say-so, runs no scripts
+            // a page in its own tab has the site's origin (a sandboxed one would not be controlled by this worker,
+            // and its style, scripts and images would not load): without the person's say-so it runs no scripts
             headers = new Headers(headers);
-            headers.append("content-security-policy", tab_scripts ? "sandbox allow-scripts allow-forms" : "sandbox allow-forms");
-            headers.set("access-control-allow-origin", "*");
-        }
-        else if(request.mode === "cors")
-        {
-            // requests of that sandboxed page (opaque origin) to its own board
-            headers = new Headers(headers);
-            headers.set("access-control-allow-origin", "*");
+            headers.append("content-security-policy", "script-src 'none'; object-src 'none'; base-uri 'none'");
         }
         return new Response(null_body ? null : reply.body, {
             status: reply.status,

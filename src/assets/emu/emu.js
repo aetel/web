@@ -2685,6 +2685,19 @@ async function apply_manifest(g, m) {
 	refresh_presets();
 	set_preset("repo");
 	apply_network(m.network);
+	// an SD card part may name a disk image of the repository ("image": "emu/sd/card.img"): it is inserted ready formatted
+	for (const part of m.parts || []) {
+		if (part.type !== "sdcard" || typeof part.image !== "string") {
+			continue;
+		}
+		try {
+			const buf = await EmuRepo.bytes({ ...g, path: part.image }, part.image, SD_IMAGE_MAX);
+			sd_store.set(part.id, { image: new Uint8Array(buf), out: false, name: part.image.split("/").pop() });
+			log("Tarjeta " + part.id + ": imagen " + part.image + " del repositorio", "ok");
+		} catch (e) {
+			log("Tarjeta " + part.id + ": no se pudo cargar " + part.image + " (" + (e.message || e) + ")", "warn");
+		}
+	}
 	if (m.firmware) {
 		// the firmware is in this repository, or in the one the manifest names
 		let fg = { ...g };
@@ -2817,6 +2830,7 @@ function manifest_text() {
 // ---- firmware from a public repository (GitHub, GitLab, Codeberg/Gitea/Forgejo, direct link): emu-repo.js ----
 
 const GH_MAX_BYTES = 16 * 1024 * 1024;
+const SD_IMAGE_MAX = 64 * 1024 * 1024;
 const GH_ELF = EmuRepo.ELF;
 const gh_parse = EmuRepo.parse;
 const gh_search = g => EmuRepo.tree(g, GH_MAX_BYTES);
