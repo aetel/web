@@ -1,0 +1,8 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "Dúo UART con despertar · B (en STOP)",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/duo-uart-cross-b-f429.axf",
+	"parts": []
+}

@@ -1,0 +1,43 @@
+{
+	"format": "aetel-emu-index",
+	"version": 1,
+	"demos": [
+		{
+			"id": "master",
+			"name": "master",
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "emu/master.emu.json",
+					"firmware": [
+						"firmware/master.elf"
+					]
+				}
+			}
+		},
+		{
+			"id": "slave",
+			"name": "slave",
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "emu/slave.emu.json",
+					"firmware": [
+						"firmware/slave.elf"
+					]
+				}
+			}
+		}
+	],
+	"groups": [
+		{
+			"id": "par",
+			"name": "Las dos placas",
+			"members": [
+				"master",
+				"slave"
+			],
+			"link": {
+				"preset": "uart-cross"
+			}
+		}
+	]
+}

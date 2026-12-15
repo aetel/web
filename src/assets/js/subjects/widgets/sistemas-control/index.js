@@ -10,6 +10,7 @@ import { P5_WIDGETS } from "./p5_ldr.js";
 import { P5_COLOCAR_WIDGETS } from "./p5_colocar.js";
 import { ANATOMIA_WIDGETS } from "./anatomia.js";
 import { JUEGO_WIDGETS } from "./juego.js";
+import { T4_WIDGETS } from "./t4.js";
 
 export const SISTEMAS_CONTROL_WIDGETS = {
 	...TEMA2_WIDGETS,
@@ -22,5 +23,6 @@ export const SISTEMAS_CONTROL_WIDGETS = {
 	...P5_WIDGETS,
 	...P5_COLOCAR_WIDGETS,
 	...ANATOMIA_WIDGETS,
-	...JUEGO_WIDGETS
+	...JUEGO_WIDGETS,
+	...T4_WIDGETS
 };

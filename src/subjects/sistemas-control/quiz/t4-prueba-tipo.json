@@ -1,0 +1,414 @@
+{
+ "titulo": "Tema 4 · Diseño directo y PID (preguntas tipo)",
+ "numero": 13,
+ "preguntas": [
+  {
+   "id": "t4-km",
+   "bloque": "1 · Diseño directo: modelo y especificaciones",
+   "tipo": "numerica",
+   "params": {
+    "ks": [
+     6,
+     8,
+     10,
+     12,
+     15
+    ],
+    "a": [
+     0.5,
+     0.6,
+     0.8
+    ],
+    "b": [
+     0.2,
+     0.4,
+     0.5
+    ]
+   },
+   "pregunta": "Se diseña por Truxal el regulador de un sistema discreto realimentado unitariamente cuya planta es $B_0G(z)=\\dfrac{@{f(b,2)}}{z-@{f(a,2)}}$. Se pide error nulo ante escalón y un tiempo de establecimiento de {ks} muestras. Se usa el modelo canónico $M(z)=\\dfrac{K_M}{z-p}$.\n\nCalcula el valor de $K_M$ (usa $L(0{,}05)\\approx -\\pi$).",
+   "respuesta": "=1-exp(-pi/ks)",
+   "tolerancia": 0.02,
+   "explicacion": "**Qué se comprueba:** pasar de la especificación al modelo.\n\n- Dinámica: $p=e^{-\\pi/k_s}=e^{-\\pi/{ks}}={f(exp(-pi/ks),4)}$.\n- Estática: error nulo implica $M(1)=1$, y como $M(1)=K_M/(1-p)$, resulta $K_M=1-p={f(1-exp(-pi/ks),4)}$.\n\nFíjate en que la ganancia $b$ y el polo $a$ de la planta no intervienen en el modelo: solo aparecen después, al calcular el regulador."
+  },
+  {
+   "id": "t4-modulo",
+   "bloque": "1 · Diseño directo: modelo y especificaciones",
+   "tipo": "numerica",
+   "params": {
+    "Mp": [
+     0.1,
+     0.15,
+     0.2,
+     0.3,
+     0.5
+    ],
+    "kp": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "pregunta": "Se quiere un modelo de segundo orden subamortiguado con sobreimpulso del {f(Mp*100,0)} % y pico en la muestra {kp}. La planta no obliga a añadir retardos al modelo.\n\n¿Cuánto vale el módulo $|p|$ de sus polos complejos?",
+   "respuesta": "=Mp^(1/kp)",
+   "tolerancia": 0.02,
+   "explicacion": "**Qué se comprueba:** relacionar $M_p$ y $k_p$ con el polo.\n\nLa fase es $\\varphi=\\pi/k_p=\\pi/{kp}$ y el sobreimpulso es $M_p=|p|^{\\pi/\\varphi}=|p|^{k_p}$. Despejando: $|p|=M_p^{1/k_p}={f(Mp,2)}^{1/{kp}}={f(Mp^(1/kp),4)}$."
+  },
+  {
+   "id": "t4-retardos",
+   "bloque": "2 · Diseño directo: regulador y causalidad",
+   "tipo": "numerica",
+   "params": {
+    "d": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "base": [
+     1,
+     2
+    ]
+   },
+   "pregunta": "La planta discreta es $B_0G(z)=\\dfrac{0{,}5}{z^{@{d}}(z-0{,}4)}$ (sin ceros). Se diseña por Truxal con un modelo canónico de {sel(base-1,'primer','segundo')} orden.\n\n¿Cuántos polos en $z=0$ (retardos) hay que añadir como mínimo al modelo para que el regulador sea causal? (Escribe 0 si no hace falta ninguno.)",
+   "respuesta": "=max(0,d+1-base)",
+   "tolerancia": 0,
+   "explicacion": "**Qué se comprueba:** la condición de causalidad.\n\nEl retardo entrada-salida del modelo, $\\deg D_M-\\deg N_M$, no puede ser menor que el de la planta, $\\deg D_{BG}-\\deg N_{BG}={d}+1={d+1}$. El modelo canónico aporta {base}, así que faltan $\\max(0,{d+1}-{base})={max(0,d+1-base)}$ retardo(s)."
+  },
+  {
+   "id": "t4-reg-primer",
+   "bloque": "2 · Diseño directo: regulador y causalidad",
+   "params": {
+    "a": [
+     0.5,
+     0.6,
+     0.8
+    ],
+    "b": [
+     0.2,
+     0.4,
+     0.5
+    ],
+    "ks": [
+     6,
+     8,
+     10
+    ],
+    "p": "=exp(-pi/ks)",
+    "K": "=(1-p)/b",
+    "K2": "=1-p",
+    "K3": "=b/(1-p)"
+   },
+   "pregunta": "Planta discreta $B_0G(z)=\\dfrac{@{f(b,2)}}{z-@{f(a,2)}}$ con realimentación unitaria. Se diseña por Truxal con error nulo ante escalón y $k_s={ks}$ muestras (modelo $M(z)=K_M/(z-p)$ con $p={f(p,4)}$).\n\nElige el regulador obtenido.",
+   "opciones": [
+    {
+     "t": "$F(z)={f(K,4)}\\,\\dfrac{z-{f(a,2)}}{z-1}$",
+     "ok": "1"
+    },
+    {
+     "t": "$F(z)={f(K,4)}\\,\\dfrac{z-{f(a,2)}}{z-{f(p,4)}}$",
+     "ok": "0"
+    },
+    {
+     "t": "$F(z)={f(K2,4)}\\,\\dfrac{z-{f(a,2)}}{z-1}$",
+     "ok": "0"
+    },
+    {
+     "t": "$F(z)={f(K3,4)}\\,\\dfrac{z-{f(a,2)}}{z-1}$",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** aplicar $F=\\dfrac{N_M D_{BG}}{N_{BG}(D_M-N_M)}$.\n\n$K_M=1-p={f(K2,4)}$. Entonces $D_M-N_M=(z-p)-(1-p)=z-1$: **aparece el integrador**, que es lo que garantiza el error nulo. El numerador es $K_M\\,D_{BG}=K_M(z-{f(a,2)})$ y se divide por la ganancia de la planta $N_{BG}=b$: $K=K_M/b={f(K,4)}$.\n\n- Sin integrador (polo en $p$ en vez de en 1) se estaría olvidando restar $N_M$ en el denominador.\n- Usar solo $K_M$ olvida dividir por $b$.\n- $b/(1-p)$ es la fracción al revés."
+  },
+  {
+   "id": "t4-aplicable",
+   "bloque": "2 · Diseño directo: regulador y causalidad",
+   "params": {
+    "q": [
+     1.1,
+     1.2,
+     1.5
+    ],
+    "a": [
+     0.4,
+     0.5
+    ]
+   },
+   "pregunta": "El método de Truxal con modelos canónicos se aplica con comodidad si la planta cumple ciertas condiciones. ¿Cuál de estas plantas **no** las cumple?",
+   "opciones": [
+    {
+     "t": "$B_0G(z)=\\dfrac{0{,}3}{(z-@{f(a,1)})(z-@{f(q,1)})}$",
+     "ok": "1"
+    },
+    {
+     "t": "$B_0G(z)=\\dfrac{0{,}3}{z^2(z-@{f(a,1)})}$",
+     "ok": "0"
+    },
+    {
+     "t": "$B_0G(z)=\\dfrac{0{,}3(z+0{,}5)}{(z-@{f(a,1)})(z-0{,}2)}$",
+     "ok": "0"
+    },
+    {
+     "t": "$B_0G(z)=\\dfrac{0{,}3}{z-@{f(a,1)}}$",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** condiciones de aplicabilidad.\n\nEl método cancela los polos y ceros de la planta con el regulador. Si alguno de ellos está **fuera del círculo unidad** (aquí el polo en $z={f(q,1)}$), la cancelación nunca es exacta y la parte no cancelada se hace inestable. Los retardos ($z^2$), los ceros dentro del círculo y los polos estables no suponen problema."
+  },
+  {
+   "id": "t4-tipo",
+   "bloque": "3 · Acciones P, I y D",
+   "params": {
+    "x": [
+     0
+    ]
+   },
+   "pregunta": "Una planta estable de tipo 0 se controla con realimentación unitaria. Se exige error nulo en régimen permanente ante un escalón. ¿Qué reguladores lo consiguen (suponiendo lazo cerrado estable)?",
+   "opciones": [
+    {
+     "t": "Los que incluyen acción integral: I, PI y PID",
+     "ok": "1"
+    },
+    {
+     "t": "Cualquiera de ellos con una ganancia $K_p$ suficientemente grande",
+     "ok": "0"
+    },
+    {
+     "t": "Los que incluyen acción derivativa: D, PD y PID",
+     "ok": "0"
+    },
+    {
+     "t": "Solo el PID, porque necesita las tres acciones",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** qué hace cada acción en régimen permanente.\n\nLa acción integral añade un polo en el origen (en $z$, en $z=1$) y sube el **tipo** del sistema: el error ante escalón pasa a ser nulo. La derivativa solo actúa cuando el error cambia y en régimen permanente no aporta nada. Un $K_p$ grande reduce el error pero no lo anula ($e_{rp}=1/(1+K_0)$)."
+  },
+  {
+   "id": "t4-q",
+   "bloque": "3 · Acciones P, I y D",
+   "tipo": "numerica",
+   "params": {
+    "Kp": [
+     1,
+     2,
+     3
+    ],
+    "Ti": [
+     0.5,
+     1,
+     2
+    ],
+    "Td": [
+     0.05,
+     0.1,
+     0.2
+    ],
+    "T": [
+     0.05,
+     0.1
+    ],
+    "cual": [
+     0,
+     1,
+     2
+    ],
+    "q0": "=Kp*(1+T/(2*Ti)+Td/T)",
+    "q1": "=Kp*(-1+T/(2*Ti)-2*Td/T)",
+    "q2": "=Kp*Td/T"
+   },
+   "restricciones": [
+    "Td<T*3"
+   ],
+   "pregunta": "Un PID discreto (acción integral por Tustin y derivada por diferencia hacia atrás) tiene $K_p={Kp}$, $T_i={f(Ti,1)}$ s, $T_d={f(Td,2)}$ s y $T={f(T,2)}$ s. Se implementa como $a[k]=a[k-1]+q_0e[k]+q_1e[k-1]+q_2e[k-2]$.\n\nCalcula $q_{@{cual}}$.",
+   "respuesta": "=sel(cual,q0,q1,q2)",
+   "tolerancia": 0.01,
+   "explicacion": "**Qué se comprueba:** los coeficientes del PID discreto.\n\n$q_0=K_p\\left(1+\\dfrac{T}{2T_i}+\\dfrac{T_d}{T}\\right)={f(q0,4)}$\n\n$q_1=K_p\\left(-1+\\dfrac{T}{2T_i}-\\dfrac{2T_d}{T}\\right)={f(q1,4)}$\n\n$q_2=K_p\\dfrac{T_d}{T}={f(q2,4)}$"
+  },
+  {
+   "id": "t4-ceroPI",
+   "bloque": "3 · Acciones P, I y D",
+   "tipo": "numerica",
+   "params": {
+    "Ti": [
+     0.2,
+     0.5,
+     1,
+     2
+    ],
+    "T": [
+     0.05,
+     0.1
+    ],
+    "Kp": [
+     1,
+     2,
+     4
+    ]
+   },
+   "pregunta": "Un regulador PI discreto con aproximación de Tustin para la integral y $K_p={Kp}$, $T_i={f(Ti,1)}$ s, $T={f(T,2)}$ s se escribe como $F(z)=K\\dfrac{z-c}{z-1}$.\n\n¿Cuánto vale la posición del cero $c$?",
+   "respuesta": "=(2*Ti-T)/(2*Ti+T)",
+   "tolerancia": 0.01,
+   "explicacion": "**Qué se comprueba:** del PI al cero.\n\n$q_0=K_p\\left(1+\\dfrac{T}{2T_i}\\right)=K$ y $q_1=-K_p\\left(1-\\dfrac{T}{2T_i}\\right)=-Kc$, así que $c=-q_1/q_0=\\dfrac{2T_i-T}{2T_i+T}={f((2*Ti-T)/(2*Ti+T),4)}$. Cuanto mayor es $T_i$ respecto a $T$, más cerca de 1 está el cero (la integral actúa poco)."
+  },
+  {
+   "id": "t4-efecto",
+   "bloque": "3 · Acciones P, I y D",
+   "params": {
+    "que": [
+     0,
+     1
+    ]
+   },
+   "pregunta": "{sel(que,'En un regulador PI ya sintonizado se **reduce** el tiempo integral Ti (más acción integral). ¿Qué se espera?','En un regulador PD ya sintonizado se **aumenta** el tiempo derivativo Td. ¿Qué se espera?')}",
+   "opciones": [
+    {
+     "t": "El error en régimen permanente sigue siendo nulo, pero hay más oscilación y menos estabilidad",
+     "mostrar": "que==0",
+     "ok": "que==0"
+    },
+    {
+     "t": "El sistema responde con menos oscilación y es siempre más estable",
+     "mostrar": "que==0",
+     "ok": "0"
+    },
+    {
+     "t": "Aumenta la influencia de la derivada sobre los cambios del error: más reacción, pero más riesgo de oscilación e inestabilidad",
+     "mostrar": "que==1",
+     "ok": "que==1"
+    },
+    {
+     "t": "El PD se comporta cada vez más como un P puro",
+     "mostrar": "que==1",
+     "ok": "0"
+    },
+    {
+     "t": "El error en régimen permanente ante escalón pasa a ser nulo",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** el sentido de $T_i$ y $T_d$.\n\n- $T_i=K_p/K_i$: **menor $T_i$ implica más integral**, más corrección del error acumulado y más tendencia a oscilar.\n- $T_d=K_d/K_p$: **mayor $T_d$ implica más derivada**; con $T_d\\to 0$ el PD se vuelve un P. En régimen permanente la derivada no aporta nada: no anula errores constantes."
+  },
+  {
+   "id": "t4-pd-cero",
+   "bloque": "4 · Sintonía con el lugar de las raíces",
+   "tipo": "numerica",
+   "params": {
+    "a": [
+     2,
+     3,
+     4
+    ],
+    "ts": [
+     0.5,
+     1,
+     2
+    ],
+    "Mp": [
+     0.05,
+     0.1,
+     0.2
+    ],
+    "sg": "=pi/ts",
+    "w": "=pi*sg/ln(1/Mp)",
+    "t0": "=atan2(w,-sg)",
+    "t1": "=atan2(w,a-sg)",
+    "fi": "=t0+t1-pi",
+    "c": "=-sg-w*cos(fi)/sin(fi)"
+   },
+   "restricciones": [
+    "fi>0.2",
+    "fi<pi-0.2"
+   ],
+   "pregunta": "Planta continua $G(s)=\\dfrac{10}{s(s+@{a})}$ con realimentación unitaria y regulador PD, $F(s)=K(s-c)$. Se pide $t_s={f(ts,1)}$ s y $M_p={f(Mp*100,0)}$ % ($L(0{,}05)\\approx-\\pi$, $M_p=e^{-\\pi\\sigma/\\omega}$).\n\nCalcula la posición $c$ del cero con la condición angular.",
+   "respuesta": "=c",
+   "tolerancia": 0.02,
+   "explicacion": "**Qué se comprueba:** colocar el cero con la condición angular.\n\n1. Polo pedido: $\\sigma=\\pi/t_s={f(sg,3)}$ y $\\omega=\\pi\\sigma/\\ln(1/M_p)={f(w,3)}$, es decir $s_r=-{f(sg,3)}+{f(w,3)}j$.\n2. Ángulos de los polos de lazo abierto hacia $s_r$: $\\theta_0={f(t0,3)}$ rad (polo en 0) y $\\theta_1={f(t1,3)}$ rad (polo en $-{a}$).\n3. El cero debe aportar $\\Phi=\\theta_0+\\theta_1-\\pi={f(fi,3)}$ rad.\n4. Geometría: $c=\\operatorname{Re}[s_r]-\\operatorname{Im}[s_r]/\\tan\\Phi={f(c,3)}$."
+  },
+  {
+   "id": "t4-pd-param",
+   "bloque": "4 · Sintonía con el lugar de las raíces",
+   "tipo": "numerica",
+   "params": {
+    "K": [
+     0.3,
+     0.5,
+     1,
+     2
+    ],
+    "c": [
+     -2,
+     -4,
+     -5,
+     -8
+    ],
+    "cual": [
+     0,
+     1
+    ]
+   },
+   "pregunta": "Un regulador PD continuo calculado con el LDR es $F(s)=K(s-c)$ con $K={f(K,1)}$ y $c={f(c,0)}$. Se escribe como $F(s)=K_p(1+T_ds)$.\n\n{sel(cual,'Calcula la ganancia Kp.','Calcula el tiempo derivativo Td (en segundos).')}",
+   "respuesta": "=sel(cual,-K*c,-1/c)",
+   "tolerancia": 0.01,
+   "explicacion": "**Qué se comprueba:** del cero y la ganancia a los parámetros.\n\n$K(s-c)=-Kc\\,(1-s/c)$, luego $K_p=-Kc={f(-K*c,3)}$ y $T_d=-1/c={f(-1/c,3)}$ s."
+  },
+  {
+   "id": "t4-sin-p",
+   "bloque": "4 · Sintonía con el lugar de las raíces",
+   "params": {
+    "x": [
+     0
+    ]
+   },
+   "pregunta": "Al dibujar el LDR de la planta con regulador P, las ramas no pasan por el polo dominante que exige la especificación. ¿Qué haces?",
+   "opciones": [
+    {
+     "t": "Cambias de estructura (PI, PD o PID) para que el cero del regulador deforme el LDR y lo haga pasar por ese punto",
+     "ok": "1"
+    },
+    {
+     "t": "Subes la ganancia $K$ hasta que las ramas lleguen",
+     "ok": "0"
+    },
+    {
+     "t": "Relajas el modelo de la planta hasta que coincida",
+     "ok": "0"
+    },
+    {
+     "t": "Acercas el polo pedido al eje imaginario",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** el bucle del procedimiento de sintonía.\n\nCon un regulador P, cambiar $K$ solo **recorre** el LDR, no lo modifica: si no pasa por el punto pedido, ninguna $K$ sirve. Un regulador con cero (PI, PD, PID) cambia la forma de las ramas, y con la condición angular se elige la posición del cero para que pasen justo por el punto."
+  },
+  {
+   "id": "t4-windup",
+   "bloque": "5 · Aspectos prácticos",
+   "params": {
+    "x": [
+     0
+    ]
+   },
+   "pregunta": "¿Qué es el *windup* de un regulador con acción integral y cómo se combate?",
+   "opciones": [
+    {
+     "t": "El término integral crece sin control mientras el actuador está saturado; luego tarda mucho en recuperarse. Se limita la integral o se detiene mientras haya saturación",
+     "ok": "1"
+    },
+    {
+     "t": "El derivativo amplifica el ruido de medida; se combate subiendo $T_d$",
+     "ok": "0"
+    },
+    {
+     "t": "El error de cuantificación del convertidor; se combate bajando el periodo de muestreo",
+     "ok": "0"
+    },
+    {
+     "t": "La integral se queda en cero tras un cambio de consigna; se combate subiendo $T_i$",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "**Qué se comprueba:** el fenómeno del windup.\n\nSi la acción pedida supera lo que el DAC o el actuador pueden dar, el error no se anula y la integral sigue acumulando. Al invertirse el error, hay que \"descargar\" ese exceso antes de salir de la saturación: aumentan el tiempo de establecimiento y el sobreimpulso. Las soluciones son no lineales: limitar la integral o integrar solo cuando el actuador no está saturado."
+  }
+ ]
+}

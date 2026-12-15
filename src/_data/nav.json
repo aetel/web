@@ -23,6 +23,7 @@
       { "label": "Actas", "url": "/quienes-somos/actas" },
       { "label": "Estatutos", "url": "/quienes-somos/estatutos" },
       { "label": "Equipamiento", "url": "/quienes-somos/equipamiento" },
+      { "label": "Agradecimientos y creditos", "url": "/quienes-somos/agradecimientos/" },
       { "label": "Politica de Privacidad", "url": "/privacidad" }
     ]
   },

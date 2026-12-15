@@ -4,7 +4,7 @@
 	"info": {
 		"orden": 1,
 		"nombre": "Sistemas de Control",
-		"descripcion": "Análisis temporal de sistemas continuos y discretos: error en régimen permanente, polos dominantes, respuesta sobreamortiguada, crítica y subamortiguada.",
+		"descripcion": "Análisis temporal de sistemas continuos y discretos: error en régimen permanente, polos dominantes, respuesta sobreamortiguada, crítica y subamortiguada, lugar de las raíces, diseño directo de controladores (Truxal) y regulación PID.",
 		"apuntes": [
 			{
 				"id": "resumen-t2",
@@ -13,6 +13,8 @@
 				"tex": "docs/Resumen_T2_tex.zip"
 			}
 		],
-		"descargas": []
+		"descargas": [
+			{ "titulo": "SC_T4.m (Matlab del tema 4)", "url": "docs/SC_T4.m" }
+		]
 	}
 }

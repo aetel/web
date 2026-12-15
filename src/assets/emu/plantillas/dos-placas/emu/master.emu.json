@@ -1,0 +1,6 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"mcu": "stm32f429zi",
+	"parts": []
+}

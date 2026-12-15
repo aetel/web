@@ -152,6 +152,221 @@
 					]
 				}
 			}
+		},
+		{
+			"id": "duo-uart-cross-a",
+			"name": "Dúo UART con despertar · A (emisor)",
+			"description": "Ping/pong por USART3. B duerme en STOP y despierta por EXTI (PB10 de A a PB11 de B). Trazas por SWO.",
+			"tags": [
+				"dúo",
+				"uart"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/duo-uart-cross/target/f429/duo-uart-cross-a-f429.emu.json",
+					"firmware": [
+						"prebuilt/duo-uart-cross-a-f429.axf",
+						"prebuilt/duo-uart-cross-a-f429.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "duo-uart-cross-b",
+			"name": "Dúo UART con despertar · B (en STOP)",
+			"description": "Ping/pong por USART3. B duerme en STOP y despierta por EXTI (PB10 de A a PB11 de B). Trazas por SWO.",
+			"tags": [
+				"dúo",
+				"uart"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/duo-uart-cross/target/f429/duo-uart-cross-b-f429.emu.json",
+					"firmware": [
+						"prebuilt/duo-uart-cross-b-f429.axf",
+						"prebuilt/duo-uart-cross-b-f429.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "duo-uart-null-a",
+			"name": "Dúo UART por ráfagas · A (emisor)",
+			"description": "Ráfagas de 1, 64 y 1024 bytes por USART3, comprobando orden y contenido. Trazas por SWO.",
+			"tags": [
+				"dúo",
+				"uart"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/duo-uart-null/target/f429/duo-uart-null-a-f429.emu.json",
+					"firmware": [
+						"prebuilt/duo-uart-null-a-f429.axf",
+						"prebuilt/duo-uart-null-a-f429.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "duo-uart-null-b",
+			"name": "Dúo UART por ráfagas · B (eco)",
+			"description": "Ráfagas de 1, 64 y 1024 bytes por USART3, comprobando orden y contenido. Trazas por SWO.",
+			"tags": [
+				"dúo",
+				"uart"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/duo-uart-null/target/f429/duo-uart-null-b-f429.emu.json",
+					"firmware": [
+						"prebuilt/duo-uart-null-b-f429.axf",
+						"prebuilt/duo-uart-null-b-f429.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "duo-bt-serial-a",
+			"name": "Dúo Serie Bluetooth · A (emisor)",
+			"description": "Enlace con latencia y pérdidas: ACK, timeout y reintentos. Trazas por SWO.",
+			"tags": [
+				"dúo",
+				"bt"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/duo-bt-serial/target/f429/duo-bt-serial-a-f429.emu.json",
+					"firmware": [
+						"prebuilt/duo-bt-serial-a-f429.axf",
+						"prebuilt/duo-bt-serial-a-f429.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "duo-bt-serial-b",
+			"name": "Dúo Serie Bluetooth · B (receptor)",
+			"description": "Enlace con latencia y pérdidas: ACK, timeout y reintentos. Trazas por SWO.",
+			"tags": [
+				"dúo",
+				"bt"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/duo-bt-serial/target/f429/duo-bt-serial-b-f429.emu.json",
+					"firmware": [
+						"prebuilt/duo-bt-serial-b-f429.axf",
+						"prebuilt/duo-bt-serial-b-f429.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "duo-spi-a",
+			"name": "Dúo SPI maestro/esclavo · A (maestro)",
+			"description": "SPI1 sin NSS ni DMA, con tramas que toleran relleno. Trazas por USART3.",
+			"tags": [
+				"dúo",
+				"spi"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/duo-spi/target/f429/duo-spi-a-f429.emu.json",
+					"firmware": [
+						"prebuilt/duo-spi-a-f429.axf",
+						"prebuilt/duo-spi-a-f429.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "duo-spi-b",
+			"name": "Dúo SPI maestro/esclavo · B (esclavo)",
+			"description": "SPI1 sin NSS ni DMA, con tramas que toleran relleno. Trazas por USART3.",
+			"tags": [
+				"dúo",
+				"spi"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/duo-spi/target/f429/duo-spi-b-f429.emu.json",
+					"firmware": [
+						"prebuilt/duo-spi-b-f429.axf",
+						"prebuilt/duo-spi-b-f429.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "esp-hosted-demo",
+			"name": "WiFi con ESP-Hosted (SDIO)",
+			"description": "ESP32-C6 con ESP-Hosted-MCU por SDIO: se asocia, pide DHCP con lwIP y hace ping a la puerta de enlace.",
+			"tags": [
+				"wifi",
+				"sdio"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/esp-hosted-demo/target/f429/esp-hosted-demo-f429.emu.json",
+					"firmware": [
+						"prebuilt/esp-hosted-demo-f429.axf",
+						"prebuilt/esp-hosted-demo-f429.hex"
+					]
+				}
+			}
+		}
+	],
+	"groups": [
+		{
+			"id": "duo-uart-cross",
+			"name": "Dúo: UART con despertar",
+			"members": [
+				"duo-uart-cross-a",
+				"duo-uart-cross-b"
+			],
+			"link": {
+				"preset": "uart-cross"
+			}
+		},
+		{
+			"id": "duo-uart-null",
+			"name": "Dúo: UART por ráfagas",
+			"members": [
+				"duo-uart-null-a",
+				"duo-uart-null-b"
+			],
+			"link": {
+				"preset": "uart-null"
+			}
+		},
+		{
+			"id": "duo-bt-serial",
+			"name": "Dúo: Serie Bluetooth",
+			"members": [
+				"duo-bt-serial-a",
+				"duo-bt-serial-b"
+			],
+			"link": {
+				"preset": "bt-serial",
+				"options": {
+					"latency": 50,
+					"loss": 0.01
+				}
+			}
+		},
+		{
+			"id": "duo-spi",
+			"name": "Dúo: SPI maestro/esclavo",
+			"members": [
+				"duo-spi-a",
+				"duo-spi-b"
+			],
+			"link": {
+				"preset": "spi-master-slave",
+				"options": {
+					"spi": 1
+				}
+			}
 		}
 	]
 }

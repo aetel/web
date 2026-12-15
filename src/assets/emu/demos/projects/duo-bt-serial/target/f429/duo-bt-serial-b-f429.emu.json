@@ -1,0 +1,8 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "Dúo Serie Bluetooth · B (receptor)",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/duo-bt-serial-b-f429.axf",
+	"parts": []
+}

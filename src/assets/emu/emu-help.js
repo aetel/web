@@ -2,7 +2,7 @@
 "use strict";
 
 // Ayuda del emulador: un aviso la primera vez (se cierra y no vuelve) y un cajón lateral siempre disponible.
-const KEY = "emu-help-seen";
+const KEY = "emu-help-seen" + (new URLSearchParams(location.search).get("inst") ? ":" + new URLSearchParams(location.search).get("inst") : "");
 const $ = id => document.getElementById(id);
 const drawer = $("emu-help");
 const tab = $("emu-help-open");

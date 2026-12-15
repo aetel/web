@@ -140,7 +140,7 @@ export const STRINGS = {
 		preset_3g: "Móvil 3G",
 		preset_lossy: "Con pérdidas",
 		preset_slow: "Enlace lento",
-		services: "Servicios de la placa",
+		services: "Servicios habilitados del emulador",
 		services_none: "La placa aún no tiene dirección IP.",
 		services_ready_stub: "Navegador virtual: {ip}",
 		http_open: "Abrir página HTTP",
@@ -1453,7 +1453,7 @@ function sync_list(container, items, key, create, update) {
 	}
 }
 
-const PREFS_KEY = "emu-net-ui";
+const PREFS_KEY = "emu-net-ui" + (globalThis.location && new URLSearchParams(location.search).get("inst") || "");
 
 function load_prefs(storage) {
 	try {
@@ -1931,7 +1931,10 @@ export async function init_net_ui(context) {
 		}
 	}
 
-	async function open_http(port, in_tab = false) {
+	async function open_http(port, in_tab = false, scripts = null) {
+		if (scripts !== null) {
+			http_scripts = ui.http_scripts.checked = !!scripts;
+		}
 		const bw = context.board_web;
 		if (!bw || !win.navigator || !("serviceWorker" in win.navigator)) {
 			ui.http_message.textContent = t("http_no_sw");
@@ -1942,6 +1945,10 @@ export async function init_net_ui(context) {
 			return false;
 		}
 		http_port = port;
+		if (!in_tab && ui.card) {
+			ui.card.open = ui.services_section.open = true;
+			ui.http_frame.scrollIntoView({ block: "nearest" });
+		}
 		try {
 			await bw.register(base);
 		} catch (e) {
@@ -2346,9 +2353,12 @@ export async function init_net_ui(context) {
 		ui.mqtt_box = h("div", {});
 		ui.ftp_box = h("div", {});
 		ui.services_section = section(t("services"), false,
-			ui.svc_ip, field(t("http_port"), ui.http_port),
-			h("label", { class: "net-check" }, ui.http_scripts, " " + t("http_scripts")),
-			h("div", { class: "net-actions" }, ui.http_open, ui.http_tab, ui.http_probe, ui.http_close),
+			ui.svc_ip,
+			// the emulator page brings its own port, target and scripts controls
+			...(context.board_services ? [context.board_services, h("div", { class: "net-actions" }, ui.http_probe, ui.http_close)] :
+				[field(t("http_port"), ui.http_port),
+					h("label", { class: "net-check" }, ui.http_scripts, " " + t("http_scripts")),
+					h("div", { class: "net-actions" }, ui.http_open, ui.http_tab, ui.http_probe, ui.http_close)]),
 			h("p", { class: "emu-muted" }, t("http_tab_note")),
 			ui.http_found, ui.http_message, ui.http_frame,
 			h("h4", {}, t("mqtt")), ui.mqtt_box, h("h4", {}, t("ftp")), ui.ftp_box);
@@ -2704,6 +2714,11 @@ export async function init_net_ui(context) {
 		start_capture,
 		stop_capture,
 		open_http,
+		board_ip: () => state.board.ip,
+		show_service(type) {
+			ui.card.open = ui.services_section.open = true;
+			(type === "ftp" ? ui.ftp_box : ui.mqtt_box).scrollIntoView({ block: "nearest" });
+		},
 		open_board_ws,
 		probe_ports,
 		rebuild: () => on_emu_ready(),

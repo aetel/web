@@ -185,3 +185,59 @@ Una página que lleva `data-demo-repo="usuario/demo_FWs"` (repositorio de demos)
 - **NUCLEO-F429ZI**: SPI1 a SPI6, I2C1 a I2C3, ADC (potenciómetros), SDIO, Ethernet.
 - **NUCLEO-L432KC**: SPI1 y SPI3, I2C1 e I2C3 (los mismos sensores y pantallas que la F429), ADC1 (potenciómetros y LDR en PA0 a PA7, PB0 y PB1), sin SDIO ni Ethernet. Los pines que existen son la lista `gpio` de su `board.json`, y los que puede ser cada señal están en `buses.json` (`mcus` → `stm32l432kc`).
 - Los temporizadores leen un encoder en modo interfaz de encoder (`SMCR.SMS` = 1, 2 o 3) con las señales A y B de un módulo `encoder` conectadas a los pines TI1 y TI2 del temporizador (en alternate function), y capturan el contador en el flanco de una entrada (`CCxS` = 01). No hay filtros de entrada.
+
+## Shunt (`ltc2959`, `ina226`)
+
+`parts[].shunt_mohm`: resistencia de medida en mΩ, editable en «Módulos conectados». Por defecto 50 (LTC2959) y 100 (INA226). LTC2959: fondo de escala 97,5 mV / shunt.
+
+## Varias instancias
+
+`?inst=a` separa la configuración guardada. La web de la placa va en `board/a/<puerto>/`.
+
+## Servicios
+
+`"services": [{ "id": "web", "type": "http", "port": 80, "open": "panel", "scripts": false }]`. Botón en la barra cuando la placa tiene IP. Con `scripts`, la página corre con el origen del sitio.
+
+## Créditos
+
+Icono `website-generic.svg`: «Website (generic)», Amido, dominio público. https://www.svgrepo.com/svg/331785/website-generic/ (fuente: https://github.com/amido/azure-vector-icons).
+
+## Cómo montar mi proyecto
+
+1. Cablea los módulos en «Módulos conectados» y usa «Guardar manifest».
+2. Sube al repositorio el manifest y el firmware.
+3. SD con contenido: genera la imagen con `tools/make_sd_image.py` y pon `"image": "emu/sd/card.img"` en la parte `sdcard`. Las escrituras se guardan en el navegador.
+4. Web de la placa: activa el servicio en RED, «Servicios habilitados del emulador».
+5. Abre `/emuladores/?repo=usuario/repo`.
+
+## Grupos y enlaces
+
+En el índice: `"groups": [{ "id": "g", "name": "GardenISE completo", "members": ["master", "slave"], "link": { "preset": "uart-cross" } }]`. El selector ofrece «Abrir 2ª placa» (ventana aparte).
+
+Enlaces: `uart-cross` (con línea de despertar), `uart-null` (sin ella), `bt-serial` (`options.latency` en ms, `options.loss` de 0 a 1). Servicios `mqtt` y `ftp`: botón que abre su sección en RED.
+
+Plantillas: `plantillas/una-placa` y `plantillas/dos-placas`. Copia la carpeta y añade tu firmware en `firmware/`.
+
+### Enlace propio
+
+`"link": { "module": "emu/mi-enlace.js" }`. Módulo ES: `export default function link({ a, b, options, log })`. `a` y `b`: `on("uart", (n, bytes))`, `on("pin", (port, pin, nivel))`, `on("ready")`, `uart_in(n, bytes)`, `pin_in(port, pin, nivel)`. Corre aislado, sin red ni acceso a la página.
+
+Ejemplo 1: `plantillas/dos-placas/emu/mi-enlace.js`. Ejemplo 2, eco en la propia placa:
+
+```js
+export default function link({ a }) {
+	a.on("uart", (n, bytes) => a.uart_in(n, bytes));
+}
+```
+
+Con más de dos miembros, el enlace une por parejas en orden (1.º con 2.º, 3.º con 4.º); una suelta va sin enlace.
+
+`spi-master-slave` (`options.spi`: 1 a 3, por defecto 1): la respuesta del esclavo llega al maestro con retraso (0xFF hasta entonces); el protocolo debe tolerarlo. Sin DMA en el esclavo probado.
+
+`i2c-master-slave` (`options.i2c`: 1 a 3): una placa es maestro y la otra esclavo; el reloj se estira mientras responde. Sin respuesta en 2 s, NACK. Usa timeouts del HAL de 3 s o más. Interrupciones y DMA sin probar.
+
+`esp32c6-at`: cada placa habla por USART3 con un ESP32-C6 virtual. Comandos: `AT`, `ATE0/1`, `AT+GMR`, `AT+RST`, `AT+CWMODE=`, `AT+CWJAP=`, `AT+CIFSR`, `AT+CIPSTART=`, `AT+CIPSEND=n`, `AT+CIPCLOSE`. Lo enviado llega a la otra como `+IPD,n:`. No abre red real.
+
+## Dos placas
+
+En la barra: elegir canal y «Abrir 2ª placa». Se abre otra ventana del emulador; carga en ella su firmware. La primera ventana hace de enlace: no la cierres ni cambies de demo en ella.

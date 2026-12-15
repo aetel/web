@@ -1,0 +1,205 @@
+{
+ "titulo": "Temas 3 y 4 · evaluable (preguntas tipo)",
+ "numero": 8,
+ "preguntas": [
+  {
+   "id": "ev-kp-osc",
+   "bloque": "1 · Lugar de las raíces con P, D y PD",
+   "tipo": "numerica",
+   "params": {
+    "g": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "w": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "pregunta": "Un doble integrador con ganancia significativa {g}, $G(s)=\\dfrac{@{g}}{s^2}$, se realimenta unitariamente con un regulador proporcional $K_p$. ¿Qué $K_p$ hace que el sistema oscile de forma permanente con una frecuencia de {w} rad/s?",
+   "respuesta": "=w^2/g",
+   "tolerancia": 0.01,
+   "explicacion": "La ecuación característica es $s^2+@{g}K_p=0$, con raíces $\\pm j\\sqrt{@{g}K_p}$. La frecuencia de oscilación es la parte imaginaria: $\\sqrt{@{g}K_p}=@{w}$, luego $K_p=@{w}^2/@{g}=@{f(w^2/g,3)}$."
+  },
+  {
+   "id": "ev-estable",
+   "bloque": "1 · Lugar de las raíces con P, D y PD",
+   "params": {
+    "g": [
+     1,
+     2,
+     4
+    ]
+   },
+   "pregunta": "En el mismo sistema, $G(s)=\\dfrac{@{g}}{s^2}$ con regulador proporcional, ¿para qué valores de $K_p>0$ es estable en términos absolutos?",
+   "opciones": [
+    {
+     "t": "Para ninguno: las raíces son imaginarias puras (marginalmente estable)",
+     "ok": "1"
+    },
+    {
+     "t": "Para todos",
+     "ok": "0"
+    },
+    {
+     "t": "Solo para $K_p$ pequeño",
+     "ok": "0"
+    },
+    {
+     "t": "Solo para $K_p$ grande",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "$s^2+@{g}K_p=0$ tiene raíces $\\pm j\\sqrt{@{g}K_p}$ para todo $K_p>0$: están justo sobre el eje imaginario. Es *marginalmente* estable, no estable en sentido absoluto."
+  },
+  {
+   "id": "ev-kd",
+   "bloque": "1 · Lugar de las raíces con P, D y PD",
+   "tipo": "numerica",
+   "params": {
+    "g": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "ts": [
+     0.25,
+     0.5,
+     1,
+     2
+    ]
+   },
+   "pregunta": "Con la misma planta $G(s)=\\dfrac{@{g}}{s^2}$ se usa un regulador derivativo $F(s)=K_ds$. Calcula $K_d$ para un tiempo de establecimiento de {f(ts,2)} s (usa $L(0{,}05)\\approx-3$).",
+   "respuesta": "=3/(ts*g)",
+   "tolerancia": 0.01,
+   "explicacion": "$CA=\\dfrac{@{g}K_ds}{s^2}=\\dfrac{@{g}K_d}{s}$: queda un polo en $s=-@{g}K_d$. Si $t_s=3/|\\operatorname{Re}[p]|=@{f(ts,2)}$ s, entonces $|p|=@{f(3/ts,3)}$ y $K_d=|p|/@{g}=@{f(3/(ts*g),3)}$."
+  },
+  {
+   "id": "ev-pd",
+   "bloque": "1 · Lugar de las raíces con P, D y PD",
+   "tipo": "numerica",
+   "params": {
+    "g": [
+     2,
+     4,
+     5
+    ],
+    "sg": [
+     2,
+     3,
+     4
+    ],
+    "w": [
+     2,
+     3,
+     4
+    ]
+   },
+   "pregunta": "Con $G(s)=\\dfrac{@{g}}{s^2}$ y $F(s)=K_p(1+T_ds)$, ¿cuánto vale $T_d$ (en segundos) si los polos de lazo cerrado deben quedar en $s=-@{sg}\\pm @{w}j$?",
+   "respuesta": "=2*sg/(sg^2+w^2)",
+   "tolerancia": 0.01,
+   "explicacion": "$CA=\\dfrac{@{g}K_p(1+T_ds)}{s^2}$ da $s^2+@{g}K_pT_d\\,s+@{g}K_p=0$. Los polos pedidos corresponden a $s^2+@{2*sg}s+@{sg^2+w^2}=0$. Igualando: $K_p=@{f((sg^2+w^2)/g,3)}$ y $@{g}K_pT_d=@{2*sg}$, luego $T_d=@{2*sg}/@{sg^2+w^2}=@{f(2*sg/(sg^2+w^2),4)}$ s."
+  },
+  {
+   "id": "ev-kp-redondeo",
+   "bloque": "2 · Diseño directo (Truxal)",
+   "tipo": "numerica",
+   "params": {
+    "T": [
+     50,
+     100
+    ],
+    "tp": [
+     240,
+     360,
+     510,
+     310
+    ],
+    "Mp": [
+     0.1,
+     0.2,
+     0.25,
+     0.3
+    ]
+   },
+   "restricciones": [
+    "round(tp/T)>=3"
+   ],
+   "pregunta": "Se diseña por Truxal un regulador con $T=@{T}$ ms, intervalo de pico de {tp} ms y sobreimpulso del {f(Mp*100,0)} %. Se usa el modelo de 2.º orden sin retardos añadidos. ¿Cuánto vale el módulo $|p|$ de los polos de $M(z)$?",
+   "respuesta": "=Mp^(1/round(tp/T))",
+   "tolerancia": 0.01,
+   "explicacion": "El tiempo de pico se pasa a muestras y se **redondea**: $k_p=\\operatorname{round}(@{tp}/@{T})=@{round(tp/T)}$. Entonces $\\varphi=\\pi/k_p$ y $M_p=|p|^{k_p}$, de modo que $|p|=M_p^{1/k_p}=@{f(Mp,2)}^{1/@{round(tp/T)}}=@{f(Mp^(1/round(tp/T)),4)}$."
+  },
+  {
+   "id": "ev-km",
+   "bloque": "2 · Diseño directo (Truxal)",
+   "tipo": "numerica",
+   "params": {
+    "Mp": [
+     0.15,
+     0.2,
+     0.25,
+     0.3
+    ],
+    "kp": [
+     4,
+     5,
+     6
+    ]
+   },
+   "pregunta": "Modelo $M(z)=\\dfrac{K_M}{z^2-2|p|\\cos\\varphi\\,z+|p|^2}$ con $k_p=@{kp}$ y $M_p=@{f(Mp*100,0)}$ %. Con error nulo ante escalón, ¿cuánto vale $K_M$?",
+   "respuesta": "=1-2*Mp^(1/kp)*cos(pi/kp)+Mp^(2/kp)",
+   "tolerancia": 0.01,
+   "explicacion": "$|p|=M_p^{1/k_p}=@{f(Mp^(1/kp),4)}$ y $\\varphi=\\pi/@{kp}$. Error nulo implica $M(1)=1$, es decir, $K_M=D_M(1)=1-2|p|\\cos\\varphi+|p|^2=@{f(1-2*Mp^(1/kp)*cos(pi/kp)+Mp^(2/kp),4)}$."
+  },
+  {
+   "id": "ev-cero-polo",
+   "bloque": "2 · Diseño directo (Truxal)",
+   "tipo": "numerica",
+   "params": {
+    "Mp": [
+     0.15,
+     0.2,
+     0.25,
+     0.3
+    ],
+    "kp": [
+     4,
+     5,
+     6
+    ]
+   },
+   "pregunta": "Con el mismo modelo ($k_p=@{kp}$, $M_p=@{f(Mp*100,0)}$ %, error nulo) y realimentación unitaria, el regulador de Truxal tiene la forma $F(z)=K\\dfrac{z-a}{z\\,(z-1)(z-q)}$ cuando la planta es $\\dfrac{b\\,z}{z-a}$ . ¿Cuánto vale $q$?",
+   "respuesta": "=2*Mp^(1/kp)*cos(pi/kp)-1",
+   "tolerancia": 0.02,
+   "explicacion": "Con error nulo, $D_M-N_M=D_M-D_M(1)=z^2+\\alpha z-(1+\\alpha)=(z-1)(z+1+\\alpha)$, siendo $\\alpha=-2|p|\\cos\\varphi$. Por tanto $q=-(1+\\alpha)=2|p|\\cos\\varphi-1=@{f(2*Mp^(1/kp)*cos(pi/kp)-1,4)}$."
+  },
+  {
+   "id": "ev-ks",
+   "bloque": "2 · Diseño directo (Truxal)",
+   "tipo": "numerica",
+   "params": {
+    "ts": [
+     0.4,
+     0.6,
+     0.8,
+     1.2
+    ],
+    "T": [
+     0.05,
+     0.1,
+     0.2
+    ]
+   },
+   "pregunta": "Diseño por Truxal con modelo de 1.er orden, $T=@{T}$ s y tiempo de establecimiento de {ts} s con error nulo. ¿Cuánto vale la ganancia $K_M$ del modelo $M(z)=K_M/(z-p)$? (Usa $L(0{,}05)\\approx-\\pi$.)",
+   "respuesta": "=1-exp(-pi/(ts/T))",
+   "tolerancia": 0.02,
+   "explicacion": "$k_s=t_s/T=@{f(ts/T,2)}$ muestras y $p=e^{-\\pi/k_s}=@{f(exp(-pi/(ts/T)),4)}$. Con error nulo, $K_M=1-p=@{f(1-exp(-pi/(ts/T)),4)}$."
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 (function () {
 	"use strict";
 	const root = document.getElementById("emu");
-	const KEY = "emu-terminal";
+	const KEY = "emu-terminal" + (new URLSearchParams(location.search).get("inst") ? ":" + new URLSearchParams(location.search).get("inst") : "");
 	let show = true;
 	try {
 		show = localStorage.getItem(KEY) !== "0";

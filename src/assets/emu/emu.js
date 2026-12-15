@@ -11,7 +11,7 @@ const BASE = root.dataset.base || "/assets/emu/";
 const BOARDS = ["nucleo-f429zi", "nucleo-l432kc"];
 const BOARD_ID = (q => (BOARDS.includes(q) ? q : null))(new URLSearchParams(location.search).get("board")) || root.dataset.board || "nucleo-f429zi";
 const BOARD_URL = BASE + "boards/" + BOARD_ID + "/";
-const STORE_KEY = "emu-config:" + BOARD_ID;
+const STORE_KEY = "emu-config:" + BOARD_ID + (new URLSearchParams(location.search).get("inst") ? ":" + new URLSearchParams(location.search).get("inst") : "");
 // the Target chooser of the toolbar: another board is another page load (?board=)
 if (window.EmuToolbar) {
 	window.EmuToolbar.select_target(BOARD_ID);
@@ -25,8 +25,133 @@ if (window.EmuToolbar) {
 	});
 }
 
+// who links this board with others: the page that embeds it, or the one that opened its tab
+let HUB = window.parent !== window ? window.parent : window.opener;
+// the second board keeps its link settings when it moves to another demo
+try {
+	const own = new URLSearchParams(location.search);
+	if (window.opener && own.get("bridge") === "1") {
+		sessionStorage.setItem("emu-pair", location.search);
+	}
+} catch (e) {
+}
+
+// ?spi=1..3: that SPI is joined to the other board's through the pair page
+function spi_bridge(n) {
+	const waiting = [];
+	const post = (type, bytes) => bytes.length && HUB.postMessage({ type, bytes: Uint8Array.from(bytes) }, location.origin);
+	window.addEventListener("message", e => {
+		const d = e.data;
+		if (e.source !== HUB || e.origin !== location.origin || !d || !(d.bytes instanceof Uint8Array) || !BRIDGE.cpu) {
+			return;
+		}
+		if (d.type === "emu-spi-in" && waiting.length < 4096) {
+			waiting.push(...d.bytes);
+		} else if (d.type === "emu-spi-miso") {
+			d.bytes.forEach(b => BRIDGE.cpu.wasm.cm_spi_put(n, b));
+		}
+	});
+	setInterval(() => {
+		const cpu = BRIDGE.cpu;
+		if (!cpu) {
+			return;
+		}
+		const out = [];
+		for (let b; out.length < 4096 && (b = cpu.wasm.cm_spi_take(n)) >= 0;) {
+			out.push(b);
+		}
+		post("emu-spi-out", out);
+		// one byte per turn, so the slave's firmware has time to read it
+		if (waiting.length && !cpu.wasm.cm_spi_full(n)) {
+			const miso = cpu.wasm.cm_spi_slave(n, waiting.shift());
+			if (miso >= 0) {
+				post("emu-spi-miso", [miso]);
+				cpu.stop_idling();
+			}
+		}
+	}, 4);
+}
+
+// ?i2c=1..3: that bus reaches the other board through the pair page
+function i2c_bridge(n) {
+	const jobs = [];
+	let asked = 0;
+	let busy_until = 0;
+	// timers can't go below some ms: while a transfer is going, poll by messages to stay ahead of firmware timeouts
+	const fast = new MessageChannel();
+	let queued = false;
+	const hurry = () => {
+		busy_until = performance.now() + 50;
+		if (!queued) {
+			queued = true;
+			fast.port2.postMessage(0);
+		}
+	};
+	window.addEventListener("message", e => {
+		const d = e.data;
+		if (e.source !== HUB || e.origin !== location.origin || !d || !BRIDGE.cpu) {
+			return;
+		}
+		hurry();
+		if (d.type === "emu-i2c-req") {
+			jobs.push(d.req);
+		} else if (d.type === "emu-i2c-rep") {
+			asked = 0;
+			BRIDGE.cpu.wasm.cm_i2c_reply(n, d.value);
+			BRIDGE.cpu.stop_idling();
+		}
+	});
+	const turn = () => {
+		const cpu = BRIDGE.cpu;
+		if (!cpu) {
+			return;
+		}
+		const req = cpu.wasm.cm_i2c_take(n);
+		if (req >= 0) {
+			hurry();
+			// a stop needs no answer
+			asked = req >> 8 === 3 ? 0 : Date.now();
+			HUB.postMessage({ type: "emu-i2c-req", req }, location.origin);
+		} else if (asked && Date.now() - asked > 2000) {
+			asked = 0;
+			cpu.wasm.cm_i2c_reply(n, 0);
+		}
+		if (jobs.length) {
+			const op = jobs[0] >> 8;
+			const r = cpu.wasm.cm_i2c_slave(n, op, jobs[0] & 0xff);
+			// a write not yet taken or a byte not yet ready is tried again
+			if (!(op === 1 && r === 0) && !(op === 2 && r < 0)) {
+				jobs.shift();
+				if (op !== 3) {
+					HUB.postMessage({ type: "emu-i2c-rep", value: r }, location.origin);
+				}
+			}
+			cpu.stop_idling();
+		}
+	};
+	fast.port1.onmessage = () => {
+		queued = false;
+		turn();
+		if (performance.now() < busy_until) {
+			queued = true;
+			fast.port2.postMessage(0);
+		}
+	};
+	setInterval(turn, 2);
+}
+
 // ?embed=1: the page without the site's header, footer, lights or help (for an iframe of the pair page, /emuladores/duo/)
 const EMBED_Q = new URLSearchParams(location.search);
+// a second board that moved to another demo keeps the link it was opened with
+try {
+	const saved = new URLSearchParams(window.opener && sessionStorage.getItem("emu-pair") || "");
+	for (const k of ["bridge", "spi", "i2c"]) {
+		if (!EMBED_Q.has(k) && saved.has(k)) {
+			EMBED_Q.set(k, saved.get(k));
+		}
+	}
+} catch (e) {
+}
 if (EMBED_Q.get("embed") === "1") {
 	document.documentElement.classList.add("emu-embed");
 }
@@ -38,7 +163,7 @@ function bridge_pin(text, fallback) {
 	return m && Number(m[2]) < 16 ? { port: m[1].toUpperCase().charCodeAt(0) - 65, pin: Number(m[2]) } : null;
 }
 const BRIDGE = {
-	on: EMBED_Q.get("bridge") === "1" && window.parent !== window,
+	on: EMBED_Q.get("bridge") === "1" && !!HUB,
 	cpu: null,
 	uart: -1,
 	tx: bridge_pin(EMBED_Q.get("tx"), "PB10"),
@@ -55,33 +180,37 @@ function bridge_tx_level(cpu) {
 	}
 	return mode !== 3;
 }
-if (BRIDGE.on) {
-	// for the pair page's tests and for debugging from the console
-	window.emu_bridge = BRIDGE;
-	window.addEventListener("message", e => {
-		const d = e.data;
-		if (e.source !== window.parent || e.origin !== location.origin || !d || !BRIDGE.cpu) {
-			return;
-		}
-		if (d.type === "emu-uart-in" && d.uart === BRIDGE.uart && d.bytes instanceof Uint8Array) {
-			BRIDGE.cpu.uart_input(d.uart, d.bytes);
-		} else if (d.type === "emu-pin-in" && BRIDGE.rx) {
-			BRIDGE.cpu.gpio_in(BRIDGE.rx.port, BRIDGE.rx.pin, !!d.level);
-		}
-	});
-}
+// for debugging from the console
+window.emu_bridge = BRIDGE;
+window.addEventListener("message", e => {
+	const d = e.data;
+	if (e.source !== HUB || e.origin !== location.origin || !d || !BRIDGE.cpu) {
+		return;
+	}
+	if (d.type === "emu-uart-in" && d.uart === BRIDGE.uart && d.bytes instanceof Uint8Array) {
+		BRIDGE.cpu.uart_input(d.uart, d.bytes);
+	} else if (d.type === "emu-pin-in" && BRIDGE.rx) {
+		BRIDGE.cpu.gpio_in(BRIDGE.rx.port, BRIDGE.rx.pin, !!d.level);
+	}
+});
 function bridge_boot(cpu, emulator, uart) {
+	// kept so a second board can be linked while this one runs
+	BRIDGE.last = [cpu, emulator, uart];
 	if (!BRIDGE.on) {
 		return;
 	}
 	BRIDGE.cpu = cpu;
 	BRIDGE.uart = uart;
 	BRIDGE.level = null;
-	emulator.add_listener("cortex-m-uart" + uart, bytes => {
-		if (app.emulator === emulator) {
-			window.parent.postMessage({ type: "emu-uart-out", uart, bytes: Uint8Array.from(bytes) }, location.origin);
-		}
-	});
+	// once per machine: linking again must not send every byte twice
+	if (BRIDGE.bound !== emulator) {
+		BRIDGE.bound = emulator;
+		emulator.add_listener("cortex-m-uart" + uart, bytes => {
+			if (app.emulator === emulator) {
+				HUB.postMessage({ type: "emu-uart-out", uart, bytes: Uint8Array.from(bytes) }, location.origin);
+			}
+		});
+	}
 	clearInterval(BRIDGE.timer);
 	if (BRIDGE.tx) {
 		BRIDGE.timer = setInterval(() => {
@@ -91,11 +220,11 @@ function bridge_boot(cpu, emulator, uart) {
 			const level = bridge_tx_level(cpu);
 			if (level !== BRIDGE.level) {
 				BRIDGE.level = level;
-				window.parent.postMessage({ type: "emu-pin", level }, location.origin);
+				HUB.postMessage({ type: "emu-pin", level }, location.origin);
 			}
 		}, 2);
 	}
-	window.parent.postMessage({ type: "emu-bridge-ready", uart }, location.origin);
+	HUB.postMessage({ type: "emu-bridge-ready", uart }, location.origin);
 }
 
 const NS = "http://www.w3.org/2000/svg";
@@ -137,7 +266,7 @@ const app = {
 let cur = app.fixed;
 
 // page layout (card widths and order, open panels, probes), kept in the browser
-const UI_KEY = "emu-ui:" + BOARD_ID;
+const UI_KEY = "emu-ui:" + BOARD_ID + (new URLSearchParams(location.search).get("inst") ? ":" + new URLSearchParams(location.search).get("inst") : "");
 
 // baudrates del terminal serie; "auto" sigue al del firmware
 const BAUDS = [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600];
@@ -419,6 +548,13 @@ const CATALOG = {
 		optional: ["D1", "D2", "D3", "CD"],
 		card: true,
 		defaults: { id: "sd", type: "sdcard", bus: "sdio1", size_mb: 16, pins: { CK: "PC12", CMD: "PD2", D0: "PC8", D1: "PC9", D2: "PC10", D3: "PC11" } },
+	},
+	esp32_sdio: {
+		label: "ESP32-C6 (ESP-Hosted, SDIO)",
+		bus: "sdio",
+		signals: ["CK", "CMD", "D0", "D1", "D2", "D3", "EN"],
+		optional: ["D1", "D2", "D3", "EN"],
+		defaults: { id: "esp", type: "esp32_sdio", bus: "sdio1", ssid: "AETEL-Lab", password: "aetel-emulador", pins: { CK: "PC12", CMD: "PD2", D0: "PC8", D1: "PC9", D2: "PC10", D3: "PC11", EN: "PE0" } },
 	},
 	"sdcard-spi": {
 		label: "Tarjeta SD (SPI)",
@@ -1149,8 +1285,18 @@ const htu31d_widget = (part, index) => slider_widget(part, index, "I2C, direcci�
 	[["value", "Temperatura", -40, 125, 0.1, 25, "°C", 1], ["rh", "Humedad", 0, 100, 0.5, 50, "%", 1]]);
 const ms5607_widget = (part, index) => slider_widget(part, index, catalog_key(part) === "ms5607-spi" ? "SPI (modo 0 o 3), con CS. PROM con CRC-4; el firmware compensa D1 y D2." : "I2C, dirección " + (part.addr || "0x76") + " (0x77 con CSB a masa). PROM con CRC-4; el firmware compensa D1 y D2.",
 	[["value", "Temperatura", -40, 85, 0.1, 20, "°C", 1], ["pressure", "Presión", 300, 1200, 0.25, 1013.25, "mbar", 2]]);
-const ltc2959_widget = (part, index) => slider_widget(part, index, "I2C, dirección " + (part.addr || "0x63") + ", shunt " + (part.shunt_mohm || 50) + " mΩ. La carga acumulada avanza con la corriente.",
-	[["bus_v", "Tensión", 0, 60, 0.1, 12, "V", 1], ["current_ma", "Corriente", -2000, 2000, 1, 500, "mA", 0], ["temp", "Temperatura", -20, 80, 0.5, 25, "°C", 1]]);
+function ltc2959_widget(part, index) {
+	const w = slider_widget(part, index, "I2C, dirección " + (part.addr || "0x63") + ". La carga acumulada avanza con la corriente.",
+		[["bus_v", "Tensión", 0, 60, 0.1, 12, "V", 1], ["current_ma", "Corriente", -2000, 2000, 1, 500, "mA", 0], ["temp", "Temperatura", -20, 80, 0.5, 25, "°C", 1]]);
+	const boot = () => {
+		w.boot();
+		if (app.cpu) {
+			app.cpu.part_set(index, 3, part.shunt_mohm || 50);
+		}
+	};
+	boot();
+	return { boot };
+}
 const ms1s1_widget = (part, index) => slider_widget(part, index, "SPI de solo lectura (SCK, MISO, CS). Trama de 32 bits: estado, presión de 14 bits, temperatura de 11.",
 	[["psi", "Presión", 0, 100, 0.1, 50, "psi", 1], ["value", "Temperatura", -40, 125, 0.5, 25, "°C", 1]]);
 
@@ -1373,7 +1519,6 @@ function encoder_widget(part) {
 function ina226_widget(part, index) {
 	const volts = el("input", { type: "range", min: 0, max: 36, step: 0.05, value: part.bus_v === undefined ? 5 : part.bus_v });
 	const amps = el("input", { type: "range", min: -1000, max: 1000, step: 1, value: part.current_ma === undefined ? 100 : part.current_ma });
-	const shunt = el("input", { type: "number", min: 1, max: 1000, step: 1, value: part.shunt_mohm === undefined ? 100 : part.shunt_mohm, class: "emu-num" });
 	const v_out = el("b", {}, "");
 	const i_out = el("b", {}, "");
 	const s_out = el("b", {}, "");
@@ -1381,10 +1526,9 @@ function ina226_widget(part, index) {
 	const apply = () => {
 		const v = Number(volts.value);
 		const i = Number(amps.value);
-		const r = Math.max(1, Number(shunt.value) || 1);
+		const r = part.shunt_mohm || 100;
 		part.bus_v = v;
 		part.current_ma = i;
-		part.shunt_mohm = r;
 		v_out.textContent = v.toFixed(2) + " V";
 		i_out.textContent = i + " mA";
 		const mv = i * r / 1000;
@@ -1396,7 +1540,7 @@ function ina226_widget(part, index) {
 			app.cpu.part_set(index, 2, r);
 		}
 	};
-	for (const e of [volts, amps, shunt]) {
+	for (const e of [volts, amps]) {
 		e.addEventListener("input", () => {
 			apply();
 			save_config();
@@ -1405,7 +1549,6 @@ function ina226_widget(part, index) {
 	card({ ...part, info: part.info || "I2C, dirección " + (part.addr || "0x40") + ". El firmware escribe el registro de calibración." },
 		el("label", { class: "emu-label" }, "Tensión del bus ", v_out, volts),
 		el("label", { class: "emu-label" }, "Corriente ", i_out, amps),
-		el("label", { class: "emu-label" }, "Shunt (mΩ) ", shunt),
 		el("p", { class: "emu-read" }, "Tensión en el shunt: ", s_out),
 		warn);
 	apply();
@@ -1416,8 +1559,199 @@ function ina226_widget(part, index) {
 // it's out of the slot (by the part's name)
 const sd_store = new Map();
 
+// IndexedDB may be off: then nothing is kept and the result is undefined
+if (EMBED_Q.get("bridge") === "1" && HUB && ["1", "2", "3"].includes(EMBED_Q.get("spi"))) {
+	spi_bridge(Number(EMBED_Q.get("spi")) - 1);
+}
+
+if (EMBED_Q.get("bridge") === "1" && HUB && ["1", "2", "3"].includes(EMBED_Q.get("i2c"))) {
+	i2c_bridge(Number(EMBED_Q.get("i2c")) - 1);
+}
+
+const CHANNELS = [["uart-cross", "UART con despertar"], ["uart-null", "UART"], ["bt-serial", "Bluetooth serie"], ["spi-master-slave", "SPI"], ["i2c-master-slave", "I2C"], ["esp32c6-at", "ESP32-C6 (AT)"]];
+let pair = null;
+
+// opens a second board in its own window; this page runs the link between both
+function pair_open(preset, url, extra = {}) {
+	if (pair) {
+		pair.close();
+	}
+	const bus = preset === "spi-master-slave" ? "spi" : preset === "i2c-master-slave" ? "i2c" : "";
+	const number = String(bus && extra[bus] || 1);
+	url.searchParams.set("bridge", "1");
+	url.searchParams.set("inst", "b");
+	if (bus) {
+		url.searchParams.set(bus, number);
+	}
+	// a window, not a tab: a hidden tab is slowed down by the browser
+	const win = window.open(url.href, "emu-pair", "popup,width=1100,height=800");
+	if (!win) {
+		log("Permite las ventanas emergentes para abrir la segunda placa", "bad");
+		return;
+	}
+	// stands for "the hub" for this page's own board
+	const frame = el("iframe", { hidden: "" });
+	document.body.append(frame);
+	HUB = frame.contentWindow;
+	const handlers = [{}, {}];
+	const send = [
+		data => window.dispatchEvent(new MessageEvent("message", { data, origin: location.origin, source: frame.contentWindow })),
+		data => win.postMessage(data, location.origin),
+	];
+	const boards = send.map((to, i) => ({
+		on: (name, fn) => handlers[i][name] = fn,
+		uart_in: (uart, bytes) => to({ type: "emu-uart-in", uart, bytes }),
+		pin_in: (port, pin, level) => to({ type: "emu-pin-in", level }),
+		spi_in: bytes => to({ type: "emu-spi-in", bytes }),
+		spi_miso: bytes => to({ type: "emu-spi-miso", bytes }),
+	}));
+	let wire = null;
+	const receive = (i, d) => {
+		const h = handlers[i];
+		if (d.type === "emu-bridge-ready") {
+			h.ready && h.ready();
+		} else if (d.type === "emu-pin") {
+			h.pin && h.pin(!!d.level);
+		} else if (d.type === "emu-uart-out") {
+			h.uart && h.uart(d.bytes);
+		} else if (d.type === "emu-spi-out") {
+			h.spi && h.spi(d.bytes);
+		} else if (d.type === "emu-spi-miso") {
+			h.spi_miso && h.spi_miso(d.bytes);
+		} else if (bus === "i2c" && (d.type === "emu-i2c-req" || d.type === "emu-i2c-rep")) {
+			send[1 - i](d);
+		}
+	};
+	const from_other = e => {
+		if (e.source === win && e.origin === location.origin && e.data) {
+			receive(1, e.data);
+		}
+	};
+	window.addEventListener("message", from_other);
+	frame.contentWindow.addEventListener("message", e => e.data && receive(0, e.data));
+	let timer = 0;
+	const me = pair = {
+		close() {
+			clearInterval(timer);
+			window.removeEventListener("message", from_other);
+			if (wire) {
+				wire.dispose();
+			}
+			frame.remove();
+			pair = null;
+		},
+	};
+	const name = bus === "i2c" ? null : preset === "uart-null" || preset === "bt-serial" ? "uart-cross" : preset;
+	const options = { ...(preset === "uart-null" ? { wake: false } : preset === "bt-serial" ? { wake: false, latency: 30 } : {}), ...extra };
+	(name ? import(BASE + "emu-links/" + name + ".js") : Promise.resolve(null)).then(m => {
+		if (pair !== me) {
+			return;
+		}
+		wire = m && m.default({ a: boards[0], b: boards[1], options });
+		let last = performance.now();
+		timer = setInterval(() => {
+			const now = performance.now();
+			wire && wire.step(Math.min(now - last, document.hidden ? 1000 : 100));
+			last = now;
+		}, 10);
+		BRIDGE.on = true;
+		if (BRIDGE.last) {
+			bridge_boot(...BRIDGE.last);
+		}
+		if (bus === "spi") {
+			spi_bridge(number - 1);
+		} else if (bus === "i2c") {
+			i2c_bridge(number - 1);
+		}
+		log("Segunda placa enlazada: " + preset + ". Carga en ella su firmware.");
+	});
+}
+
+function pair_control() {
+	const bar = document.querySelector("#emu .emu-actions");
+	if (!bar || EMBED_Q.get("bridge") === "1") {
+		return;
+	}
+	const channel = el("select", { "aria-label": "Canal con la segunda placa" }, ...CHANNELS.map(([value, text]) => el("option", { value }, text)));
+	const open = el("button", { type: "button", class: "btn btn-outline" }, "Abrir 2ª placa");
+	open.addEventListener("click", () => pair_open(channel.value, new URL(location.href)));
+	bar.append(channel, open);
+	// the second emulator: ESP32 chips, installed by tools/build-esp32sim.sh
+	const esp = el("button", { type: "button", class: "btn btn-outline", hidden: "" }, "ESP32-C6");
+	const url = BASE + "../esp32sim/index.html";
+	esp.addEventListener("click", () => window.open(url, "esp32sim", "popup,width=1100,height=800"));
+	bar.append(esp);
+	fetch(url, { method: "HEAD" }).then(r => esp.hidden = !r.ok).catch(() => {});
+}
+
+function sd_db(mode, run) {
+	return new Promise(resolve => {
+		try {
+			const open = indexedDB.open("emu-sd", 1);
+			open.onupgradeneeded = () => open.result.createObjectStore("images");
+			open.onerror = () => resolve();
+			open.onsuccess = () => {
+				const tx = open.result.transaction("images", mode);
+				const req = run(tx.objectStore("images"));
+				tx.oncomplete = () => {
+					open.result.close();
+					resolve(req.result);
+				};
+				tx.onabort = () => resolve();
+			};
+		} catch (e) {
+			resolve();
+		}
+	});
+}
+
 function bytes_text(n) {
 	return n >= 1 << 20 ? (n / (1 << 20)).toFixed(n % (1 << 20) ? 1 : 0) + " MB" : (n / 1024).toFixed(0) + " KB";
+}
+
+// ---- ESP32 on the SDIO: a second emulator (esp32sim) with the ESP-Hosted firmware, loaded from BASE + "esp32/" ----
+let esp_files = null;
+let esp_console = null;
+
+async function esp_load(part) {
+	if (!esp_files) {
+		const get = async name => {
+			const r = await fetch(BASE + "esp32/" + name);
+			if (!r.ok) {
+				throw new Error("falta " + BASE + "esp32/" + name);
+			}
+			return new Uint8Array(await r.arrayBuffer());
+		};
+		const names = ["card.wasm", "rom.elf", "bootloader.bin", "ptable.bin", "app.bin", "otadata.bin", "card.json"];
+		const data = await Promise.all(names.map(get));
+		esp_files = {
+			wasm: await WebAssembly.compile(data[0]),
+			files: { rom: data[1], bootloader: data[2], ptable: data[3], app: data[4], otadata: data[5] },
+			stubs: JSON.parse(new TextDecoder().decode(data[6])).stubs,
+		};
+	}
+	const card = await window.Esp32Sdio.create(esp_files.wasm, esp_files.files);
+	card.config(part.ssid || "AETEL-Lab", part.password || "aetel-emulador", esp_files.stubs);
+	card.on_console(line => {
+		console.debug("ESP32 | " + line);
+		if (esp_console) {
+			esp_console(line);
+		}
+	});
+	if (!(part.pins && part.pins.EN)) {
+		card.reset(0);
+	}
+	return card;
+}
+
+function esp32_widget(part) {
+	const status = el("p", { class: "emu-read" }, "Punto de acceso virtual: " + (part.ssid || "AETEL-Lab"));
+	const last = el("p", { class: "emu-read" }, "");
+	card(part, status, last);
+	esp_console = line => {
+		last.textContent = line.replace(/\x1b\[[0-9;]*m/g, "").slice(0, 90);
+	};
+	return {};
 }
 
 function sdcard_widget(part, index) {
@@ -1442,7 +1776,19 @@ function sdcard_widget(part, index) {
 		const size = bytes_text(cpu.sd_len(slot));
 		status.textContent = (keep.out ? "Fuera de la ranura" : "En la ranura") + " · " + size + (keep.name ? " · " + keep.name : "") + (seen !== base ? " · modificada" : "");
 	};
-	card(part, el("div", { class: "emu-cfgbar" }, load, save, eject), status);
+	const restore = el("button", { type: "button", class: "btn btn-outline" }, "Restaurar imagen original");
+	restore.addEventListener("click", async () => {
+		pending = 0;
+		keep.image = keep.original;
+		if (cpu && slot >= 0) {
+			cpu.sd_load(slot, keep.image);
+			seen = base = cpu.sd_changes(slot);
+		}
+		await sd_db("readwrite", s => s.delete(keep.key));
+		show();
+	});
+	restore.hidden = !keep.original;
+	card(part, el("div", { class: "emu-cfgbar" }, load, save, eject, restore), status);
 	file.addEventListener("change", async () => {
 		const f = file.files[0];
 		file.value = "";
@@ -1508,6 +1854,9 @@ function sdcard_widget(part, index) {
 				// the firmware stopped writing: keep the card for the next boot
 				pending = 0;
 				keep.image = c.sd_image(slot);
+				if (keep.key) {
+					sd_db("readwrite", s => s.put(keep.image, keep.key));
+				}
 			}
 		},
 	};
@@ -1539,6 +1888,7 @@ const DYNAMIC = {
 	adxl346: adxl_widget,
 	encoder: encoder_widget,
 	sdcard: sdcard_widget,
+	esp32_sdio: esp32_widget,
 };
 
 // ---- serial macros ----
@@ -1853,7 +2203,7 @@ function console_part(part) {
 
 // what the "Guardar JSON" file holds: the wiring plus the page layout
 function export_text() {
-	return JSON.stringify({ mcu: app.board.mcu, parts: app.config.parts, layout: { w: app.ui.w, order: app.ui.order }, probes: app.ui.probes, macros: app.ui.macros, baud: app.ui.baud }, null, "\t");
+	return JSON.stringify({ mcu: app.board.mcu, parts: app.config.parts, services: app.config.services, layout: { w: app.ui.w, order: app.ui.order }, probes: app.ui.probes, macros: app.ui.macros, baud: app.ui.baud }, null, "\t");
 }
 
 function config_text(pretty) {
@@ -1865,7 +2215,7 @@ function save_config() {
 		return;
 	}
 	try {
-		localStorage.setItem(STORE_KEY, JSON.stringify({ preset: app.preset, parts: app.config.parts }));
+		localStorage.setItem(STORE_KEY, JSON.stringify({ preset: app.preset, parts: app.config.parts, services: app.config.services }));
 	} catch (e) {
 		// (storage may be off)
 	}
@@ -1952,7 +2302,7 @@ function datalist(id, options) {
 }
 
 function pin_options(entry, part, signal) {
-	if (entry.bus && signal !== "pin" && part.bus) {
+	if (entry.bus && signal !== "pin" && signal !== "EN" && part.bus) {
 		const valid = bus_options(entry.bus, part.bus, signal);
 		if (valid.length) {
 			return valid;
@@ -2087,6 +2437,14 @@ function render_config() {
 			el("div", { class: "emu-partname" }, el("strong", {}, part.id), " ", el("span", { class: "emu-muted" }, entry ? entry.label : part.type)),
 			el("div", { class: "emu-sum" }, summary(part)),
 			el("div", { class: "emu-rowbtns" }, edit, del));
+		if (part.type === "ina226" || part.type === "ltc2959") {
+			const shunt = el("input", { type: "number", min: 1, max: 1000, step: 1, value: part.shunt_mohm || (part.type === "ina226" ? 100 : 50), class: "emu-num" });
+			shunt.addEventListener("change", () => {
+				part.shunt_mohm = Math.max(1, Number(shunt.value) || 1);
+				changed();
+			});
+			row.append(el("label", { class: "emu-label" }, "Shunt de la PCB (mΩ) ", shunt));
+		}
 		for (const m of msgs) {
 			row.append(el("div", { class: "emu-rowwarn" }, "⚠ " + m));
 		}
@@ -2108,6 +2466,94 @@ function render_config() {
 		list.append(el("li", { class: "emu-muted" }, "No hay ningún módulo conectado."));
 	}
 	$("emu-preset").value = app.preset;
+	render_services();
+}
+
+// the board's web server: set up under RED, opened from the top bar once there is an IP
+const services_box = document.createElement("div");
+
+function render_services() {
+	const list = app.config.services || [];
+	const svc = list.find(s => s.type === "http");
+	const extra = ["mqtt", "ftp"].map(type => {
+		const box = el("input", { type: "checkbox" });
+		box.checked = list.some(s => s.type === type);
+		box.addEventListener("change", () => {
+			app.config.services = (app.config.services || []).filter(s => s.type !== type);
+			if (box.checked) {
+				app.config.services.push({ id: type, type });
+			}
+			save_config();
+		});
+		return el("label", { class: "net-check" }, box, " " + type.toUpperCase() + " en la barra");
+	});
+	const on = el("input", { type: "checkbox" });
+	const port = el("input", { type: "number", min: 1, max: 65535, value: svc ? svc.port : 80, class: "emu-num" });
+	const open = el("select", {}, el("option", { value: "panel" }, "Aquí, en el panel"), el("option", { value: "tab" }, "En otra pestaña"));
+	const scripts = el("input", { type: "checkbox" });
+	on.checked = !!svc;
+	open.value = svc && svc.open || "panel";
+	scripts.checked = !!(svc && svc.scripts);
+	const apply = () => {
+		app.config.services = (app.config.services || []).filter(s => s.type !== "http");
+		if (on.checked) {
+			app.config.services.push({ id: "web", type: "http", port: Number(port.value) || 80, open: open.value, scripts: scripts.checked });
+		}
+		save_config();
+		render_services();
+	};
+	for (const e of [on, port, open, scripts]) {
+		e.disabled = e !== on && !svc;
+		e.addEventListener("change", apply);
+	}
+	services_box.replaceChildren(
+		el("label", { class: "net-check" }, on, " Web HTTP en la barra"),
+		el("label", { class: "emu-label" }, "Puerto ", port),
+		el("label", { class: "emu-label" }, "Dónde abrir ", open),
+		el("label", { class: "net-check" }, scripts, " Permitir JavaScript"),
+		el("p", { class: "emu-muted" }, "Con JavaScript, la página corre con el origen de este sitio."),
+		...extra);
+}
+
+function service_button(svc) {
+	if (svc.type === "http") {
+		return web_button(svc);
+	}
+	const name = svc.type.toUpperCase();
+	const btn = el("button", { type: "button", class: "emu-tb-btn", title: name + " (en RED)", "aria-label": name }, el("span", { class: "emu-tb-label" }, name));
+	btn.addEventListener("click", () => app.net.show_service(svc.type));
+	return btn;
+}
+
+function web_button(svc) {
+	const title = "Web de la placa (puerto " + svc.port + ")";
+	const btn = el("button", { type: "button", class: "emu-tb-btn", title, "aria-label": title },
+		el("img", { src: BASE + "website-generic.svg", alt: "", width: 22, height: 22 }));
+	btn.addEventListener("click", () => {
+		const now = (app.config.services || []).find(s => s.type === "http") || svc;
+		app.net.open_http(now.port, now.open === "tab", !!now.scripts);
+	});
+	return btn;
+}
+
+function service_buttons() {
+	const bar = document.querySelector("#emu .emu-actions");
+	const box = el("span", {});
+	let shown = "";
+	if (!bar) {
+		return;
+	}
+	bar.append(box);
+	setInterval(() => {
+		const ip = app.net && app.net.board_ip();
+		const services = ip ? app.config.services || [] : [];
+		// only a new port or a new service redraws, so an open menu stays open
+		const key = services.map(s => s.type + s.port).join();
+		if (key !== shown) {
+			shown = key;
+			box.replaceChildren(...services.map(service_button));
+		}
+	}, 1000);
 }
 
 function show_warnings(warnings) {
@@ -2156,6 +2602,8 @@ function set_preset(id) {
 }
 
 function setup_config_card() {
+	pair_control();
+	service_buttons();
 	const presets = el("select", { id: "emu-preset" }, el("option", { value: "custom" }, "Personalizada"));
 	for (const p of app.board.presets || []) {
 		presets.append(el("option", { value: p.id }, p.name));
@@ -2222,6 +2670,7 @@ function setup_config_card() {
 				throw new Error("falta la lista \"parts\"");
 			}
 			app.config.parts = clone(parts);
+			app.config.services = clone(j.services || []);
 			if (!Array.isArray(j) && (j.layout || j.probes || j.macros || j.baud)) {
 				if (j.layout) {
 					app.ui.w = j.layout.w || {};
@@ -2264,6 +2713,24 @@ function setup_config_card() {
 
 function boot() {
 	const board = app.board;
+	// the ESP32 has to be there before the machine: every boot takes a fresh one
+	const esp_part = app.config.parts.find(p => p.type === "esp32_sdio");
+	const boot_id = app.boot_id = (app.boot_id || 0) + 1;
+	const esp = app.esp;
+	app.esp = null;
+	if (esp_part && !esp) {
+		set_state("Cargando el ESP32-C6", "");
+		esp_load(esp_part).then(c => {
+			if (app.boot_id === boot_id) {
+				app.esp = c;
+				boot();
+			}
+		}, e => {
+			log("No se pudo cargar el ESP32: " + e.message, "bad");
+			set_state("Error en la configuración", "bad");
+		});
+		return;
+	}
 	app.ready = false;
 	app.last = null;
 	app.wiring = new Map();
@@ -2283,12 +2750,16 @@ function boot() {
 		spi_flash: { buffer: new TextEncoder().encode(config_text(false)).buffer },
 		// the Ethernet of the board is on the bus (net0-*): net-ui.js connects it to a vnet switch
 		...(app.base && app.base.network === false ? {} : { net_device: {} }),
+		...(esp_part ? { cm_env: esp.env } : {}),
 		autostart: false,
 		disable_keyboard: true,
 		disable_mouse: true,
 		disable_speaker: true,
 	});
 	app.emulator = emulator;
+	if (esp_part) {
+		esp.attach(() => emulator.v86.cpu.wasm_memory);
+	}
 	emulator.add_listener("cortex-m-init-error", why => {
 		app.ready = false;
 		log("No se pudo crear la máquina: " + why, "bad");
@@ -2758,6 +3229,9 @@ async function apply_manifest(g, m) {
 	}
 	refresh_presets();
 	set_preset("repo");
+	app.config.services = clone(m.services || []);
+	save_config();
+	render_services();
 	apply_network(m.network);
 	// an SD card part may name a disk image of the repository ("image": "emu/sd/card.img"): it is inserted ready formatted
 	for (const part of m.parts || []) {
@@ -2766,7 +3240,10 @@ async function apply_manifest(g, m) {
 		}
 		try {
 			const buf = await EmuRepo.bytes({ ...g, path: part.image }, part.image, SD_IMAGE_MAX);
-			sd_store.set(part.id, { image: new Uint8Array(buf), out: false, name: part.image.split("/").pop() });
+			const original = new Uint8Array(buf);
+			const key = JSON.stringify([STORE_KEY, g, part.image, part.id]);
+			const saved = await sd_db("readonly", s => s.get(key));
+			sd_store.set(part.id, { image: saved || original, original, key, out: false, name: part.image.split("/").pop() });
 			log("Tarjeta " + part.id + ": imagen " + part.image + " del repositorio", "ok");
 		} catch (e) {
 			log("Tarjeta " + part.id + ": no se pudo cargar " + part.image + " (" + (e.message || e) + ")", "warn");
@@ -3021,6 +3498,17 @@ function github_setup() {
 			return el("div", { class: "emu-demo" }, el("h4", {}, d.name), el("p", { class: "emu-info" }, d.description),
 				d.tags.length ? el("p", { class: "emu-tags" }, ...d.tags.map(x => el("span", {}, x))) : el("span", {}), ...rows);
 		}));
+		for (const group of index.groups || []) {
+			const other = index.demos.find(d => d.id === group.members[1]).targets[app.base.mcu];
+			if (other) {
+				const all = el("button", { type: "button", class: "btn btn-outline" }, "Abrir 2ª placa (" + group.members[1] + ")");
+				all.addEventListener("click", () => {
+					const url = board_url(g, other, other.firmware[0] && other.firmware[0].path, app.base.id);
+					pair_open(group.link.preset, new URL(url, location.href), group.link.options);
+				});
+				demos_box.prepend(el("div", { class: "emu-demo" }, el("h4", {}, group.name), all));
+			}
+		}
 		demos_box.hidden = false;
 		say((index.name || "Repositorio") + ": " + index.demos.length + " demos; elige una.");
 	};
@@ -3193,7 +3681,7 @@ async function start_script() {
 // link, "usuario/demo_FWs") or in the copy of it that is published with the page (data-demo-local: the folder).
 // Neither: the demo firmware of the board itself. It is loaded once per board; after that the page keeps the visitor's own work.
 
-const DEMO_KEY = "emu-demo:" + BOARD_ID;
+const DEMO_KEY = "emu-demo:" + BOARD_ID + (new URLSearchParams(location.search).get("inst") ? ":" + new URLSearchParams(location.search).get("inst") : "");
 
 // the text of a configuration manifest with another firmware (one of those the index of the repository offers)
 function with_firmware(text, firmware) {
@@ -3388,6 +3876,7 @@ async function init_network() {
 			base: BASE,
 			stubs,
 			board_web: window.BoardWeb,
+			board_services: services_box,
 			get_bus: () => (app.emulator ? app.emulator.bus : null),
 			signaling_url: root.dataset.signaling || "",
 			log,
@@ -3428,6 +3917,7 @@ async function main() {
 	const first = board.presets[0];
 	if (saved) {
 		app.config.parts = saved.parts;
+		app.config.services = saved.services || [];
 		app.preset = saved.preset || "custom";
 	} else if (first) {
 		app.config.parts = clone(first.parts);

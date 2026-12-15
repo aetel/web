@@ -412,7 +412,19 @@ function index_check(j) {
 	if (!demos.length) {
 		return { index: null, errors };
 	}
-	return { index: { name: str(j.name, 80), description: str(j.description, 400), default: seen.has(j.default) ? j.default : demos[0].id, demos }, errors };
+	const groups = [];
+	for (const [i, gr] of (Array.isArray(j.groups) ? j.groups : []).slice(0, 16).entries()) {
+		const members = gr && Array.isArray(gr.members) ? gr.members.filter(id => demos.some(d => d.id === id)) : [];
+		const module = gr && gr.link && gr.link.module;
+		const own = typeof module === "string" && REL(module) && /\.m?js$/i.test(module);
+		const preset = own ? "custom" : gr && gr.link && gr.link.preset || "uart-cross";
+		if (!gr || members.length < 2 || members.length > 8 || members.length !== gr.members.length || !(own ? ["custom"] : ["uart-cross", "uart-null", "bt-serial", "spi-master-slave", "i2c-master-slave", "esp32c6-at"]).includes(preset)) {
+			err("groups[" + i + "]: hacen falta de 2 a 8 demos existentes en \"members\" y un enlace conocido");
+			continue;
+		}
+		groups.push({ id: str(gr.id, 40), name: str(gr.name, 80) || str(gr.id, 40), members, link: { preset, module: own ? module : undefined, options: { ...(gr.link && gr.link.options) } } });
+	}
+	return { index: { name: str(j.name, 80), description: str(j.description, 400), default: seen.has(j.default) ? j.default : demos[0].id, demos, groups }, errors };
 }
 
 // The demo for `mcu` to start with: the index's default if it has a configuration for that chip, else the first that

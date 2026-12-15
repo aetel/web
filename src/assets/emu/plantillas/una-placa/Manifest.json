@@ -1,0 +1,18 @@
+{
+	"format": "aetel-emu-index",
+	"version": 1,
+	"demos": [
+		{
+			"id": "placa",
+			"name": "placa",
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "emu/placa.emu.json",
+					"firmware": [
+						"firmware/placa.elf"
+					]
+				}
+			}
+		}
+	]
+}

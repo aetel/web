@@ -1,0 +1,8 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "Dúo SPI maestro/esclavo · A (maestro)",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/duo-spi-a-f429.axf",
+	"parts": []
+}

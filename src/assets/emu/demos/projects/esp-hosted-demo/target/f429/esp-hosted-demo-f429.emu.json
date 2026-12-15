@@ -1,0 +1,11 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "ESP-Hosted por SDIO (ESP32-C6)",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/esp-hosted-demo-f429.axf",
+	"parts": [
+		{ "id": "esp", "type": "esp32_sdio", "bus": "sdio1", "ssid": "AETEL-Lab", "password": "aetel-emulador",
+		  "pins": { "CK": "PC12", "CMD": "PD2", "D0": "PC8", "D1": "PC9", "D2": "PC10", "D3": "PC11", "EN": "PE0" } }
+	]
+}

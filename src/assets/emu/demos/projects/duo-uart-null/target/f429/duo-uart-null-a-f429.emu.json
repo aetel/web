@@ -1,0 +1,8 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "Dúo UART por ráfagas · A (emisor)",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/duo-uart-null-a-f429.axf",
+	"parts": []
+}

@@ -337,16 +337,18 @@ window.BoardWeb = {
 		if (!("serviceWorker" in navigator)) {
 			return Promise.reject(new Error("este navegador no admite service workers"));
 		}
-		base_prefix = new URL(base + "board", document.baseURI).pathname;
+		const scope = new URL(base + "board", document.baseURI).pathname;
+		const inst = (new URLSearchParams(location.search).get("inst") || "").replace(/[^a-z0-9-]/gi, "").replace(/^[^a-z]+/i, "");
+		base_prefix = scope + (inst ? "/" + inst : "");
 		registration = (async () => {
-			const reg = await navigator.serviceWorker.register(base + "board-sw.js", { scope: base_prefix + "/" });
+			const reg = await navigator.serviceWorker.register(base + "board-sw.js", { scope: scope + "/" });
 			navigator.serviceWorker.onmessage = e => {
 				if (e.data && e.data.type === "v86-guest-http") {
 					board_http(e.data).then(reply => e.ports[0].postMessage(reply));
 				}
 			};
 			window.addEventListener("message", ws_message);
-			claim = () => reg.active && reg.active.postMessage({ type: "v86-guest-web-owner", tab_scripts });
+			claim = () => reg.active && reg.active.postMessage({ type: "v86-guest-web-owner", inst, tab_scripts });
 			await active_worker(reg);
 			claim();
 			window.addEventListener("focus", claim);

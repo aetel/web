@@ -1,0 +1,201 @@
+{
+ "titulo": "Tema 3 · Lugar de las raíces (preguntas tipo)",
+ "numero": 8,
+ "preguntas": [
+  {
+   "id": "t3-eje-real",
+   "bloque": "1 · Condiciones y reglas",
+   "params": {
+    "a": [
+     1,
+     2
+    ],
+    "z": [
+     3,
+     4
+    ],
+    "c": [
+     6,
+     8
+    ]
+   },
+   "pregunta": "La cadena abierta es $CA(s)=K\\dfrac{s+@{z}}{s\\,(s+@{a})(s+@{c})}$ con $K>0$. ¿Cuál de estos tramos del eje real pertenece al LDR directo?",
+   "opciones": [
+    {
+     "t": "Entre $-@{a}$ y $0$",
+     "ok": "1"
+    },
+    {
+     "t": "Entre $-@{z}$ y $-@{a}$",
+     "ok": "0"
+    },
+    {
+     "t": "A la izquierda de $-@{c}$",
+     "ok": "0"
+    },
+    {
+     "t": "A la derecha del origen",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "Un punto del eje real está en el LDR directo si a su derecha hay un número **impar** de polos y ceros reales.\n\n- Entre $-@{a}$ y $0$: solo el polo en 0 (uno). **Sí.**\n- Entre $-@{z}$ y $-@{a}$: los polos en 0 y en $-@{a}$ (dos). No.\n- A la izquierda de $-@{c}$: 0, $-@{a}$, $-@{z}$ y $-@{c}$ (cuatro). No.\n- A la derecha del origen: ninguno. No.\n\n(El tramo entre $-@{c}$ y $-@{z}$, con tres singularidades, también pertenece al lugar, pero no estaba entre las opciones.)"
+  },
+  {
+   "id": "t3-centroide",
+   "bloque": "1 · Condiciones y reglas",
+   "tipo": "numerica",
+   "params": {
+    "p1": [
+     0,
+     1,
+     2
+    ],
+    "p2": [
+     3,
+     4,
+     5
+    ],
+    "p3": [
+     6,
+     8,
+     10
+    ],
+    "c1": [
+     0,
+     2,
+     3
+    ]
+   },
+   "pregunta": "$CA(s)=K\\dfrac{s+@{c1+1}}{(s+@{p1})(s+@{p2})(s+@{p3})}$. ¿En qué punto del eje real se cortan las asíntotas (centroide)?",
+   "respuesta": "=(-p1-p2-p3+c1+1)/2",
+   "tolerancia": 0.01,
+   "explicacion": "Con $n=3$ y $m=1$ hay 2 asíntotas. El centroide es $\\sigma_a=\\dfrac{\\sum p_i-\\sum c_j}{n-m}=\\dfrac{(-@{p1}-@{p2}-@{p3})-(-@{c1+1})}{2}=@{f((-p1-p2-p3+c1+1)/2,3)}$."
+  },
+  {
+   "id": "t3-grant",
+   "bloque": "1 · Condiciones y reglas",
+   "tipo": "numerica",
+   "params": {
+    "a": [
+     1,
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5,
+     6
+    ],
+    "c": [
+     8,
+     10,
+     12
+    ]
+   },
+   "pregunta": "$CA(s)=\\dfrac{K}{(s+@{a})(s+@{b})(s+@{c})}$. Para cierta ganancia dos polos de lazo cerrado son imaginarios puros, $\\pm j\\omega$. ¿Dónde está el tercero?",
+   "respuesta": "=-a-b-c",
+   "tolerancia": 0.01,
+   "explicacion": "Como $n-m=3\\ge2$, la regla de Grant dice que la suma de los polos de lazo cerrado es constante e igual a la de los polos de la cadena abierta: $-@{a+b+c}$. Los dos imaginarios suman 0, así que el tercero es $-@{a+b+c}$."
+  },
+  {
+   "id": "t3-kcrit",
+   "bloque": "2 · Estabilidad y ganancia crítica",
+   "tipo": "numerica",
+   "params": {
+    "a": [
+     2,
+     4,
+     6
+    ],
+    "b": [
+     5,
+     10,
+     15
+    ]
+   },
+   "pregunta": "$CA(s)=\\dfrac{K}{s(s+@{a})(s+@{b})}$ con realimentación unitaria. ¿Cuál es la ganancia crítica a partir de la cual el sistema es inestable?",
+   "respuesta": "=(a+b)*a*b",
+   "tolerancia": 0.01,
+   "explicacion": "La ecuación característica es $s^3+@{a+b}s^2+@{a*b}s+K=0$. Con Routh, la fila $s^1$ se anula cuando $(@{a+b})\\cdot{a*b}=K$, es decir, $K_{crit}=@{(a+b)*a*b}$. A esa ganancia oscila con $\\omega=\\sqrt{@{a*b}}=@{f(sqrt(a*b),3)}$ rad/s."
+  },
+  {
+   "id": "t3-estable-lc",
+   "bloque": "2 · Estabilidad y ganancia crítica",
+   "tipo": "numerica",
+   "params": {
+    "p": [
+     2,
+     3,
+     4
+    ],
+    "q": [
+     5,
+     8,
+     10
+    ]
+   },
+   "pregunta": "Un sistema con realimentación unitaria tiene $CA(s)=\\dfrac{K}{(s-@{p})(s+@{q})}$. ¿A partir de qué valor de $K$ es estable?",
+   "respuesta": "=p*q",
+   "tolerancia": 0.01,
+   "explicacion": "La ecuación característica es $s^2+(@{q}-@{p})s-@{p*q}+K=0$. Como $@{q}>@{p}$, el coeficiente de $s$ es positivo y basta con que el término independiente también lo sea: $K>@{p}\\cdot{q}=@{p*q}$."
+  },
+  {
+   "id": "t3-discreto-rango",
+   "bloque": "2 · Estabilidad y ganancia crítica",
+   "tipo": "numerica",
+   "params": {
+    "a": [
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "pregunta": "$CA(z)=\\dfrac{K}{z+@{f(a,1)}}$ con realimentación unitaria. ¿Cuál es el valor máximo de $K>0$ para el que el sistema es estable?",
+   "respuesta": "=1-a",
+   "tolerancia": 0.01,
+   "explicacion": "El único polo de lazo cerrado es $z=-@{f(a,1)}-K$. Es estable si $|z|<1$, es decir, $@{f(a,1)}+K<1$ y $K<@{f(1-a,2)}$."
+  },
+  {
+   "id": "t3-ts-recta",
+   "bloque": "3 · Interpretación",
+   "tipo": "numerica",
+   "params": {
+    "a": [
+     2,
+     4,
+     6,
+     10
+    ]
+   },
+   "pregunta": "$CA(s)=\\dfrac{K}{s(s+@{a})}$ con realimentación unitaria. Para ganancias grandes el sistema es subamortiguado. ¿Cuánto vale su tiempo de establecimiento en segundos, con $L(0{,}05)\\approx-\\pi$?",
+   "respuesta": "=2*pi/a",
+   "tolerancia": 0.01,
+   "explicacion": "La ecuación es $s^2+@{a}s+K=0$, con parte real $-@{a}/2=-@{f(a/2,2)}$ para $K>@{f(a*a/4,2)}$. Entonces $t_s=\\pi/@{f(a/2,2)}=@{f(2*pi/a,3)}$ s, **independiente de $K$**."
+  },
+  {
+   "id": "t3-K-por-punto",
+   "bloque": "3 · Interpretación",
+   "tipo": "numerica",
+   "params": {
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     4,
+     6
+    ],
+    "w": [
+     2,
+     3,
+     4
+    ]
+   },
+   "pregunta": "$CA(s)=\\dfrac{K}{(s+@{a})(s+@{b})}$. Un polo de lazo cerrado está en el punto $s=-@{f((a+b)/2,1)}+@{w}j$, que pertenece al LDR. ¿Qué ganancia $K$ lo coloca ahí?",
+   "respuesta": "=((b-a)/2)^2+w^2",
+   "tolerancia": 0.01,
+   "explicacion": "Por la condición modular, $K=|s_r+@{a}|\\cdot|s_r+@{b}|$. Con $s_r=-@{f((a+b)/2,1)}+@{w}j$ las dos distancias son iguales: $\\sqrt{@{f((b-a)/2,1)}^2+@{w}^2}$. Entonces $K=@{f(((b-a)/2)^2,2)}+@{w*w}=@{f(((b-a)/2)^2+w^2,2)}$."
+  }
+ ]
+}
