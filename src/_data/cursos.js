@@ -3,7 +3,7 @@ import { CURSOS_URL } from "../../config/urls.js";
 let cache = null;
 
 // Cursos con inscripción abierta, leídos de Dolibarr al construir la web.
-// Si falla, el calendario sigue funcionando (los eventos "Curso…" enlazan a /curso/).
+// Si falla, el calendario sigue funcionando (los eventos "Curso…" enlazan a /talleres/).
 export default async function () {
 	if (cache) {
 		return cache;

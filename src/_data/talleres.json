@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fusion360",
+    "nombre": "Autodesk Fusion 360",
+    "descripcion": "Taller de introducción al diseño CAD paramétrico y modelado 3D para proyectos e impresión 3D.",
+    "apuntes": [],
+    "descargas": [],
+    "videos": [
+      {
+        "titulo": "Curso Modelado 3D — Sesión 1 (22 nov 2021)",
+        "driveId": "1VqrbVTDtI3epjO6EBba195Sal7k-w3Xj",
+        "url": "https://drive.google.com/file/d/1VqrbVTDtI3epjO6EBba195Sal7k-w3Xj/view?usp=drive_link"
+      }
+    ]
+  }
+]

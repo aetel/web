@@ -2,7 +2,7 @@
 title: "Práctica 3: análisis de sistemas de control en régimen permanente"
 tipo: ejercicio
 tema: "Laboratorio · Práctica 3"
-orden: 170
+orden: 6170
 resumen: "Resolución completa: preliminar (valores teóricos de las tablas 1 a 4), desarrollo con Simulink (tablas 5 a 7 teórico frente a simulado), respuestas a las reflexiones y explicación de cada paso."
 keywords: [práctica 3, régimen permanente, error en régimen permanente, tipo de un sistema, constante de error, Kp, Kv, escalón, rampa, perturbación, superposición, ganancia estática, regulador integral, Simulink, tablas]
 ---

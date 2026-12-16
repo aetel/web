@@ -1,8 +1,8 @@
 ---
 title: "Ejercicio 4: doble lazo con entrada rampa"
 tipo: ejercicio
-tema: "Tema 2 · Ejercicios en grupo"
-orden: 140
+tema: "Prepárate! (exámenes y ejercicios) · Tema 2: ejercicios en grupo"
+orden: 7140
 resumen: "Un sistema con dos lazos y entrada rampa 2/s²: tipo, error del lazo externo y valores o pendientes de todas las señales en régimen permanente."
 keywords: [ejercicio 4, doble lazo, dos lazos, rampa, tipo, integrador, error e1, pendiente, régimen permanente, ganancia significativa, a1, a2, v1, v2]
 refs:

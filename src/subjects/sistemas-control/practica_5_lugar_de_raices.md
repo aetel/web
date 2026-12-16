@@ -3,7 +3,7 @@ title: "Práctica 5: lugar de las raíces (conceptos y guía de la prueba)"
 asignatura: sistemas-control
 tipo: ejercicio
 tema: "Laboratorio · Práctica 5"
-orden: 56
+orden: 6056
 resumen: "Qué es el lugar de las raíces y cómo se usa en la práctica 5: reglas de construcción, tₛ y tₚ en s y en z, las cuatro plantas con sus ganancias, los tipos de pregunta de la prueba y simuladores interactivos."
 keywords: [práctica 5, lugar de las raíces, LDR, rlocus, rlocfind, ganancia, tiempo de establecimiento, tiempo de pico, asíntotas, centroide, punto de ruptura, plano s, plano z, círculo unidad, discreto, ZOH, c2d, prueba, examen, Matlab]
 ---

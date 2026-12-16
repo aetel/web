@@ -1,8 +1,8 @@
 ---
 title: "Ejercicio 3: obtener la FdeT a partir de la respuesta al escalón"
 tipo: ejercicio
-tema: "Tema 2 · Ejercicios en grupo"
-orden: 130
+tema: "Prepárate! (exámenes y ejercicios) · Tema 2: ejercicios en grupo"
+orden: 7130
 resumen: "Con valor final, instante y valor del primer pico, se obtienen los polos σ ± jω y la ganancia K de un sistema canónico de segundo orden."
 keywords: [ejercicio 3, identificación, respuesta al escalón, sobreimpulso, tiempo de pico, valor final, polos complejos, canónico, σ, ω, K, FdeT, gráfica]
 refs:

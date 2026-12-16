@@ -1,0 +1,73 @@
+---
+layout: base.njk
+title: Talleres y formación
+permalink: /talleres/
+noindex: true
+css:
+  - /assets/css/subjects.css
+  - /assets/css/paginas/formulario.css
+  - /assets/css/paginas/curso.css
+js:
+  - src: /assets/js/subjects/buscar.js
+    module: true
+  - /assets/js/paginas/curso.js
+  - /assets/js/paginas/iframe-altura.js
+---
+<section class="hero">
+	<div class="container">
+		<h1>Talleres y formación</h1>
+		<p class="lede">Grabaciones, cursos prácticos y material de apoyo impartido por AETEL</p>
+	</div>
+</section>
+<section class="section section-curso" id="proximos">
+	<div class="container">
+		<h2>Próximos talleres</h2>
+		<p>Consulta la información y rellena el formulario para inscribirte. Puedes apuntarte solo a las sesiones que te interesen.</p>
+		<div class="aetel-form">
+			<iframe
+				id="aetel-curso-frame"
+				data-form-embed
+				title="Inscripción a talleres de AETEL"
+				loading="lazy"
+				scrolling="no"
+				frameborder="0">
+				Cargando…
+			</iframe>
+			<noscript>
+				<p>Activa JavaScript para ver el formulario, o abre
+				<a href="https://erp-app.aetel.org/custom/externalaccess/public/curso.php">la página del curso</a>.</p>
+			</noscript>
+		</div>
+		<p>Si tienes cualquier duda, escribe a la Junta Directiva en <a href="mailto:junta@aetel.org">junta@aetel.org</a>.</p>
+	</div>
+</section>
+<section class="section">
+	<div class="container">
+		<h2>Talleres anteriores</h2>
+		<div class="buscador" data-tipos='{{ tipos | dump | escape }}'>
+			<input id="buscar-q" type="search" placeholder="Buscar: Fusion 360, soldadura, Arduino, Linux…" aria-label="Buscar">
+			<select id="buscar-asig" aria-label="Taller"><option value="">Todos los talleres</option></select>
+			<select id="buscar-tipo" aria-label="Tipo"><option value="">Todo tipo</option></select>
+		</div>
+		<ul id="buscar-res" class="post-list" hidden></ul>
+		<div id="subjects-boxes">
+			<div class="grid subject-grid">
+			{% for t in talleres %}
+				<div class="card subject-card">
+					<h3><a href="/talleres/{{ t.id }}/">{{ t.nombre }}</a></h3>
+					<p>{{ t.descripcion }}</p>
+					<ul class="subject-chips">
+					{% if t.videos.length %}
+						<li class="tag">{{ t.videos.length }} · {{ "vídeo" if t.videos.length == 1 else "vídeos" }}</li>
+					{% endif %}
+					{% for tipoItem in collections.talleresRecursos | deAsignatura(t.id) | contarTipos(tipos) %}
+						<li class="tag">{{ tipoItem.n }} · {{ tipoItem.etiqueta }}</li>
+					{% endfor %}
+					</ul>	
+				</div>
+			{% endfor %}
+			</div>
+			<p class="notice" style="margin-top:1.5rem">¿Quieres proponer o impartir un taller? Escríbenos desde <a href="/contacto">Contacto</a>.</p>
+		</div>
+	</div>
+</section>

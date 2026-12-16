@@ -1,8 +1,8 @@
 ---
 title: "Ejercicio 7: identificación desde gráfica y análisis de error continuo y discreto"
 tipo: ejercicio
-tema: "Tema 2 · Ejercicios en grupo"
-orden: 170
+tema: "Prepárate! (exámenes y ejercicios) · Tema 2: ejercicios en grupo"
+orden: 7170
 resumen: "Identificar un sistema de segundo orden a partir de tₚ y Mₚ, y calcular el error en régimen permanente con ganancia paramétrica (continuo) y ante rampa (discreto, tipo 1)."
 keywords: [ejercicio 7, identificación, tiempo de pico, sobreimpulso, segundo orden, error de posición, error de velocidad, tipo 0, tipo 1, discreto, estabilidad]
 refs:

@@ -2,7 +2,7 @@
 title: "Test de la Practica 4"
 tipo: test
 tema: "Laboratorio · Práctica 4"
-orden: 50
+orden: 6050
 resumen: "Test para preparar la practica 4 de Sistemas de control"
 keywords: [test, preguntas, repaso, autoevaluación]
 ---

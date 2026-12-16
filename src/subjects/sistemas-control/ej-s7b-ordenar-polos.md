@@ -1,8 +1,8 @@
 ---
 title: "Ordenar sistemas por ωd y tₛ (S7b ej. 5 y 6)"
 tipo: ejercicio
-tema: Tema 2
-orden: 70
+tema: "Tema 2"
+orden: 2070
 resumen: "Ordena pares de sistemas subamortiguados, continuos y discretos, sin simular."
 keywords: [ordenar, frecuencia de oscilación, tiempo de establecimiento, módulo, fase, parte real, parte imaginaria]
 refs:

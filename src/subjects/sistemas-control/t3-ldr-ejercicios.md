@@ -2,7 +2,7 @@
 title: "Ejercicios resueltos del lugar de las raíces"
 tipo: ejercicio
 tema: "Tema 3 · Lugar de las raíces"
-orden: 193
+orden: 3193
 resumen: "Estabilidad con y sin realimentación, lectura de un LDR (verdadero o falso), validez de trazados, rango de ganancias en discreto y construcción e interpretación completa de un sistema continuo y otro discreto."
 keywords: [lugar de las raíces, estabilidad, ganancia crítica, Routh, asíntotas, punto de ruptura, verdadero o falso, discreto, intervalo de establecimiento, ejercicios]
 ---

@@ -2,7 +2,7 @@
 title: "Práctica 3: del tipo del sistema al error (estudio asistido)"
 tipo: ejercicio
 tema: "Laboratorio · Práctica 3"
-orden: 171
+orden: 6171
 resumen: "Guía paso a paso de la práctica 3: qué es el error en régimen permanente, de dónde salen las fórmulas, qué es el tipo de un sistema y cómo se aplican con escalón, rampa y perturbación. Con simuladores."
 keywords: [práctica 3, régimen permanente, error en régimen permanente, tipo de un sistema, constante de error, Kp, Kv, escalón, rampa, perturbación, superposición, ganancia estática, regulador integral, Simulink]
 ---

@@ -2,7 +2,7 @@
 title: "Hoja de fórmulas del tema 4"
 tipo: apunte
 tema: "Tema 4 · Diseño de controladores"
-orden: 221
+orden: 4221
 resumen: "Todas las fórmulas del diseño directo y del PID en una sola página, con una nota de cuándo se usa cada una y los errores que más se repiten."
 keywords: [fórmulas, resumen, Truxal, PID, q0, q1, q2, condición angular, condición del módulo, tabla, examen]
 ---

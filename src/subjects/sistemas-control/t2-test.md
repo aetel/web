@@ -1,8 +1,8 @@
 ---
 title: "Test del Tema 2"
 tipo: test
-tema: Tema 2
-orden: 50
+tema: "Tema 2"
+orden: 2050
 resumen: "Ocho preguntas rápidas con explicación sobre tipo, polos dominantes y respuesta transitoria."
 keywords: [test, preguntas, repaso, autoevaluación]
 ---

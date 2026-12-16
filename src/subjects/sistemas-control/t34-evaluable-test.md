@@ -1,8 +1,8 @@
 ---
 title: "Test tipo evaluable de los temas 3 y 4"
 tipo: test
-tema: "Tema 3 y 4 · Evaluable"
-orden: 231
+tema: "Prepárate! (exámenes y ejercicios) · Evaluable temas 3 y 4"
+orden: 7401
 resumen: "Ocho preguntas con el estilo del evaluable: doble integrador con regulador P, D y PD, y los pasos numéricos del diseño de Truxal (redondeo de kₚ, módulo del polo, K_M, posición del polo del regulador)."
 keywords: [test, evaluable, doble integrador, regulador derivativo, PD, Truxal, kp, sobreimpulso, error nulo]
 ---

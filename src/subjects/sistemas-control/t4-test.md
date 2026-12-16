@@ -2,7 +2,7 @@
 title: "Test del tema 4: diseño directo y PID"
 tipo: test
 tema: "Tema 4 · Diseño de controladores"
-orden: 220
+orden: 4220
 resumen: "Trece preguntas con datos que cambian en cada intento: modelo canónico, retardos, regulador de Truxal, coeficientes q del PID, cero del PI y del PD, sintonía por condición angular y windup."
 keywords: [test, tema 4, Truxal, PID, q0, condición angular, PI, PD, windup, causalidad]
 ---

@@ -2,7 +2,7 @@
 title: "Práctica 4: guía de la prueba (conceptos, pistas y trampas)"
 tipo: ejercicio
 tema: "Laboratorio · Práctica 4"
-orden: 55
+orden: 6055
 resumen: "Los tipos de pregunta de la prueba de la práctica 4, explicados por lo que comprueban cada uno: método, pistas, trampas y simuladores. El test para practicar está en una página aparte."
 keywords: [lugar de las raíces, ganancia significativa, polos de la planta, tabla discreta, cero, K_BG, dominancia en z, criterios de dominancia, polo doble, lazo cerrado, práctica 4, prueba, examen, tiempo de pico, polos reales, feedback, zpk, tf, planta inestable, rango de ganancias, polo dominante, simplificar orden, discreto, test dinámico]
 ---

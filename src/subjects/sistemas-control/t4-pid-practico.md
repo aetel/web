@@ -2,7 +2,7 @@
 title: "PID en la práctica: programarlo, saturación y windup"
 tipo: apunte
 tema: "Tema 4 · Regulación PID"
-orden: 213
+orden: 4213
 resumen: "Cómo se programa el regulador discreto en el microcontrolador, qué pasa cuando el actuador se satura (windup) y tres formas de evitarlo, con una herramienta que compara las estrategias."
 keywords: [PID, implementación, microcontrolador, ecuación en diferencias, saturación, windup, antiwindup, integración condicional, DAC, periodo de muestreo]
 ---

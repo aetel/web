@@ -1,8 +1,8 @@
 ---
 title: "Polos Quest: el juego del Tema 2"
 tipo: herramienta
-tema: Tema 2
-orden: 300
+tema: "General"
+orden: 10
 resumen: "Repaso gamificado: coloca polos en los planos s y z, gana XP en el duelo s ↔ z, pilota 6 misiones de vuelo con lazo cerrado (continuo y discreto), sube de rango y desbloquea logros."
 keywords: [juego, gamificación, repaso, polos, plano s, plano z, ts, Mp, tp, ks, kp, aliasing, lazo cerrado, PI, regulador, vuelo, misiones, XP, rangos, logros]
 ---

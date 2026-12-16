@@ -25,15 +25,22 @@ export const BANK = {
 	R_INT: 0.06, // ohm, resistencia interna equivalente del banco a este SOC
 };
 
+// Umbral de pendiente de Steve, en las mismas unidades (mV/s, escala "por
+// vaso") que STEVE_RATE_TRIP_MVPS del widget /subjects/CTF/ups-ctf-lazo.md.
+// No se escala por BANK.CELLS porque es una tasa, no un nivel: firmware y
+// lado JS hablan de la misma magnitud sin conversion.
+export const STEVE_RATE_TRIP_MVPS = 150;
+
 // Punto de operacion en regimen permanente para un duty dado, resolviendo
 // la caida resistiva de la rama (Rds x2 + DCR + shunt + cable + banco) de
-// forma autoconsistente con el bus de entrada.
-function operatingPoint(duty) {
+// forma autoconsistente con el bus de entrada. vTarget es la tension total
+// de banco (48V) que el lazo intenta sostener: por defecto la de fabrica,
+// pero el firmware "flasheado" puede pedir otra.
+function operatingPoint(duty, vTarget = BANK.FLOAT_V) {
 	const Rtot = 2 * PARTS.RDS + PARTS.DCR + PARTS.RSH + PARTS.RCABLE + BANK.R_INT;
-	const vb = BANK.FLOAT_V;
+	const vb = vTarget;
 	const iBat = Math.max(0, (duty * PARTS.VBUS - vb) / (duty * 0.004 + Rtot));
 	const vOut = vb + iBat * (PARTS.RSH + PARTS.RCABLE + BANK.R_INT);
-	const T = 1 / PARTS.FSW;
 	const dI = (PARTS.VBUS - vOut) * duty / (PARTS.L * PARTS.FSW);
 	return { duty, iBat, vOut, vBat: vb, iL0: Math.max(0.05, iBat - dI / 2), ripple: dI };
 }
@@ -41,13 +48,13 @@ function operatingPoint(duty) {
 // Duty de fabrica (firmware original, firmado) para ~8A de carga: el mismo
 // orden de magnitud que el fondo de escala de 10.6A del sensor de corriente
 // de entrada/salida (R39/R40 = 6.2k, ganancia 62).
-export function dutyForCurrent(iTarget) {
+export function dutyForCurrent(iTarget, vTarget = BANK.FLOAT_V) {
 	const Rtot = 2 * PARTS.RDS + PARTS.DCR + PARTS.RSH + PARTS.RCABLE + BANK.R_INT;
 	// Resuelve duty * VBUS - vOut(duty) = iTarget * Rtot, con vOut ~ vb + iTarget * Rsal
 	let lo = 0.3, hi = 0.97;
 	for (let i = 0; i < 60; i++) {
 		const mid = (lo + hi) / 2;
-		const op = operatingPoint(mid);
+		const op = operatingPoint(mid, vTarget);
 		if (op.iBat < iTarget) lo = mid; else hi = mid;
 	}
 	return (lo + hi) / 2;
@@ -55,12 +62,33 @@ export function dutyForCurrent(iTarget) {
 
 export const DUTY_NOMINAL = dutyForCurrent(8.0);
 
-// delta: fraccion de ajuste sobre el duty nominal (firmware "flasheado").
+// delta: fraccion de ajuste sobre el duty nominal (slider de "ajuste fino").
 // Representa el cambio en el perfil de control: a mas delta, mas tiempo de
 // conduccion -> el inductor "carga" mas tiempo cada ciclo -> Vout sube.
+// Mantiene la tension objetivo de fabrica (BANK.FLOAT_V): es el control
+// original del slider, no toca el firmware firmado real.
 export function pointFor(delta) {
 	const duty = Math.min(0.94, Math.max(0.35, DUTY_NOMINAL * (1 + delta)));
 	return operatingPoint(duty);
+}
+
+// pointForFirmware: punto de operacion resultante de un firmware OTA real
+// (firmado), con sus propios floatVoltageMv/chargeRampMvps -- mismos nombres
+// que app/charge_profile.h y el widget didactico. floatVoltageMv esta en la
+// escala "por vaso de 12V" del firmware (igual que FLOAT_VOLTAGE_MV=13700 de
+// fabrica); aqui se multiplica por BANK.CELLS para obtener la tension total
+// de banco de 48V que ve el modelo SPICE.
+export function pointForFirmware(floatVoltageMv, chargeRampMvps) {
+	const vTarget = (floatVoltageMv / 1000) * BANK.CELLS;
+	const duty = dutyForCurrent(8.0, vTarget);
+	const op = operatingPoint(duty, vTarget);
+	return { ...op, floatVoltageMv, chargeRampMvps, vTarget };
+}
+
+// Condicion de "reto resuelto": el firmware firmado lleva el banco a un
+// punto que el propio cargador legitimo nunca alcanzaria por su cuenta.
+export function isOverGassing({ vTarget, chargeRampMvps }) {
+	return vTarget >= BANK.HARD_TRIP_V || chargeRampMvps >= STEVE_RATE_TRIP_MVPS;
 }
 
 export function netlist({ duty, vBat, iBat, iL0, vOut, tStop, tStep }) {

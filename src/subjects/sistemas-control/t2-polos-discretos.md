@@ -1,8 +1,8 @@
 ---
 title: "Polos discretos: módulo y fase"
 tipo: herramienta
-tema: Tema 2
-orden: 30
+tema: "Tema 2"
+orden: 2030
 resumen: "En el plano z el módulo del polo fija el tiempo de establecimiento y la fase fija el periodo de oscilación."
 keywords: [plano z, discreto, módulo, fase, círculo unidad, muestras, ks, kp, periodo de muestreo, estabilidad]
 refs:

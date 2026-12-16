@@ -3,7 +3,7 @@ title: "Práctica 5: test de la prueba (preguntas tipo)"
 asignatura: sistemas-control
 tipo: test
 tema: "Laboratorio · Práctica 5"
-orden: 57
+orden: 6057
 resumen: "18 preguntas tipo de la prueba de la práctica 5 (lugar de las raíces), con datos aleatorios en cada intento, figuras generadas por código y explicación calculada con tus mismos números."
 keywords: [práctica 5, prueba, test, preguntas tipo, test dinámico, lugar de las raíces, LDR, tiempo de establecimiento, tiempo de pico, ganancia, rlocus, discreto]
 ---

@@ -1,8 +1,8 @@
 ---
 title: "Control de posición de una masa con perturbación (S7b ej. 7)"
 tipo: ejercicio
-tema: Tema 2
-orden: 80
+tema: "Tema 2"
+orden: 2080
 resumen: "Regulador proporcional, entrada escalón y perturbación escalón en t = 10: caracteriza la respuesta."
 keywords: [perturbación, regulador proporcional, subamortiguado, masa, desplazamiento, Mp, ts, canónico]
 refs:

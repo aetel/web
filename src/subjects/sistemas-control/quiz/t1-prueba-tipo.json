@@ -1,0 +1,230 @@
+{
+ "titulo": "Tema 1 · Fundamentos de los sistemas de control (preguntas tipo)",
+ "numero": 9,
+ "preguntas": [
+  {
+   "id": "t1-m-continuo",
+   "bloque": "1 · Lazo abierto, lazo cerrado y FdeT",
+   "tipo": "numerica",
+   "params": {
+    "K": [
+     2,
+     5,
+     9
+    ],
+    "g": [
+     1,
+     2,
+     4
+    ]
+   },
+   "pregunta": "Un lazo cerrado tiene un regulador proporcional $F=@{K}$, una planta con ganancia estática {g} (sin dinámica) y realimentación unitaria. ¿Cuánto vale la ganancia de lazo cerrado $M=\\dfrac{FG}{1+FG}$?",
+   "respuesta": "=K*g/(1+K*g)",
+   "tolerancia": 0.01,
+   "explicacion": "$M=\\dfrac{FG}{1+FGH}=\\dfrac{@{K}\\cdot{g}}{1+@{K}\\cdot{g}}=@{f(K*g/(1+K*g),4)}$."
+  },
+  {
+   "id": "t1-perturbacion",
+   "bloque": "1 · Lazo abierto, lazo cerrado y FdeT",
+   "tipo": "numerica",
+   "params": {
+    "K": [
+     3,
+     4,
+     9,
+     19
+    ]
+   },
+   "pregunta": "Una planta $G=\\dfrac{1}{s+1}$ con realimentación unitaria y regulador $F=@{K}$ recibe una perturbación constante de 1 que entra por la salida. ¿Qué parte llega a la salida en régimen permanente?",
+   "respuesta": "=1/(1+K)",
+   "tolerancia": 0.01,
+   "explicacion": "Para una perturbación que suma a la salida, $M_p=\\dfrac{1}{1+FGH}$. En régimen permanente $G(0)=1$, luego $M_p(0)=\\dfrac{1}{1+@{K}}=@{f(1/(1+K),4)}$. En lazo abierto llegaría el 100 %."
+  },
+  {
+   "id": "t1-lazo-abierto",
+   "bloque": "1 · Lazo abierto, lazo cerrado y FdeT",
+   "params": {
+    "x": [
+     0
+    ]
+   },
+   "pregunta": "¿Qué ocurre con una perturbación constante que actúa sobre una planta controlada en **lazo abierto**?",
+   "opciones": [
+    {
+     "t": "Llega íntegra a la salida: la acción de control no depende de la salida y no puede corregirla",
+     "ok": "1"
+    },
+    {
+     "t": "Se anula siempre, porque el regulador la compensa",
+     "ok": "0"
+    },
+    {
+     "t": "Solo afecta al régimen transitorio",
+     "ok": "0"
+    },
+    {
+     "t": "Hace inestable el sistema",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "En lazo abierto la salida no se mide, así que la acción es independiente de la perturbación. La perturbación se suma a la salida (o atraviesa la planta) sin ninguna corrección. Es la ventaja del lazo cerrado."
+  },
+  {
+   "id": "t1-motor-tau",
+   "bloque": "2 · Modelado",
+   "tipo": "numerica",
+   "params": {
+    "J": [
+     0.001,
+     0.002,
+     0.004
+    ],
+    "R": [
+     1,
+     2
+    ],
+    "K1": [
+     0.1,
+     0.2
+    ],
+    "K2": [
+     0.1,
+     0.2
+    ]
+   },
+   "pregunta": "Un motor de CC tiene $J=@{J}$ kg·m², $R=@{R}\\,\\Omega$, $K_1=@{K1}$ y $K_2=@{K2}$. ¿Cuánto vale la constante de tiempo mecánica $\\tau_m$ (en segundos) de $G_v(s)=\\dfrac{K_m}{\\tau_ms+1}$?",
+   "respuesta": "=J*R/(K1*K2)",
+   "tolerancia": 0.01,
+   "explicacion": "$\\tau_m=\\dfrac{J\\,R}{K_1K_2}=\\dfrac{@{J}\\cdot{R}}{@{K1}\\cdot{K2}}=@{f(J*R/(K1*K2),4)}$ s. La ganancia es $K_m=1/K_2=@{f(1/K2,2)}$ (rad/s)/V."
+  },
+  {
+   "id": "t1-identificar",
+   "bloque": "2 · Modelado",
+   "tipo": "numerica",
+   "params": {
+    "A": [
+     1,
+     1.5,
+     2,
+     3
+    ],
+    "Y": [
+     3,
+     4.5,
+     6,
+     9
+    ],
+    "t": [
+     0.2,
+     0.3,
+     0.5
+    ]
+   },
+   "restricciones": [
+    "Y/A>1"
+   ],
+   "pregunta": "Ante un escalón de {A} V, la velocidad de un motor se estabiliza en {Y} rad/s y alcanza el 63,2 % de ese valor a los {t} s. ¿Cuánto vale la ganancia estática $K_m$ en (rad/s)/V?",
+   "respuesta": "=Y/A",
+   "tolerancia": 0.01,
+   "explicacion": "$K_m=\\dfrac{c(\\infty)}{r}=\\dfrac{@{Y}}{@{A}}=@{f(Y/A,3)}$ (rad/s)/V. La constante de tiempo es el instante del 63,2 %: $\\tau=@{t}$ s. El modelo es $\\dfrac{@{f(Y/A,3)}}{@{t}s+1}$."
+  },
+  {
+   "id": "t1-orden",
+   "bloque": "2 · Modelado",
+   "tipo": "numerica",
+   "params": {
+    "n": [
+     2,
+     3,
+     4
+    ],
+    "m": [
+     0,
+     1
+    ]
+   },
+   "restricciones": [
+    "n>m"
+   ],
+   "pregunta": "Una FdeT discreta tiene un numerador de grado {m} y un denominador de grado {n}. ¿Cuántas muestras de retardo entrada-salida tiene?",
+   "respuesta": "=n-m",
+   "tolerancia": 0,
+   "explicacion": "El retardo entrada-salida de un sistema discreto es $n-m=@{n}-@{m}=@{n-m}$ muestras. El orden del sistema es {n}."
+  },
+  {
+   "id": "t1-eqd-a",
+   "bloque": "3 · Equivalente discreto",
+   "tipo": "numerica",
+   "params": {
+    "tau": [
+     0.1,
+     0.25,
+     0.5,
+     1
+    ],
+    "T": [
+     0.02,
+     0.05,
+     0.1
+    ]
+   },
+   "pregunta": "La planta $G(s)=\\dfrac{K}{@{tau}s+1}$ se discretiza con bloqueador de orden cero y $T=@{T}$ s. ¿Dónde está el polo $a$ de $B_0G(z)=\\dfrac{b}{z-a}$?",
+   "respuesta": "=exp(-T/tau)",
+   "tolerancia": 0.01,
+   "explicacion": "El polo continuo $s=-1/\\tau=-@{f(1/tau,2)}$ pasa a $z=e^{sT}$: $a=e^{-T/\\tau}=e^{-@{T}/@{tau}}=@{f(exp(-T/tau),4)}$."
+  },
+  {
+   "id": "t1-eqd-b",
+   "bloque": "3 · Equivalente discreto",
+   "tipo": "numerica",
+   "params": {
+    "K": [
+     2,
+     3,
+     5
+    ],
+    "tau": [
+     0.2,
+     0.5
+    ],
+    "T": [
+     0.05,
+     0.1
+    ]
+   },
+   "pregunta": "$G(s)=\\dfrac{@{K}}{@{tau}s+1}$ con ZOH y $T=@{T}$ s. ¿Cuánto vale el numerador $b$ de $B_0G(z)=\\dfrac{b}{z-a}$?",
+   "respuesta": "=K*(1-exp(-T/tau))",
+   "tolerancia": 0.01,
+   "explicacion": "$a=e^{-T/\\tau}=@{f(exp(-T/tau),4)}$ y $b=K(1-a)=@{K}\\cdot{f(1-exp(-T/tau),4)}=@{f(K*(1-exp(-T/tau)),4)}$. Así se conserva la ganancia estática: $B_0G(1)=b/(1-a)=@{K}$."
+  },
+  {
+   "id": "t1-eqd-neg",
+   "bloque": "3 · Equivalente discreto",
+   "params": {
+    "x": [
+     0
+    ]
+   },
+   "pregunta": "Un equivalente discreto con ZOH de una planta continua estable tiene un polo real en $z=-0{,}4$. ¿Es posible?",
+   "opciones": [
+    {
+     "t": "No: el EQD con ZOH de una planta estable nunca tiene polos reales negativos (los polos reales pasan a $z=e^{pT}>0$)",
+     "ok": "1"
+    },
+    {
+     "t": "Sí, si $T$ es grande",
+     "ok": "0"
+    },
+    {
+     "t": "Sí, si la planta tiene un integrador",
+     "ok": "0"
+    },
+    {
+     "t": "Sí, siempre que $|z|<1$",
+     "ok": "0"
+    }
+   ],
+   "explicacion": "Un polo real $s=p<0$ se transforma en $z=e^{pT}$, que siempre es **positivo** y menor que 1. Un polo en $z=-0{,}4$ no puede provenir de un sistema continuo con ZOH. (Un polo negativo sí aparece al cerrar un lazo discreto o en un regulador.)"
+  }
+ ]
+}

@@ -133,7 +133,7 @@ function mapear(ev, s, e, mapa) {
 		cursoNombre: enlazado ? enlazado.nombre : "",
 		sesionNum: enlazado ? enlazado.sesionNum : 0,
 		horas: enlazado ? enlazado.horas : 0,
-		inscUrl: ref ? "/curso/?curso=" + ref + (sesion ? "&sesion=" + sesion : "") : ""
+		inscUrl: ref ? "/talleres/?curso=" + ref + (sesion ? "&sesion=" + sesion : "") + "#proximos" : ""
 	};
 }
 

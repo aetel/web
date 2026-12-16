@@ -2,7 +2,7 @@
 title: "Acciones de control P, I y D: efecto, forma continua y discreta"
 tipo: apunte
 tema: "Tema 4 · Regulación PID"
-orden: 210
+orden: 4210
 resumen: "Qué hace cada acción (proporcional, integral, derivativa) y cada combinación (PI, PD, PID) sobre la respuesta, qué polos y ceros añade al lazo, y cómo se discretiza el PID para obtener los coeficientes q0, q1, q2 de la ecuación en diferencias."
 keywords: [PID, P, I, D, PI, PD, acción proporcional, acción integral, acción derivativa, Kp, Ti, Td, Tustin, ecuación en diferencias, q0, q1, q2, regulador discreto]
 ---
@@ -47,7 +47,7 @@ Con los botones prueba cada estructura sobre las plantas. Algunas cosas que mere
 - **Planta de orden 1, solo P:** al subir `$K_p$` el error baja pero nunca llega a cero (compara con la fórmula `$1/(1+K_0)$`, con `$K_0=2K_p$`).
 - **Solo P sobre la planta de orden 3:** al subir `$K_p$` aparecen oscilaciones y luego inestabilidad. Añade D y mira cómo se amortigua.
 - **PI:** el error en RP desaparece. Baja `$T_i$` y observa cómo aumenta la oscilación.
-- **Planta con integrador:** ya tiene tipo 1, así que **la P basta** para error nulo ante escalón. Marca la perturbación: con solo P el error ante una perturbación constante no se anula (`$e=`$ perturbación/$`K_p$), y con I sí.
+- **Planta con integrador:** ya tiene tipo 1, así que **la P basta** para error nulo ante escalón. Marca la perturbación: con solo P el error ante una perturbación constante no se anula (`$e=d/K_p$`, con `$d$` la perturbación), y con I sí.
 - En la gráfica inferior (acción de control) fíjate en el salto inicial que provoca la D: es lo que la hace sensible al ruido.
 
 ## 3. Discretización

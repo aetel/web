@@ -233,6 +233,39 @@ js:
 					ciclo de trabajo dentro de ese segundo.
 				</p>
 			</section>
+
+			<section class="bp-panel" style="margin-top:1.1rem;">
+				<h2>OTA · firmware firmado <span class="bp-tag">ECDSA P-256 · Web Crypto</span></h2>
+
+				<p class="bp-schem-note">
+					El UPS solo instala una imagen si la firma verifica contra la clave pública de fábrica.
+					Si tienes una copia de la clave privada de firma (no debería estar circulando, pero a veces
+					alguien se la deja en un sitio que no tocaba), puedes firmar un perfil propio aquí mismo y
+					subirlo. Si no, puedes subir directamente un fichero de firmware ya firmado.
+				</p>
+
+				<div class="bp-ctrl-row">
+					<label>FLOAT_VOLTAGE_MV (objetivo de banco, por vaso 12&nbsp;V)</label>
+					<input type="number" id="bp-ota-float" class="bp-ota-input" value="13700" step="50" min="12000" max="20000">
+				</div>
+				<div class="bp-ctrl-row">
+					<label>CHARGE_RAMP_MVPS (rampa)</label>
+					<input type="number" id="bp-ota-ramp" class="bp-ota-input" value="40" step="5" min="5" max="500">
+				</div>
+				<div class="bp-ctrl-row">
+					<label>Clave privada de firma (JWK, si la tienes)</label>
+					<textarea id="bp-ota-key" class="bp-ota-key" rows="4" placeholder="{ &quot;kty&quot;: &quot;EC&quot;, &quot;crv&quot;: &quot;P-256&quot;, ... }"></textarea>
+				</div>
+				<button class="bp-flash-btn" id="bp-ota-sign" type="button">firmar y subir perfil al UPS</button>
+
+				<p class="bp-schem-note" style="margin-top:0.9rem;">
+					…o, si ya tienes un <code>.json</code> firmado (por ejemplo generado con
+					<code>tools/sign_image.py</code> o por otra sesión):
+				</p>
+				<input type="file" id="bp-ota-file" class="bp-ota-file" accept="application/json,.json">
+
+				<p class="bp-ota-status" id="bp-ota-status">Sin firmware aplicado todavía.</p>
+			</section>
 		</div>
 
 	</div>

@@ -2,7 +2,7 @@
 title: "Ejercicios resueltos de sintonía y coeficientes del PID"
 tipo: ejercicio
 tema: "Tema 4 · Regulación PID"
-orden: 212
+orden: 4212
 resumen: "Seis ejercicios: P que cumple y P que no cumple, PI continuo, PD con planta con integrador, y paso entre (Kp, Ti, Td) y (q0, q1, q2) en los dos sentidos."
 keywords: [PID, sintonía, PI, PD, P, condición angular, condición del módulo, error en régimen permanente, q0, q1, q2, Tustin, ejercicios]
 ---

@@ -1,8 +1,8 @@
 ---
 title: "Ejercicio 5: respuesta de un sistema discreto con polos complejos y retardo"
 tipo: ejercicio
-tema: "Tema 2 · Ejercicios en grupo"
-orden: 150
+tema: "Prepárate! (exámenes y ejercicios) · Tema 2: ejercicios en grupo"
+orden: 7150
 resumen: "Con M(z) = 1/(z³ − z² + 0,5z) se calculan k_d, k_p, M_p, k_s y c(∞): factorizar, separar el retardo y aplicar las fórmulas en polar."
 keywords: [ejercicio 5, discreto, polos complejos, retardo, z = 0, kd, kp, Mp, ks, c(∞), módulo, fase, sobreimpulso, tiempo de establecimiento, aproximación L(0,05)]
 refs:

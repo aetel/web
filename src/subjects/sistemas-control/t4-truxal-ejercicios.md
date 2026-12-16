@@ -2,7 +2,7 @@
 title: "Ejercicios resueltos de Truxal"
 tipo: ejercicio
 tema: "Tema 4 · Diseño de controladores"
-orden: 204
+orden: 4204
 resumen: "Cinco ejercicios de diseño directo discreto: segundo orden con error nulo, retardos y error del 10 %, realimentación H distinta de 1, plantas con polos inestables y análisis del modelo que produce un regulador dado."
 keywords: [Truxal, ejercicios, regulador, causalidad, retardo, sobreimpulso, tiempo de pico, H, error nulo, integrador, polo inestable]
 ---

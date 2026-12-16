@@ -1,8 +1,8 @@
 ---
 title: "Polos continuos y respuesta transitoria"
 tipo: herramienta
-tema: Tema 2
-orden: 20
+tema: "Tema 2"
+orden: 2020
 resumen: "Mueve un polo en el plano s y observa tiempo de establecimiento, sobreimpulso y periodo de oscilación."
 keywords: [polos, plano s, subamortiguado, crítico, sobreimpulso, Mp, tiempo de establecimiento, ts, tp, periodo, ζ, amortiguamiento]
 refs:

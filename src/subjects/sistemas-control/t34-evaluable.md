@@ -1,8 +1,8 @@
 ---
 title: "Ejercicios evaluables de los temas 3 y 4: ejemplos resueltos"
 tipo: ejercicio
-tema: "Tema 3 y 4 · Evaluable"
-orden: 230
+tema: "Prepárate! (exámenes y ejercicios) · Evaluable temas 3 y 4"
+orden: 7400
 resumen: "Cuatro ejercicios con el formato de la prueba evaluable: un doble integrador con regulador P, D y PD usando el LDR y la ecuación característica, y dos diseños de Truxal con tiempo de pico, sobreimpulso y error nulo. Con la solución desarrollada y los errores que más se cometen."
 keywords: [evaluable, temas 3 y 4, doble integrador, regulador proporcional, regulador derivativo, PD, ganancia crítica, Truxal, regulador polinomial y factorizada, causalidad, tiempo de pico]
 ---
@@ -84,7 +84,7 @@ El integrador en `$z=1$` aparece solo, y el cero en `$0{,}6$` y el polo en `$0$`
 
 ## Ejercicio 4: Truxal de primer orden con tiempo de establecimiento
 
-Con `$B_0G(z)=\dfrac{0{,}6\,z}{z-0{,}7}$` y `$T=0{,}1$ s`, diseña `$F(z)$` para error nulo ante escalón y `$t_s=0{,}8$ s sin oscilación. Escribe también la ecuación en diferencias.
+Con `$B_0G(z)=\dfrac{0{,}6\,z}{z-0{,}7}$` y `$T=0{,}1$ s`, diseña `$F(z)$` para error nulo ante escalón y `$t_s=0{,}8$ s` sin oscilación. Escribe también la ecuación en diferencias.
 
 <details>
 <summary>Ver solución</summary>

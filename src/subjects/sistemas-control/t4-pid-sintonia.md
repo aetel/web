@@ -2,7 +2,7 @@
 title: "Sintonía del PID con el lugar de las raíces"
 tipo: apunte
 tema: "Tema 4 · Regulación PID"
-orden: 211
+orden: 4211
 resumen: "Cómo calcular Kp, Ti y Td a partir de las especificaciones: polo dominante pedido, condición angular para colocar el cero, condición del módulo para la ganancia, y conversión a parámetros del PID en continuo y en discreto. Con un ejemplo completo en discreto."
 keywords: [sintonía, PID, lugar de las raíces, condición angular, condición del módulo, polo dominante, cero del regulador, PI, PD, Ti, Td, Kp, especificaciones, colocación de polos]
 ---
@@ -74,7 +74,7 @@ Planta `$G(s)=\dfrac{2}{0{,}3\,s+1}$` con `$T=60$` ms. El equivalente discreto e
 
 **2. Estructura.** Error nulo con una planta de tipo 0: hace falta **PI**. El lazo abierto tendrá polos en `$a=0{,}8187$` (planta) y en `$1$` (regulador), y un cero `$c$` por determinar.
 
-**3. Condición angular.** Ángulos de `$z_r$` respecto a los polos: `$\angle(z_r-0{,}8187)=96{,}2^\circ$` y `$\angle(z_r-1)=122{,}2^\circ$`. El cero debe aportar `$\Phi=96{,}2^\circ+122{,}2^\circ-180^\circ=38{,}5^\circ$:
+**3. Condición angular.** Ángulos de `$z_r$` respecto a los polos: `$\angle(z_r-0{,}8187)=96{,}2^\circ$` y `$\angle(z_r-1)=122{,}2^\circ$`. El cero debe aportar `$\Phi=96{,}2^\circ+122{,}2^\circ-180^\circ=38{,}5^\circ$`:
 
 <p class="eq" data-tex>c=0{,}7807-\frac{0{,}3476}{\tan38{,}5^\circ}=0{,}3434</p>
 

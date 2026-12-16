@@ -1,8 +1,8 @@
 ---
 title: "Mi progreso"
 tipo: herramienta
-tema: General
-orden: 999
+tema: "General"
+orden: 20
 resumen: "Panel con tu XP, rango, logros, estrellas de las misiones y resultados de todos los tests, con copia de seguridad."
 keywords: [progreso, XP, rango, logros, tests, juego, memoria, copia de seguridad]
 ---

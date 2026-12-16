@@ -1,8 +1,8 @@
 ---
 title: "Error en régimen permanente y tipo de sistema"
 tipo: herramienta
-tema: Tema 2
-orden: 10
+tema: "Tema 2"
+orden: 2010
 resumen: "Qué error queda cuando el sistema se asienta, y cómo lo decide el número de integradores."
 keywords: [tipo, orden, integrador, constante de error, Kp, Kv, Ka, escalón, rampa, parábola, régimen permanente, error estacionario]
 refs:

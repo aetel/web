@@ -2,7 +2,7 @@
 title: "Interpretación del lugar de las raíces: del plano al tiempo"
 tipo: apunte
 tema: "Tema 3 · Lugar de las raíces"
-orden: 192
+orden: 3192
 resumen: "Qué significa cada zona del plano s y z (tiempo de establecimiento, de pico, sobreimpulso, estabilidad), cómo se leen las especificaciones sobre el LDR y cómo se calcula la ganancia que las cumple, con un ejemplo continuo y otro discreto."
 keywords: [interpretación, lugar de las raíces, tiempo de establecimiento, tiempo de pico, sobreimpulso, amortiguamiento, plano s, plano z, sgrid, zgrid, ganancia, especificaciones]
 ---
@@ -56,7 +56,7 @@ Es habitual que las preguntas sobre un LDR sean de este tipo, y en general se co
 
 <p class="eq" data-tex>K=\lvert s_r+1\rvert\,\lvert s_r+3\rvert=\lvert-1+3{,}904j\rvert\,\lvert1+3{,}904j\rvert=16{,}24</p>
 
-Con esa ganancia, `$t_p=\pi/\omega=0{,}805$ s` y `$t_s=1{,}57$ s.
+Con esa ganancia, `$t_p=\pi/\omega=0{,}805$ s` y `$t_s=1{,}57$ s`.
 
 **c) ¿Se puede conseguir `$t_s=1$ s` con un regulador proporcional?** Haría falta `$\sigma=\pi$`, es decir, polos en `$\operatorname{Re}=-3{,}14$`, y ninguna rama pasa por ahí (el LDR está en `$-2$`). **No hay ganancia que lo consiga.** Ese es el motivo de introducir reguladores con ceros (PI, PD, PID), que modifican el LDR: es el tema de la [sintonía por LDR](/subjects/sistemas-control/t4-pid-sintonia/).
 

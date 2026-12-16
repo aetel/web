@@ -1,8 +1,8 @@
 ---
 title: "De s a z: relación entre polos continuos y discretos"
 tipo: herramienta
-tema: Tema 2
-orden: 35
+tema: "Tema 2"
+orden: 2035
 resumen: "Muestrear un sistema lleva cada polo p de s a z = e^(pT): σ fija el módulo, ω el ángulo, y todo lo que ya sabes del plano s se traduce a muestras."
 keywords: [z = e^(sT), mapeo s-z, polos continuos, polos discretos, módulo, fase, aliasing, Nyquist, periodo de muestreo, equivalente discreto, ZOH, Euler, oscilaciones ocultas]
 ---

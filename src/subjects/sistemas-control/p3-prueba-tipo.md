@@ -2,7 +2,7 @@
 title: "Práctica 3: guía de la prueba (conceptos, pistas y trampas)"
 tipo: ejercicio
 tema: "Laboratorio · Práctica 3"
-orden: 172
+orden: 6172
 resumen: "Los tipos de pregunta de la prueba de la práctica 3 (régimen permanente) explicados por lo que comprueba cada uno: método, pistas, trampas, figuras generadas por código y simuladores. El test está en una página aparte."
 keywords: [práctica 3, prueba, examen, régimen permanente, error, tipo de un sistema, constante de error, perturbación, rampa, escalón, ganancia estática, regulador integral, unidades]
 ---

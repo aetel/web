@@ -1,8 +1,8 @@
 ---
 title: "Guía de los ejercicios evaluables: qué significa cada fórmula"
 tipo: apunte
-tema: "Tema 2 · Ejercicios en grupo"
-orden: 100
+tema: "Prepárate! (exámenes y ejercicios) · Tema 2: ejercicios en grupo"
+orden: 7100
 resumen: "Antes de resolver los cinco ejercicios: la idea detrás de la ganancia significativa, el tipo, el error en régimen permanente y los parámetros de la respuesta transitoria. Con el porqué de cada fórmula."
 keywords: [guía, ganancia significativa, constante de error, tipo, error régimen permanente, polos, sobreimpulso, tiempo de establecimiento, EQD, bloqueador de orden cero, superposición, perturbación, receta, ejercicios evaluables]
 refs:

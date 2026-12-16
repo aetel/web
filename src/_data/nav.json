@@ -10,6 +10,7 @@
       { "label": "AETEL-partdb", "url": "https://partdb.aetel.org" },
       { "label": "Tienda", "url": "/pedido" },
       { "label": "Material para el estudio", "url": "/subjects/" },
+      { "label": "Talleres", "url": "/talleres/" },
       { "label": "Emuladores", "url": "/emuladores/" }
     ]
   },

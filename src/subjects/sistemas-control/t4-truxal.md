@@ -2,7 +2,7 @@
 title: "Método de Truxal: diseño directo en lazo cerrado discreto"
 tipo: apunte
 tema: "Tema 4 · Diseño de controladores"
-orden: 202
+orden: 4202
 resumen: "Cómo se obtiene el regulador F(z) a partir de las especificaciones: modelo canónico de 1.er y 2.º orden, ganancia por la especificación estática, fórmula del regulador, causalidad (añadir retardos) y condiciones de aplicabilidad. Con dos ejemplos resueltos."
 keywords: [Truxal, método directo, discreto, modelo canónico, regulador, causalidad, retardo, anticausal, sobreimpulso, kp, ks, error en régimen permanente, ecuación en diferencias, realimentación no unitaria]
 ---

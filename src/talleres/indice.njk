@@ -1,0 +1,16 @@
+---
+layout: false
+permalink: /talleres/indice.json
+eleventyExcludeFromCollections: true
+---
+[
+{%- for t in talleres %}
+{%- for v in t.videos %}
+{{ { "url": "/talleres/" + t.id + "/", "titulo": v.titulo, "asignatura": t.id, "asignaturaNombre": t.nombre, "tipo": "video", "tema": "Grabaciones", "keywords": v.titulo, "resumen": t.descripcion, "texto": t.descripcion } | dump | safe }}{% if not loop.last or collections.talleresRecursos.length %},{% endif %}
+{%- endfor %}
+{%- endfor %}
+{%- for p in collections.talleresRecursos %}
+{%- set tal = talleres | porId(p.data.taller) %}
+{{ { "url": p.url, "titulo": p.data.title, "asignatura": p.data.taller, "asignaturaNombre": tal.nombre, "tipo": p.data.tipo, "tema": p.data.tema, "keywords": p.data.keywords, "resumen": p.data.resumen, "texto": (p.templateContent | striptags | truncate(3000, true, "")) } | dump | safe }}{% if not loop.last %},{% endif %}
+{%- endfor %}
+]

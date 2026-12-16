@@ -2,7 +2,7 @@
 title: "Tema 4: mapa del tema y cómo atacar un problema"
 tipo: apunte
 tema: "Tema 4 · Diseño de controladores"
-orden: 200
+orden: 4200
 resumen: "Qué cambia al pasar de analizar a diseñar, cuáles son las dos familias de diseño del tema (método directo y PID) y un procedimiento para decidir qué hacer ante un enunciado."
 keywords: [tema 4, diseño de controladores, método directo, Truxal, PID, sintonía, especificaciones, procedimiento, examen, proyecto]
 ---

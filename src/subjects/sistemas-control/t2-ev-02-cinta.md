@@ -1,8 +1,8 @@
 ---
 title: "Ejercicio 2: cinta transportadora, perturbación y valor de la salida"
 tipo: ejercicio
-tema: "Tema 2 · Ejercicios en grupo"
-orden: 120
+tema: "Prepárate! (exámenes y ejercicios) · Tema 2: ejercicios en grupo"
+orden: 7120
 resumen: "Control discreto de la velocidad de una cinta: equivalente discreto de un primer orden, superposición de referencia y perturbación, y cálculo de K y de la salida en dos instantes."
 keywords: [ejercicio 2, cinta transportadora, EQD, primer orden, perturbación, superposición, e^(-T/tau), muestreo, retardo, ganancia, salida en t, escalón retrasado]
 refs:

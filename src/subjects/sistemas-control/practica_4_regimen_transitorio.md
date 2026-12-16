@@ -2,7 +2,7 @@
 title: "Práctica 4: análisis de sistemas de control en régimen transitorio"
 tipo: ejercicio
 tema: "Laboratorio · Práctica 4"
-orden: 180
+orden: 6180
 resumen: "Resolución completa: preliminar (valores teóricos de las tablas 1 y 2), laboratorio con Matlab, rangos de K continuo y discreto, y explicación de cada paso."
 keywords: [práctica 4, laboratorio, régimen transitorio, Matlab, tf, zpk, feedback, step, pole, polo dominante, sobreamortiguado, críticamente amortiguado, subamortiguado, inestable, oscilación sostenida, ganancia crítica, ZOH, c2d]
 ---

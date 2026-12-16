@@ -1,0 +1,77 @@
+---
+layout: base.njk
+pagination:
+  data: talleres
+  size: 1
+  alias: t
+permalink: "/talleres/{{ t.id }}/"
+noindex: true
+css:
+  - /assets/css/subjects.css
+eleventyComputed:
+  title: "{{ t.nombre }}"
+---
+<section class="hero">
+	<div class="container">
+		<p class="breadcrumb"><a href="/talleres/">Talleres y formación</a></p>
+		<h1>{{ t.nombre }}</h1>
+		<p class="lede">{{ t.descripcion }}</p>
+	</div>
+</section>
+<section class="section">
+	<div class="container">
+		{% if t.videos.length %}
+		<h2>Grabaciones del taller</h2>
+		<div class="grid tema-grid" style="margin-top:1.5rem">
+		{% for v in t.videos %}
+			<div class="card tema-card">
+				<h3>{{ v.titulo }}</h3>
+				<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 6px; margin: 1rem 0;">
+					<iframe 
+						src="https://drive.google.com/file/d/{{ v.driveId }}/preview" 
+						style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+						allow="autoplay; fullscreen" 
+						allowfullscreen>
+					</iframe>
+				</div>
+				<p><a class="btn" href="{{ v.url }}" target="_blank" rel="noopener">Abrir en Google Drive</a></p>
+			</div>
+		{% endfor %}
+		</div>
+		{% endif %}
+
+		<div class="grid tema-grid" style="margin-top:1.5rem">
+		{% for g in collections.talleresRecursos | deAsignatura(t.id) | agruparTemas(tipos) %}
+			<div class="card tema-card">
+				<h3>{{ g.nombre }}</h3>
+				{% for tipoItem in g.tipos %}
+				<h4>{{ tipoItem.titulo }}</h4>
+				<ul>
+				{% for p in tipoItem.items %}
+					<li><a href="{{ p.url }}"{% if p.data.resumen %} title="{{ p.data.resumen | escape }}"{% endif %}>{{ p.data.title }}</a>{% set sub = p | subtema %}{% if sub %}<span class="tag">{{ sub }}</span>{% endif %}</li>
+				{% endfor %}
+				</ul>
+				{% endfor %}
+			</div>
+		{% endfor %}
+		</div>
+
+		{% if t.apuntes.length %}
+		<h2>Documentación y diapositivas</h2>
+		<ul class="simple-list">
+		{% for d in t.apuntes %}
+			<li>{{ d.titulo }}: <a href="{{ d.pdf }}" target="_blank" rel="noopener">PDF</a>{% if d.tex %} · <a href="{{ d.tex }}" download>fuentes TeX</a>{% endif %}</li>
+		{% endfor %}
+		</ul>
+		{% endif %}
+		
+		{% if t.descargas.length %}
+		<h2>Material de Descarga</h2>
+		<ul class="simple-list">
+		{% for d in t.descargas %}
+			<li><a href="{{ d.url }}" download>{{ d.titulo }}</a>{% if d.desc %}: {{ d.desc }}{% endif %}</li>
+		{% endfor %}
+		</ul>
+		{% endif %}
+	</div>
+</section>

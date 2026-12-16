@@ -2,7 +2,7 @@
 title: "Práctica 4: de los polos a la respuesta (estudio asistido)"
 tipo: ejercicio
 tema: "Laboratorio · Práctica 4"
-orden: 180
+orden: 6180
 resumen: "Guía paso a paso de la práctica 4: qué se calcula en cada apartado, por qué, cómo se resuelve y qué debes concluir. Con animaciones de la respuesta, de los polos y de la ganancia."
 keywords: [práctica 4, laboratorio, régimen transitorio, polos de lazo cerrado, polo dominante, sobreimpulso, tiempo de pico, tiempo de establecimiento, sobreamortiguado, críticamente amortiguado, subamortiguado, oscilación sostenida, ganancia crítica, ZOH, Matlab, feedback, step, pole, estudio asistido]
 ---

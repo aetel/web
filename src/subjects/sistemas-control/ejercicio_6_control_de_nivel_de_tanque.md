@@ -1,8 +1,8 @@
 ---
 title: "Ejercicio 6: control de nivel de tanque, perturbaciones y diseño discreto"
 tipo: ejercicio
-tema: "Tema 2 · Ejercicios en grupo"
-orden: 160
+tema: "Prepárate! (exámenes y ejercicios) · Tema 2: ejercicios en grupo"
+orden: 7160
 resumen: "Error en régimen permanente con referencia y fuga (superposición) y diseño de K discreta para fijar kₛ con un polo real negativo (oscilaciones ocultas)."
 keywords: [ejercicio 6, nivel, tanque, perturbación, superposición, régimen permanente, error, discreto, tiempo de establecimiento, ks, polo negativo, oscilaciones ocultas, ZOH]
 ---

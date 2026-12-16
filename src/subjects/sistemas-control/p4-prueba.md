@@ -2,7 +2,7 @@
 title: "Prueba de la práctica 4"
 tipo: herramienta
 tema: "Laboratorio · Práctica 4"
-orden: 190
+orden: 6190
 resumen: "18 preguntas con explicación sobre la práctica 4 (vocabulario, lazo cerrado continuo y discreto, rango de ganancias), con figuras generadas por código. Tus resultados se guardan y suman XP."
 keywords: [prueba, test, práctica 4, autoevaluación, polos, estabilidad, ganancia, rango de ganancias]
 ---

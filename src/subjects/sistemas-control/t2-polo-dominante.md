@@ -1,8 +1,8 @@
 ---
 title: "Polo dominante y simplificación"
 tipo: herramienta
-tema: Tema 2
-orden: 40
+tema: "Tema 2"
+orden: 2040
 resumen: "Cuándo se puede despreciar un polo rápido y qué hay que conservar al simplificar."
 keywords: [polo dominante, simplificación, sobreamortiguado, polo doble, amortiguamiento crítico, ganancia estática, retardo]
 refs:

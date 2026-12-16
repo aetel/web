@@ -2,7 +2,7 @@
 title: "Herramienta: diseñar un regulador por Truxal"
 tipo: herramienta
 tema: "Tema 4 · Diseño de controladores"
-orden: 203
+orden: 4203
 resumen: "Define la planta discreta, elige la dinámica y el error deseados y obtén el modelo, F(z), su ecuación en diferencias y la respuesta real del lazo cerrado."
 keywords: [Truxal, herramienta, regulador, causalidad, retardos, modelo canónico, ecuación en diferencias, H, error en régimen permanente]
 ---

@@ -2,7 +2,7 @@
 title: "Práctica 4: test de la prueba (preguntas tipo)"
 tipo: test
 tema: "Laboratorio · Práctica 4"
-orden: 56
+orden: 6056
 resumen: "28 preguntas tipo de la prueba de la práctica 4, con datos aleatorios en cada intento, figuras generadas por código y explicación calculada con tus mismos números."
 keywords: [práctica 4, prueba, test, preguntas tipo, test dinámico, polos, estabilidad, amortiguamiento, zpk, dominancia]
 ---

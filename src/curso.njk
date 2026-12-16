@@ -1,47 +1,15 @@
 ---
 layout: base.njk
 title: Curso — AETEL
-description: Información e inscripción a los cursos de AETEL.
+description: Redirige a la página de talleres.
 lang: es
-css:
-  - /assets/css/paginas/formulario.css
-  - /assets/css/paginas/pie-abajo.css
-  - /assets/css/paginas/curso.css
-js:
-  - /assets/js/paginas/curso.js
-  - /assets/js/paginas/iframe-altura.js
+noindex: true
+permalink: /curso/
 ---
 
-<section class="hero"><div class="container">
-  <p class="breadcrumb"><a href="/">Inicio</a> / <a href="/eventos/">Eventos</a> / Curso</p>
-  <h1>Curso</h1>
-  <p class="lede">
-    Consulta la información del curso y rellena el formulario para
-    inscribirte. Puedes apuntarte solo a las sesiones que te interesen.
-  </p>
+<section class="section"><div class="container">
+	<p>Esta página se ha movido a <a href="/talleres/#proximos">Talleres</a>.</p>
 </div></section>
-
-<section class="section section-curso"><div class="container">
-
-  <div class="aetel-form">
-    <iframe
-      id="aetel-curso-frame"
-      data-form-embed
-      title="Inscripción a cursos de AETEL"
-      loading="lazy"
-      scrolling="no"
-      frameborder="0">
-      Cargando…
-    </iframe>
-    <noscript>
-      <p>Activa JavaScript para ver el formulario, o abre
-      <a href="https://erp-app.aetel.org/custom/externalaccess/public/curso.php">la página del curso</a>.</p>
-    </noscript>
-  </div>
-
-  <p>
-    Si tienes cualquier duda, escribe a la Junta Directiva en
-    <a href="mailto:junta@aetel.org">junta@aetel.org</a>.
-  </p>
-
-</div></section>
+<script>
+	location.replace("/talleres/" + location.search + "#proximos");
+</script>

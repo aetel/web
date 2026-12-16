@@ -2,7 +2,7 @@
 title: "Práctica 3: test de la prueba (preguntas tipo)"
 tipo: test
 tema: "Laboratorio · Práctica 3"
-orden: 47
+orden: 6047
 resumen: "12 tipos de pregunta de la prueba de la práctica 3 (régimen permanente), con datos aleatorios en cada intento, figuras generadas por código y explicación calculada con tus mismos números."
 keywords: [práctica 3, prueba, test, régimen permanente, error, tipo, rampa, escalón, perturbación, ganancia estática]
 ---

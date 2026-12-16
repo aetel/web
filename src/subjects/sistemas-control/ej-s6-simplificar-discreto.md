@@ -1,8 +1,8 @@
 ---
 title: "Simplificar M(z) y calcular tₛ (S6 ej. 1 y 2)"
 tipo: ejercicio
-tema: Tema 2
-orden: 60
+tema: "Tema 2"
+orden: 2060
 resumen: "Dos sistemas discretos de segundo orden con polo dominante. Simplifica y calcula el tiempo de establecimiento."
 keywords: [simplificar, polo dominante, tiempo de establecimiento, discreto, ganancia estática, cero cancela polo, T = 1 s]
 refs:

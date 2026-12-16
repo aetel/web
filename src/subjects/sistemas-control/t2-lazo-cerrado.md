@@ -1,8 +1,8 @@
 ---
 title: "Monta tu lazo: regulador, actuador, planta y sensor"
 tipo: herramienta
-tema: Tema 2
-orden: 38
+tema: "Tema 2"
+orden: 2038
 resumen: "Construye un sistema realimentado con cajas, en continuo o discreto, y mira polos, tₛ, Mₚ, tₚ y errores en régimen permanente al instante."
 keywords: [lazo cerrado, diagrama de bloques, regulador, PI, planta, sensor, actuador, ZOH, polos, estabilidad, error, tiempo de establecimiento, sobreimpulso, discreto]
 ---

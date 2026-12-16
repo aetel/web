@@ -2,7 +2,7 @@
 title: "Lugar de las raíces: concepto y condiciones"
 tipo: apunte
 tema: "Tema 3 · Lugar de las raíces"
-orden: 190
+orden: 3190
 resumen: "Por qué los polos de lazo cerrado dependen de la ganancia, qué es el lugar de las raíces, y las dos condiciones (angular y del módulo) que lo definen. Con un ejemplo discreto completo calculado a mano."
 keywords: [lugar de las raíces, LDR, Evans, ganancia de lazo, ecuación característica, condición angular, condición modular, polos de lazo cerrado, cadena abierta]
 ---

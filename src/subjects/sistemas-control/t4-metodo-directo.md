@@ -2,7 +2,7 @@
 title: "Diseño directo: cancelar polos y ceros de la planta"
 tipo: apunte
 tema: "Tema 4 · Diseño de controladores"
-orden: 201
+orden: 4201
 resumen: "La idea del método directo: partir del comportamiento deseado, obtener el modelo que lo produce y despejar el regulador. Se ve primero con la cancelación polo-cero en lazo abierto, en continuo y en discreto, y se justifica por qué no basta."
 keywords: [método directo, cancelación polo-cero, lazo abierto, regulador, constante de tiempo, equivalente discreto, ecuación en diferencias, implementación analógica, amplificador operacional]
 ---
@@ -34,7 +34,7 @@ El numerador de `$F$` **contiene el denominador de la planta**, así que su polo
 
 <p class="eq" data-tex>F(s)=-\frac{R_2}{R_1}\,\frac{sC_1R_1+1}{sC_2R_2+1}</p>
 
-Basta igualar: `$R_1C_1=0{,}2$` s (cero), `$R_2C_2=0{,}5$` s (polo) y `$R_2/R_1=0{,}25$` (ganancia). Por ejemplo, `$C_1=10\,\mu$F` y `$R_1=20\,`$k$`\Omega$`; `$R_2=5\,`$k$`\Omega$` y `$C_2=100\,\mu$F`. El signo menos del inversor se compensa con otra etapa inversora o con el signo de la realimentación del sistema.
+Basta igualar: `$R_1C_1=0{,}2$` s (cero), `$R_2C_2=0{,}5$` s (polo) y `$R_2/R_1=0{,}25$` (ganancia). Por ejemplo, `$C_1=10\,\mu$F` y `$R_1=20\,\mathrm{k}\Omega$`; `$R_2=5\,\mathrm{k}\Omega$` y `$C_2=100\,\mu$F`. El signo menos del inversor se compensa con otra etapa inversora o con el signo de la realimentación del sistema.
 
 ## 3. El mismo diseño en discreto
 

@@ -2,7 +2,7 @@
 title: "Construcción del lugar de las raíces: reglas y trazado"
 tipo: apunte
 tema: "Tema 3 · Lugar de las raíces"
-orden: 191
+orden: 3191
 resumen: "Las ocho reglas para dibujar el LDR a mano (ramas, eje real, asíntotas, centroide, ruptura, ángulos de salida, cruce con el eje imaginario, regla de Grant) con dos ejemplos resueltos, un procedimiento de trazado y los comandos de Matlab."
 keywords: [lugar de las raíces, reglas de construcción, asíntotas, centroide, punto de ruptura, ángulo de salida, Routh, regla de Grant, rlocus, rlocfind, trazado aproximado]
 ---

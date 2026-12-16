@@ -1,0 +1,6 @@
+{
+	"layout": "recurso.njk",
+	"noindex": true,
+	"tags": "talleresRecursos",
+	"permalink": "/talleres/{{ taller }}/{{ page.fileSlug }}/"
+}

@@ -1,8 +1,8 @@
 ---
 title: "Ejercicio 1: sistema híbrido, ganancias y rango de K"
 tipo: ejercicio
-tema: "Tema 2 · Ejercicios en grupo"
-orden: 110
+tema: "Prepárate! (exámenes y ejercicios) · Tema 2: ejercicios en grupo"
+orden: 7110
 resumen: "Un lazo con bloqueador de orden cero y planta con ganancia estática 1: calcula K_BG, la ganancia de la cadena abierta, la del sistema y el rango de K para error ≤ 20 %."
 keywords: [ejercicio 1, sistema híbrido, bloqueador de orden cero, ZOH, EQD, ganancia significativa, constante de error, Kp, tipo 0, rango de K, estabilidad, Jury, error]
 refs:
