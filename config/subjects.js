@@ -42,5 +42,10 @@ export default function (eleventyConfig) {
 		return { prev: i > 0 ? lista[i - 1] : null, next: i >= 0 && i < lista.length - 1 ? lista[i + 1] : null };
 	});
 
+	// Páginas de una asignatura que comparten grupo (parte de "tema" antes de " · "), en orden.
+	eleventyConfig.addFilter("delGrupo", (items, id, grupo) =>
+		items.filter((p) => p.data.asignatura === id && grupoDe(p) === grupo).sort(porOrden)
+	);
+
 	eleventyConfig.addFilter("subtema", (p) => String(p.data.tema || "").split(SEP_TEMA)[1] || "");
 }

@@ -10,7 +10,14 @@ export function tablaContenidos(body) {
 		return;
 	}
 	const hs = [...body.querySelectorAll("h2, h3")].filter((h) => !h.closest(".wg, table, .trap, .tip"));
+	const extra = body.querySelector(".asig-lat-extra");
 	if (hs.filter((h) => h.tagName === "H2").length < 3) {
+		if (extra) {
+			const caja = el("div", "asig-lat-caja", body);
+			el("div", "asig-lat-pila", caja).append(...extra.children);
+			extra.remove();
+			body.prepend(caja);
+		}
 		return;
 	}
 	const nav = document.createElement("nav");
@@ -56,7 +63,12 @@ export function tablaContenidos(body) {
 		plegar(v);
 	});
 	const caja = el("div", "asig-lat-caja", body);
-	caja.append(nav);
+	const pila = el("div", "asig-lat-pila", caja);
+	pila.append(nav);
+	if (extra) {
+		pila.append(...extra.children);
+		extra.remove();
+	}
 	body.prepend(caja);
 	const visibles = new Set();
 	const marca = () => {

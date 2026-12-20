@@ -42,5 +42,22 @@ js:
 			{% if vec.prev %}<a class="asig-pager-prev" href="{{ vec.prev.url }}"><span>← Anterior</span><strong>{{ vec.prev.data.title }}</strong></a>{% else %}<span></span>{% endif %}
 			{% if vec.next %}<a class="asig-pager-next" href="{{ vec.next.url }}"><span>Siguiente →</span><strong>{{ vec.next.data.title }}</strong></a>{% endif %}
 		</nav>
+
+		{# Cajas del margen izquierdo: las coloca lateral.js bajo "En esta página" #}
+		{% set grupo = (tema or "").split(" · ")[0] %}
+		<div class="asig-lat-extra">
+			<nav class="asig-lat-pager" aria-label="Página anterior y siguiente">
+				{% if vec.prev %}<a href="{{ vec.prev.url }}">← Anterior</a>{% endif %}
+				{% if vec.next %}<a href="{{ vec.next.url }}">Siguiente →</a>{% endif %}
+			</nav>
+			<nav class="asig-tema" aria-label="Contenido del tema">
+				<strong>Contenido: {{ grupo }}</strong>
+				<ol>
+				{% for p in collections.recursos | delGrupo(asignatura, grupo) %}
+					<li>{% if p.url == page.url %}<span class="act">{{ p.data.title }}</span>{% else %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}</li>
+				{% endfor %}
+				</ol>
+			</nav>
+		</div>
 	</div>
 </section>

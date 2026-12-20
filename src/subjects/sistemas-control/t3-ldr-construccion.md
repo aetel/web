@@ -27,7 +27,7 @@ Por ejemplo, en `$CA(s)=\dfrac{K\,(s+3)}{s\,(s+1)\,(s+5)}$` hay `$n=3$` polos (`
 
 **3. Simetría.** El LDR es simétrico respecto al eje real (las raíces complejas aparecen en pares conjugados).
 
-**4. Eje real.** Se elige un **punto de prueba** cualquiera del eje real y se cuentan los polos y ceros **reales** que quedan **a su derecha**, es decir, los de valor mayor que el del punto. Si el total es **impar**, el punto pertenece al LDR directo; si es par, no. Los polos y ceros complejos no cuentan, y uno doble cuenta dos veces.
+**4. Eje real.** Se elige un **punto de prueba** cualquiera del eje real y se cuentan los polos y ceros **reales** que quedan **a su derecha**, es decir, los de valor mayor que el del punto. «A su derecha» significa en el sentido positivo del eje real (hacia `$+\infty$`). Si el total es **impar**, el punto **pertenece al LDR directo** (el lugar de las raíces: la curva que recorren los polos de lazo cerrado cuando `$K$` crece de `$0$` a `$\infty$`); si es par, no pertenece, y ningún polo de lazo cerrado pasa por él para `$K>0$`. Los polos y ceros complejos no cuentan, y uno doble cuenta dos veces.
 
 El resultado es el mismo para todos los puntos de un tramo comprendido entre dos singularidades consecutivas (polos o ceros reales), por lo que basta probar un punto por tramo. No se trata de buscar un polo «a la izquierda o a la derecha de otro polo»: los polos y ceros son los que **delimitan los tramos**, y el punto de prueba es un punto cualquiera dentro de cada uno. Los propios polos y ceros pertenecen al lugar (los polos son el inicio de las ramas y los ceros, su final).
 
@@ -57,12 +57,12 @@ donde cada ángulo se mide desde ese cero u otro polo hasta el polo del que se s
 
 1. **Polos y ceros:** polos en `$0$`, `$-1$` y `$-5$`; un cero en `$-3$`.
 2. **Eje real.** Las singularidades reales (`$0$`, `$-1$`, `$-3$`, `$-5$`) dividen el eje en cuatro tramos. En cada uno se toma un punto de prueba y se cuentan los polos y ceros que quedan a su derecha:
-   - Tramo `$(-1,\,0)$`, punto de prueba `$-0{,}5$`: a su derecha solo está el polo en `$0$`. Hay uno (impar): **pertenece al lugar**.
+   - Tramo `$(-1,\,0)$`: se escoge un valor cualquiera entre `$-1$` y `$0$`, por ejemplo `$-0{,}75$`, y se mira qué hay a su derecha, es decir, en el sentido de los valores mayores (hacia `$0$` y más allá). Solo está el polo en `$0$`. Hay uno (impar): **este tramo pertenece al LDR**.
    - Tramo `$(-3,\,-1)$`, punto de prueba `$-2$`: a su derecha están los polos `$0$` y `$-1$`. Hay dos (par): no.
-   - Tramo `$(-5,\,-3)$`, punto de prueba `$-4$`: a su derecha están los polos `$0$` y `$-1$` y el cero `$-3$`. Hay tres (impar): **pertenece al lugar**.
+   - Tramo `$(-5,\,-3)$`, punto de prueba `$-4$`: a su derecha están los polos `$0$` y `$-1$` y el cero `$-3$`. Hay tres (impar): **pertenece al LDR**.
    - Tramo `$(-\infty,\,-5)$`, punto de prueba `$-6$`: a su derecha están las cuatro singularidades. Hay cuatro (par): no.
 
-   Así, el lugar sobre el eje real son los tramos `$[-1,\,0]$` y `$[-5,\,-3]$`. La rama que sale del polo en `$-5$` se mueve por el eje real hacia el cero en `$-3$`.
+   «Pertenece al LDR» quiere decir que, al aumentar `$K$`, alguna raíz de la ecuación característica recorre ese tramo del eje real; «no pertenece» que ninguna lo hace. Así, el LDR sobre el eje real son los tramos `$[-1,\,0]$` y `$[-5,\,-3]$`. La rama que sale del polo en `$-5$` se mueve por el eje real hacia el cero en `$-3$`.
 3. **Asíntotas.** `$n-m=2$`: ángulos `$\pm90^\circ$` y centroide `$\sigma_a=\dfrac{(0-1-5)-(-3)}{2}=-1{,}5$`.
 4. **Ruptura.** Los polos de 0 y de `$-1$` se acercan por el eje real y se tienen que separar en algún punto. `$K(s)=-\dfrac{s(s+1)(s+5)}{s+3}$` tiene un extremo en `$s=-0{,}5225$` (`$K=0{,}451$`), dentro del tramo `$[-1,0]$`: es el punto de dispersión. Las otras soluciones de `$dK/ds=0$` son complejas y se descartan.
 5. **Cruce con el eje imaginario.** La ecuación característica es `$s^3+6s^2+(5+K)s+3K=0$`. En la primera columna de Routh aparecen `$1$`, `$6$`, `$(30+3K)/6$` y `$3K$`, todas positivas para `$K>0$`: **el sistema es estable para toda ganancia** y el LDR no corta el eje imaginario.
@@ -75,7 +75,7 @@ Resultado: el polo de `$-5$` va hasta el cero en `$-3$`; los de `$0$` y `$-1$` s
 
 `$CA(s)=\dfrac{K}{(s+1)\,(s^2+2s+5)}$`: polos en `$-1$` y en `$-1\pm2j$`; no hay ceros (`$n=3$`, `$m=0$`).
 
-1. **Eje real.** La única singularidad real es el polo en `$-1$`, que divide el eje en dos tramos. Para un punto de prueba a la izquierda de `$-1$` (por ejemplo `$-2$`), el único polo real situado a su derecha es el de `$-1$`: hay uno (impar), luego ese tramo **pertenece al lugar**. Para un punto a la derecha de `$-1$` (por ejemplo `$0$`), no queda ninguna singularidad real a su derecha: hay cero (par), luego no pertenece. El LDR ocupa `$(-\infty,-1]$`. Los polos complejos `$-1\pm2j$` no cuentan.
+1. **Eje real.** La única singularidad real es el polo en `$-1$`, que divide el eje en dos tramos. Para un punto de prueba a la izquierda de `$-1$` (por ejemplo `$-2$`), el único polo real situado a su derecha es el de `$-1$`: hay uno (impar), luego ese tramo **pertenece al LDR**. Para un punto a la derecha de `$-1$` (por ejemplo `$0$`), no queda ninguna singularidad real a su derecha: hay cero (par), luego no pertenece. El LDR ocupa `$(-\infty,-1]$`. Los polos complejos `$-1\pm2j$` no cuentan.
 2. **Asíntotas.** `$n-m=3$`: ángulos `$60^\circ$`, `$180^\circ$` y `$300^\circ$`; centroide `$\sigma_a=\dfrac{-1-1-1}{3}=-1$`.
 3. **Ruptura.** No hay: solo existe un polo en el eje real y ningún cero.
 4. **Ángulo de salida del polo `$-1+2j$`.** Desde el polo en `$-1$` y desde el conjugado `$-1-2j$` llegan segmentos que forman `$90^\circ$` cada uno con ese polo: `$\theta=180^\circ-(90^\circ+90^\circ)=0^\circ$`. Las ramas complejas salen **horizontalmente hacia la derecha**.
