@@ -5,6 +5,8 @@ const params = new URLSearchParams(location.search);
 const src = new URL("https://erp-app.aetel.org/custom/externalaccess/public/impresion.php");
 
 src.searchParams.set("embed", "1");
+// El iframe enviará su altura solo a este origen (el servidor lo valida contra su lista).
+src.searchParams.set("po", location.origin);
 
 const reglas = {
 	origen: /^[a-z0-9-]{1,20}$/,
