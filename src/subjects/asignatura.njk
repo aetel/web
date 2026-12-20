@@ -40,7 +40,7 @@ eleventyComputed:
 		<h2>Documentos</h2>
 		<ul class="simple-list">
 		{% for d in a.apuntes %}
-			<li>{{ d.titulo }}: <a href="{{ d.pdf }}" target="_blank" rel="noopener">PDF</a> · <a href="{{ d.tex }}" download>fuentes TeX</a></li>
+			<li>{{ d.titulo }}: <a href="{{ d.pdf }}" target="_blank" rel="noopener">PDF</a>{% if d.tex %} · <a href="{{ d.tex }}" download>fuentes TeX</a>{% endif %}</li>
 		{% endfor %}
 		</ul>
 		{% endif %}

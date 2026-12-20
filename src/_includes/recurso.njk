@@ -29,8 +29,8 @@ js:
 			<ul>
 			{% for r in refs %}
 				{% for d in asig.apuntes %}{% if d.id == r.doc %}
-				<li><a href="{{ d.pdf }}#page={{ r.pagina }}" target="_blank" rel="noopener">{{ d.titulo }}, pág. {{ r.pagina }}</a>{% if r.texto %}: {{ r.texto }}{% endif %}
-					· <a href="{{ d.tex }}" download>fuentes TeX</a></li>
+				<li><a href="{{ d.pdf }}#page={{ r.pagina }}" target="_blank" rel="noopener">{{ d.titulo }}, pág. {{ r.pagina }}</a>{% if r.texto %}: {{ r.texto }}{% endif %}{% if d.tex %}
+					· <a href="{{ d.tex }}" download>fuentes TeX</a>{% endif %}</li>
 				{% endif %}{% endfor %}
 			{% endfor %}
 			</ul>

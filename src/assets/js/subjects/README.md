@@ -26,6 +26,7 @@ widgets/           una carpeta por asignatura (mismo id que src/subjects/<id>/)
   progreso.js        panel "Mi progreso"
   sbm/               microprocesadores (index.js)
   sistemas-control/  index.js reúne: tema2, ejercicios, discreto, lazo, anatomia, juego, p3_rp (práctica 3), p4_barrido, p4_prueba (práctica 4)
+                     ev34.js: ejercicios evaluables de los temas 3 y 4 (ev34-ldr, ev34-pi, ev34-truxal, ev34-comprobar; se configuran con data-cfg JSON)
 ```
 
 Figuras en una página: `<div data-widget="figura" data-fig='{"tipo":"lugar","dominio":"z","num":[...],"den":[...],"Kmax":100,"marcas":[...]}'></div>`.

@@ -9,6 +9,7 @@
     "items": [
       { "label": "AETEL-partdb", "url": "https://partdb.aetel.org" },
       { "label": "Tienda", "url": "/pedido" },
+      { "label": "Impresión 3D", "url": "/impresion3d" },
       { "label": "Material para el estudio", "url": "/subjects/" },
       { "label": "Talleres", "url": "/talleres/" },
       { "label": "Emuladores", "url": "/emuladores/" }

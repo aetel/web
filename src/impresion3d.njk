@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: Impresión 3D — AETEL
+description: Solicita una impresión 3D en AETEL: sube tu archivo laminado, recibe un presupuesto y la Junta se encarga del resto.
+lang: es
+css:
+  - /assets/css/paginas/formulario.css
+js:
+  - /assets/js/paginas/iframe-altura.js
+  - /assets/js/paginas/impresion3d.js
+---
+
+<section class="hero"><div class="container">
+  <p class="breadcrumb"><a href="/">Inicio</a> / Impresión 3D</p>
+  <h1>Impresión 3D</h1>
+  <p class="lede">
+    Lamina tu modelo en nuestro <a href="https://slicer.aetel.org">laminador</a>,
+    envíalo y la Junta te enviará un presupuesto. La factura se calcula
+    a coste de material y tiempo de máquina con el consumo real de la impresión.
+  </p>
+</div></section>
+
+<section class="section"><div class="container">
+
+  <div class="aetel-form">
+    <iframe
+      id="aetel-impresion-frame"
+      data-form-embed
+      src="https://erp-app.aetel.org/custom/externalaccess/public/impresion.php?embed=1"
+      title="Solicitud de impresión 3D de AETEL"
+      loading="lazy"
+      scrolling="no"
+      frameborder="0">
+      Cargando…
+    </iframe>
+  </div>
+
+  <p>
+    El precio mostrado es una <strong>estimación</strong>: la factura final se
+    calcula con el consumo real. Los socios con la cuota vigente tienen una rebaja
+    en el material. Si tienes cualquier duda, escribe a la Junta Directiva en
+    <a href="mailto:junta@aetel.org">junta@aetel.org</a>.
+  </p>
+
+</div></section>

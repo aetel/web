@@ -9,11 +9,11 @@ keywords: [evaluable, temas 3 y 4, doble integrador, regulador proporcional, reg
 
 El formato del evaluable es siempre el mismo: **un ejercicio de lugar de las raíces** (continuo, con un regulador sencillo y una planta de orden bajo) y **un diseño directo por Truxal** (discreto). Los ejercicios que siguen son del mismo estilo con otros datos. Hay también un [test con datos aleatorios](/subjects/sistemas-control/t34-evaluable-test/) para repetirlos.
 
-Una nota práctica: el enunciado suele decir *«considere siempre aplicables las expresiones de los sistemas canónicos y use `$L(0{,}05)\approx-3$`»*. Quiere decir que `$t_s=3/\sigma$` (no `$\pi/\sigma$`), que se resuelve con la condición modular o con la ecuación característica y que no se espera ninguna aproximación más fina. **Usa la que dé el enunciado.**
+Una nota práctica: el enunciado suele decir *«considere siempre aplicables las expresiones de los sistemas canónicos y use `$L(0{,}05)\approx-3$`»*. Quiere decir que `$t_s=3/\sigma$` (no `$\pi/\sigma$`), que se resuelve con la condición modular o con la ecuación característica y que no se espera ninguna aproximación más fina. **Debe utilizarse la que indique el enunciado.**
 
 ## Ejercicio 1: doble integrador con regulador P y D
 
-Un sistema continuo con realimentación unitaria tiene una planta formada por un doble integrador con ganancia significativa 4, `$G(s)=\dfrac{4}{s^2}$`. Con un regulador proporcional `$K_p$`: (1) calcula la ganancia con la que el sistema oscila de forma permanente con una frecuencia de 3 rad/s; (2) obtén los valores de ganancia positiva con los que el sistema es estable en términos absolutos. Con un regulador derivativo `$K_ds$`: (3) calcula `$K_d$` para un tiempo de establecimiento de 0,5 s.
+Un sistema continuo con realimentación unitaria tiene una planta formada por un doble integrador con ganancia significativa 4, `$G(s)=\dfrac{4}{s^2}$`. Con un regulador proporcional `$K_p$`: (1) calcule la ganancia con la que el sistema oscila de forma permanente con una frecuencia de 3 rad/s; (2) obtenga los valores de ganancia positiva con los que el sistema es estable en términos absolutos. Con un regulador derivativo `$K_ds$`: (3) calcule `$K_d$` para un tiempo de establecimiento de 0,5 s.
 
 <details>
 <summary>Ver solución</summary>
@@ -33,7 +33,7 @@ Un sistema continuo con realimentación unitaria tiene una planta formada por un
 
 ## Ejercicio 2: el mismo doble integrador con un regulador PD
 
-Con la misma planta, se usa `$F(s)=K_p(1+T_ds)$`. Calcula `$K_p$` y `$T_d$` para que los polos de lazo cerrado queden en `$s=-3\pm3j$`.
+Con la misma planta, se usa `$F(s)=K_p(1+T_ds)$`. Calcule `$K_p$` y `$T_d$` para que los polos de lazo cerrado queden en `$s=-3\pm3j$`.
 
 <details>
 <summary>Ver solución</summary>
@@ -47,20 +47,20 @@ Los polos deseados corresponden al polinomio `$(s+3)^2+9=s^2+6s+18$`. Igualando 
 - `$4K_p=18$` ⇒ **`$K_p=4{,}5$`**.
 - `$4K_pT_d=6$` ⇒ `$T_d=\dfrac{6}{18}=$` **0,333 s**.
 
-Así `$\omega_n=\sqrt{18}=4{,}24$ rad/s` y `$\zeta=3/4{,}24=0{,}707$` (sobreimpulso del 4,3 %), con `$t_s\approx3/3=1$ s`. Por comparación directa se llega más rápido que con ángulos y módulos, pero se puede comprobar con la condición angular: en `$s_r=-3+3j$` el cero está en `$-1/T_d=-3$`, el doble polo del origen aporta `$2\cdot135^\circ=270^\circ$` y el cero `$90^\circ$`: `$90-270=-180^\circ$` ✓.
+Así `$\omega_n=\sqrt{18}=4{,}24$ rad/s` y `$\zeta=3/4{,}24=0{,}707$` (sobreimpulso del 4,3 %), con `$t_s\approx3/3=1$ s`. Por comparación directa se llega más rápido que con ángulos y módulos, pero se puede comprobar con la condición angular: en `$s_r=-3+3j$` el cero está en `$-1/T_d=-3$`, el doble polo del origen aporta `$2\cdot135^\circ=270^\circ$` y el cero `$90^\circ$`: `$90-270=-180^\circ$`, que verifica la condición angular.
 
 </details>
 
 ## Ejercicio 3: Truxal con tiempo de pico, sobreimpulso y error nulo
 
-Un sistema realimentado unitariamente incluye un regulador `$F(z)$` y una planta con equivalente discreto `$B_0G(z)=\dfrac{0{,}4\,z}{z-0{,}6}$` para `$T=50$` ms. Calcula `$F(z)$`, en forma polinomial y factorizada, para: error nulo ante escalón, intervalo de pico de 240 ms y sobreimpulso máximo del 20 %.
+Un sistema realimentado unitariamente incluye un regulador `$F(z)$` y una planta con equivalente discreto `$B_0G(z)=\dfrac{0{,}4\,z}{z-0{,}6}$` para `$T=50$` ms. Calcule `$F(z)$`, en forma polinomial y factorizada, para: error nulo ante escalón, intervalo de pico de 240 ms y sobreimpulso máximo del 20 %.
 
 <details>
 <summary>Ver solución</summary>
 
 **Aplicabilidad.** Entrada escalón y un equivalente con polos y ceros dentro del círculo unidad (`$0{,}6$` y `$0$`): se puede aplicar.
 
-**Modelo y causalidad.** Se usa el canónico de 2.º orden, `$M(z)=\dfrac{K_M}{z^2-2\lvert p\rvert\cos\varphi\,z+\lvert p\rvert^2}$`. Causalidad: `$\deg D_M-\deg N_M=2\ge\deg D_{BG}-\deg N_{BG}=1-1=0$`. ✓ No hace falta ningún retardo.
+**Modelo y causalidad.** Se usa el canónico de 2.º orden, `$M(z)=\dfrac{K_M}{z^2-2\lvert p\rvert\cos\varphi\,z+\lvert p\rvert^2}$`. Causalidad: `$\deg D_M-\deg N_M=2\ge\deg D_{BG}-\deg N_{BG}=1-1=0$`. No hace falta ningún retardo.
 
 **Dinámica.** `$k_p=\operatorname{round}(t_p/T)=\operatorname{round}(240/50)=5$` ⇒ `$\varphi=\pi/k_p=0{,}6283$ rad`. De `$M_p=\lvert p\rvert^{\pi/\varphi}=\lvert p\rvert^{k_p}$`:
 
@@ -84,7 +84,7 @@ El integrador en `$z=1$` aparece solo, y el cero en `$0{,}6$` y el polo en `$0$`
 
 ## Ejercicio 4: Truxal de primer orden con tiempo de establecimiento
 
-Con `$B_0G(z)=\dfrac{0{,}6\,z}{z-0{,}7}$` y `$T=0{,}1$ s`, diseña `$F(z)$` para error nulo ante escalón y `$t_s=0{,}8$ s` sin oscilación. Escribe también la ecuación en diferencias.
+Con `$B_0G(z)=\dfrac{0{,}6\,z}{z-0{,}7}$` y `$T=0{,}1$ s`, diseñe `$F(z)$` para error nulo ante escalón y `$t_s=0{,}8$ s` sin oscilación. Escriba también la ecuación en diferencias.
 
 <details>
 <summary>Ver solución</summary>
