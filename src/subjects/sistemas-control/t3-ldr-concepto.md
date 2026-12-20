@@ -11,7 +11,7 @@ keywords: [lugar de las raíces, LDR, Evans, ganancia de lazo, ecuación caracte
 
 La respuesta temporal de un sistema de control queda determinada por la posición de sus **polos de lazo cerrado**, que son las raíces de la ecuación característica. En un lazo con un parámetro ajustable (casi siempre una ganancia proporcional `$K$`), esos polos **se mueven al cambiar `$K$`**. La pregunta es: ¿cómo?
 
-Si la cadena abierta es `$CA(w)=K\,\dfrac{N(w)}{D(w)}$`, con `$w=s$` en continuo o `$w=z$` en discreto, el lazo cerrado y su ecuación característica son
+Si la cadena abierta es `$CA(w)=K\,\dfrac{N(w)}{D(w)}$`, con `$w=s$` en continuo o `$w=z$` en discreto, donde `$D$` es un polinomio de grado `$n$` (`$n$` polos) y `$N$` un polinomio de grado `$m$` (`$m$` ceros finitos), el lazo cerrado y su ecuación característica son
 
 <p class="eq" data-tex>M(w)=\frac{K\,G(w)}{1+CA(w)}\qquad\qquad D_M(w)=D(w)+K\,N(w)=0</p>
 

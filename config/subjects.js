@@ -35,5 +35,12 @@ export default function (eleventyConfig) {
 		}));
 	});
 
+	// Página anterior y siguiente dentro de una asignatura, en el orden del campo "orden".
+	eleventyConfig.addFilter("vecinos", (items, id, url) => {
+		const lista = items.filter((p) => p.data.asignatura === id).sort(porOrden);
+		const i = lista.findIndex((p) => p.url === url);
+		return { prev: i > 0 ? lista[i - 1] : null, next: i >= 0 && i < lista.length - 1 ? lista[i + 1] : null };
+	});
+
 	eleventyConfig.addFilter("subtema", (p) => String(p.data.tema || "").split(SEP_TEMA)[1] || "");
 }

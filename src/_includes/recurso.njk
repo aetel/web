@@ -36,5 +36,11 @@ js:
 			</ul>
 		</aside>
 		{% endif %}
+
+		{% set vec = collections.recursos | vecinos(asignatura, page.url) %}
+		<nav class="asig-pager" aria-label="Navegación entre páginas">
+			{% if vec.prev %}<a class="asig-pager-prev" href="{{ vec.prev.url }}"><span>← Anterior</span><strong>{{ vec.prev.data.title }}</strong></a>{% else %}<span></span>{% endif %}
+			{% if vec.next %}<a class="asig-pager-next" href="{{ vec.next.url }}"><span>Siguiente →</span><strong>{{ vec.next.data.title }}</strong></a>{% endif %}
+		</nav>
 	</div>
 </section>
