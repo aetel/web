@@ -13,6 +13,7 @@ import { JUEGO_WIDGETS } from "./juego.js";
 import { T4_WIDGETS } from "./t4.js";
 import { T1_WIDGETS } from "./t1.js";
 import { EV34_WIDGETS } from "./ev34.js";
+import { EV34_EXTRA_WIDGETS } from "./ev34_extra.js";
 
 export const SISTEMAS_CONTROL_WIDGETS = {
 	...TEMA2_WIDGETS,
@@ -28,5 +29,6 @@ export const SISTEMAS_CONTROL_WIDGETS = {
 	...JUEGO_WIDGETS,
 	...T4_WIDGETS,
 	...T1_WIDGETS,
-	...EV34_WIDGETS
+	...EV34_WIDGETS,
+	...EV34_EXTRA_WIDGETS
 };

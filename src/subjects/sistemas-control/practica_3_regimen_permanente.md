@@ -25,7 +25,7 @@ Datos de entrada: escalón de amplitud `$R=4$` rad/s en `$t=0$`, perturbación e
 
 **La cadena abierta.** `$CA(s)=F\,G\,H=K\cdot\dfrac{3}{0{,}5s+1}$`. Su **ganancia estática** es `$K_0[CA]=CA(0)=3K$`. Con `$K=1$`, `$K_0[CA]=3$`. Como `$CA(s)$` no tiene polos en `$s=0$` (no hay integradores), el sistema es de **tipo 0** y la constante de error de posición es `$K_p=K_0[CA]=3$`.
 
-**Por qué se puede aplicar la teoría de RP en `$t\to5$` s.** El polo de lazo cerrado está en `$s=-(1+3K)/0{,}5=-8$`, con constante de tiempo `$\tau_{lc}=0{,}5/4=0{,}125$ s` y `$t_s\approx 0{,}39$ s`: mucho antes de 5 s. Cuando aparece la perturbación, el sistema ya está en RP.
+**Por qué se puede aplicar la teoría de RP en `$t\to5$` s.** El polo de lazo cerrado está en `$s=-(1+3K)/0{,}5=-8$`, con constante de tiempo `$\tau_{lc}=0{,}5/4=0{,}125$` s y `$t_s\approx 0{,}39$` s: mucho antes de 5 s. Cuando aparece la perturbación, el sistema ya está en RP.
 
 **Escalón de referencia (perturbación nula):**
 
@@ -120,7 +120,7 @@ El simulador siguiente reproduce las tablas: cambia el sistema, la ganancia y la
 
 **Apartado 27: comparar las tablas 7 y 6 (tipo 1 frente a tipo 0).** Con el integrador, el error ante escalón pasa de 0,625 a **0** (incluso con perturbación), y el error ante rampa pasa de ∞ a **0,5** (finito). La pendiente de la salida es la de la entrada (1).
 
-**Apartado 28: variaciones en el régimen transitorio.** El integrador cambia la dinámica: los polos de lazo cerrado pasan a `$0{,}952\pm j0{,}085$` (módulo 0,956, muy cerca del círculo unidad). `$t_s\approx71\cdot0{,}05=3{,}6$ s` (frente a 0,39 s con K = 1) y aparece sobreimpulso (`$M_p\approx21$ %`, `$t_p\approx1{,}8$ s`). Se gana precisión en RP a cambio de rapidez y amortiguamiento.
+**Apartado 28: variaciones en el régimen transitorio.** El integrador cambia la dinámica: los polos de lazo cerrado pasan a `$0{,}952\pm j0{,}085$` (módulo 0,956, muy cerca del círculo unidad). `$t_s\approx71\cdot0{,}05=3{,}6$` s (frente a 0,39 s con K = 1) y aparece sobreimpulso (`$M_p\approx21$` %, `$t_p\approx1{,}8$` s). Se gana precisión en RP a cambio de rapidez y amortiguamiento.
 
 **Apartado 29: promoción a tipo 1.** Un regulador integral anula el error ante escalón, también con perturbación, y convierte el error ante rampa de infinito en finito. A cambio, el transitorio es más lento y oscilatorio, y hay un límite de ganancia por encima del cual el lazo se vuelve inestable.
 

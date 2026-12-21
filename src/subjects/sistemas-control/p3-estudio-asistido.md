@@ -85,7 +85,7 @@ Se lee así: en tipo 1, `$CA(0)=\infty$` y el error ante escalón es `$R/(1+\inf
 
 El regulador `$F(z)=0{,}03333/(z-1)$` añade un polo en `$z=1$`: el sistema es de **tipo 1**. Ante escalón, error 0 también con perturbación. Ante rampa, `$K_v=\dfrac{0{,}03333\cdot 3}{0{,}05}=2$`, `$e=S/K_v=0{,}5$`. (El factor 3 es la ganancia estática del motor muestreado, `$BG(1)$`, y `$T$` divide: es lo que cambia al pasar a z.)
 
-**Qué debes concluir.** El integrador anula el error ante escalón y hace finito el de la rampa, a costa de un transitorio mucho más lento (`$t_s\approx3{,}6$ s` frente a 0,4 s) y con sobreimpulso (`$M_p\approx21$ %`).
+**Qué debes concluir.** El integrador anula el error ante escalón y hace finito el de la rampa, a costa de un transitorio mucho más lento (`$t_s\approx3{,}6$` s frente a 0,4 s) y con sobreimpulso (`$M_p\approx21$` %).
 
 Reproduce las tres partes en el simulador (cambia el sistema, la ganancia y las entradas):
 

@@ -13,6 +13,16 @@ refs:
 
 **Enunciado.** El EQD de una planta continua para un periodo de muestreo de 100 ms es `$B_0G(z)=\dfrac{0{,}6173}{z-0{,}9753}$` (rpm/V). Se realimenta unitariamente con un regulador PI en la cadena directa. Calcule los parámetros de sintonía `$(K_p,\,T_i)$` que permitan conseguir, para entrada escalón unitario, **error nulo en régimen permanente, tiempo de establecimiento de 6 s y máximo sobreimpulso del 10 %**. Se considerarán siempre aplicables las expresiones de caracterización de la respuesta temporal de sistemas canónicos, aunque no lo sean; la integral se aproxima por la regla de Tustin y `$L(0{,}05)\approx-\pi$`.
 
+**Conceptos que intervienen.**
+
+- *Por qué un PI.* La planta es de tipo 0: ante un escalón, un regulador proporcional deja un error permanente distinto de cero. El integrador del PI lo anula. Además, el cero del PI es un parámetro libre que permite colocar los polos exactamente donde se quiere.
+- *De las especificaciones al plano.* El tiempo de establecimiento fija el módulo del polo deseado (`$\lvert z_r\rvert=e^{-\pi/k_s}$`) y el sobreimpulso fija su fase. Se obtiene un punto concreto `$z_r$` del plano `$z$`.
+- *Condición angular.* Un punto pertenece al LDR solo si los ángulos de los polos y ceros hasta él suman `$-180^\circ$`. Se impone para `$z_r$` y se despeja la posición del cero del PI: es el cero el que «dobla» la rama para que pase por `$z_r$`.
+- *Condición modular.* Una vez que `$z_r$` está en el lugar, la ganancia `$K$` que sitúa allí el polo sale del cociente de distancias.
+- *Tustin.* Pasa de `$(K,c)$` a `$(K_p,T_i)$`, que son los parámetros del PI que se programan.
+
+*Dónde repasarlo:* [sintonía con el LDR](/subjects/sistemas-control/t4-pid-sintonia/), [acciones P, I y D](/subjects/sistemas-control/t4-pid-acciones/) y [interpretación del LDR](/subjects/sistemas-control/t3-ldr-interpretacion/).
+
 **Compruebe sus resultados** antes de consultar la solución:
 
 <div data-widget="ev34-comprobar" data-cfg='{"items":[{"etq":"Módulo del polo deseado |z_r|","valor":0.949,"tol":0.002},{"etq":"Fase del polo deseado φ","valor":0.0714,"tol":0.02,"unidad":"rad"},{"etq":"Posición del cero del regulador c","valor":0.9094,"tol":0.003},{"etq":"Ganancia K de F(z) = K(z−c)/(z−1)","valor":0.1331,"tol":0.02},{"etq":"Tᵢ","valor":1.054,"tol":0.02,"unidad":"s"},{"etq":"Kp","valor":0.1271,"tol":0.02}]}'></div>
@@ -49,6 +59,6 @@ La condición angular `$\Phi-\varphi_1-\varphi_2=-180^\circ$` exige que el cero 
 
 **Resultado: `$K_p=0{,}127$` y `$T_i=1{,}05$ s.**
 
-**Comprobación.** Los polos de lazo cerrado resultan exactamente `$0{,}9466\pm0{,}0677j$` y el valor final es 1. Al simular, sin embargo, el sobreimpulso real es de aproximadamente el 19 % y `$t_s\approx5{,}1$ s`: el cero del regulador (`$z=0{,}909$`), muy próximo a los polos, modifica la respuesta respecto de la de un sistema canónico sin ceros. Por eso el enunciado indica que se apliquen las expresiones canónicas «aunque no lo sean»: el diseño se realiza únicamente con el polo pedido.
+**Comprobación.** Los polos de lazo cerrado resultan exactamente `$0{,}9466\pm0{,}0677j$` y el valor final es 1. Al simular, sin embargo, el sobreimpulso real es de aproximadamente el 19 % y `$t_s\approx5{,}1$` s: el cero del regulador (`$z=0{,}909$`), muy próximo a los polos, modifica la respuesta respecto de la de un sistema canónico sin ceros. Por eso el enunciado indica que se apliquen las expresiones canónicas «aunque no lo sean»: el diseño se realiza únicamente con el polo pedido.
 
 </details>

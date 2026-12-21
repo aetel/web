@@ -34,7 +34,7 @@ El numerador de `$F$` **contiene el denominador de la planta**, así que su polo
 
 <p class="eq" data-tex>F(s)=-\frac{R_2}{R_1}\,\frac{sC_1R_1+1}{sC_2R_2+1}</p>
 
-Basta igualar: `$R_1C_1=0{,}2$` s (cero), `$R_2C_2=0{,}5$` s (polo) y `$R_2/R_1=0{,}25$` (ganancia). Por ejemplo, `$C_1=10\,\mu$F` y `$R_1=20\,\mathrm{k}\Omega$`; `$R_2=5\,\mathrm{k}\Omega$` y `$C_2=100\,\mu$F`. El signo menos del inversor se compensa con otra etapa inversora o con el signo de la realimentación del sistema.
+Basta igualar: `$R_1C_1=0{,}2$` s (cero), `$R_2C_2=0{,}5$` s (polo) y `$R_2/R_1=0{,}25$` (ganancia). Por ejemplo, `$C_1=10\,\mu$`F y `$R_1=20\,\mathrm{k}\Omega$`; `$R_2=5\,\mathrm{k}\Omega$` y `$C_2=100\,\mu$`F. El signo menos del inversor se compensa con otra etapa inversora o con el signo de la realimentación del sistema.
 
 ## 3. El mismo diseño en discreto
 

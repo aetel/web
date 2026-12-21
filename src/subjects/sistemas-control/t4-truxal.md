@@ -11,50 +11,111 @@ El método de Truxal es el método directo aplicado a un **sistema realimentado 
 
 Antes de empezar conviene tener presentes las ventajas respecto a un regulador analógico: cambiar un parámetro es cambiar una línea de código (**flexibilidad**) y un `$F(z)$` complicado no es más difícil de implementar que uno sencillo (**programación**).
 
-## 1. De M a F
+## 0. La idea en cuatro frases
 
-Con realimentación unitaria, el lazo cerrado es
+1. La **planta** `$BG$` es lo que se quiere controlar (por ejemplo, un motor). Viene dada y no se puede cambiar.
+2. El **modelo** `$M$` es el comportamiento que se quiere para el conjunto completo: entra la referencia `$r$` y sale `$c$`. Lo escribes tú a partir de lo que pide el enunciado.
+3. El **regulador** `$F$` es el programa que hay que diseñar para que la planta se comporte como `$M$`.
+4. Orden de trabajo: se piden unos objetivos, con ellos se escribe `$M$`, y con `$M$` y la planta se despeja `$F$`.
 
-<p class="eq" data-tex>M=\frac{N_M}{D_M}=\frac{F\,B G}{1+F\,B G}\quad\Longrightarrow\quad F=\frac{M}{BG\,(1-M)}=\frac{N_M\,D_{BG}}{N_{BG}\,(D_M-N_M)}</p>
+## 1. De dónde salen las fórmulas
 
-Aquí `$BG=N_{BG}/D_{BG}$` es el equivalente discreto de la planta. Observa tres cosas de esa fórmula, porque explican casi todos los detalles del método:
+Sigue la señal por el lazo, bloque a bloque. Un bloque multiplica lo que le entra.
 
-- En el numerador aparece `$D_{BG}$` y en el denominador `$N_{BG}$`: el regulador **cancela los polos y ceros de la planta**, igual que en lazo abierto. En el lazo cerrado resultante solo quedan los polos de `$M$`.
-- El denominador contiene `$D_M-N_M$`. Si `$M(1)=1$` entonces `$D_M(1)-N_M(1)=0$` y `$F$` tiene **un polo en `$z=1$`: un integrador**. Es exactamente el integrador que garantiza el error nulo, y aparece solo.
-- El regulador sale con una **estructura** que no se elige: es la que haga falta para que el lazo cumpla el modelo.
+| Paso | Qué ocurre | Ecuación |
+|---|---|---|
+| Restador | El error es lo que quiero menos lo que tengo | `$E=R-C$` |
+| Regulador | A partir del error decide la acción | `$A=F\,E$` |
+| Planta | Recibe la acción y produce la salida | `$C=BG\,A$` |
 
-Si la realimentación **no** es unitaria, con `$H$` constante:
+Se meten unas ecuaciones dentro de otras:
 
-<p class="eq" data-tex>F=\frac{M}{BG-BGH\cdot M}=\frac{N_M\,D_{BG}}{N_{BG}\,(D_M-H\,N_M)}</p>
+<p class="eq" data-tex>C=BG\cdot F\cdot(R-C)\;\Rightarrow\;C=F\,BG\,R-F\,BG\,C\;\Rightarrow\;C\,(1+F\,BG)=F\,BG\,R</p>
+
+`$M$` se define como salida dividida entre referencia:
+
+<p class="eq" data-tex>M=\frac{C}{R}=\frac{F\,BG}{1+F\,BG}</p>
+
+Ahora `$M$` se conoce (la has elegido) y falta `$F$`. Se despeja:
+
+<p class="eq" data-tex>M\,(1+F\,BG)=F\,BG\;\Rightarrow\;M=F\,BG-M\,F\,BG=F\,BG\,(1-M)\;\Rightarrow\;F=\frac{M}{BG\,(1-M)}</p>
+
+Cada función es una fracción: `$M=N_M/D_M$` y `$BG=N_{BG}/D_{BG}$` (`$N$` es el numerador y `$D$` el denominador). Como `$1-M=(D_M-N_M)/D_M$`, los dos `$D_M$` se van al dividir `$M$` entre `$1-M$`:
+
+<p class="eq" data-tex>F=\frac{N_M}{D_M-N_M}\cdot\frac{D_{BG}}{N_{BG}}</p>
+
+Qué significa cada trozo:
+
+- `$D_{BG}/N_{BG}$` es la planta **puesta del revés**. Al multiplicar `$F$` por la planta, ambas se anulan (se cancelan sus polos y ceros). Es como deshacer lo que hace la planta para poder imponer otro comportamiento.
+- `$N_M/(D_M-N_M)$` es el comportamiento nuevo, el que has pedido.
+- Si quieres que la salida termine valiendo lo mismo que la referencia, pides `$M(1)=1$`, es decir, `$N_M(1)=D_M(1)$`. Entonces `$D_M-N_M$` vale cero en `$z=1$`: `$F$` tiene un factor `$(z-1)$` abajo. Eso es un **integrador**, que sigue corrigiendo mientras quede error.
+
+**Si hay un sensor de ganancia `$H$` en la realimentación**, el error es `$E=R-H\,C$`. Repitiendo los mismos pasos:
+
+<p class="eq" data-tex>M=\frac{F\,BG}{1+F\,BG\,H}\;\Rightarrow\;F=\frac{M}{BG\,(1-H\,M)}=\frac{N_M\,D_{BG}}{N_{BG}\,(D_M-H\,N_M)}</p>
+
+## 1b. Cómo pasar la planta a discreta
+
+El computador solo actúa cada `$T$` segundos y mantiene la acción constante entre medias (retenedor de orden cero, ZOH). `$B_0G(z)$` describe la planta vista así.
+
+<p class="eq" data-tex>B_0G(z)=(1-z^{-1})\;\mathcal{Z}\!\left[\frac{G(s)}{s}\right]</p>
+
+Para una planta de primer orden `$G(s)=K/(\tau s+1)$` basta con dos cuentas:
+
+1. `$a=e^{-T/\tau}$`. Es el polo discreto.
+2. `$b=K\,(1-a)$`. Es el numerador.
+
+El resultado es `$B_0G(z)=b/(z-a)$`. Con `$K=3$`, `$\tau=0{,}25$` s y `$T=0{,}05$` s: `$a=0{,}8187$`, `$b=0{,}5439$`.
+
+En Matlab: `BG = c2d(G, T, 'zoh')`. La explicación completa está en [Equivalente discreto, apartado 3](/subjects/sistemas-control/t1-muestreados/) y se puede probar en la [herramienta](/subjects/sistemas-control/t1-herramienta/).
 
 ## 2. Cómo se fija el modelo M(z)
 
-El modelo se construye en dos partes. Las **especificaciones dinámicas** fijan el denominador `$D_M$` (dónde están los polos). Las **estáticas** fijan el numerador `$N_M$` (la ganancia). Se usan dos modelos canónicos, que cubren casi todos los casos:
+Primero hay que conocer las palabras:
 
-| Dinámica | Modelo | Polos |
+| Símbolo | Qué es |
+|---|---|
+| `$k$` | Número de muestra. La muestra `$k$` ocurre en el tiempo `$t=kT$` |
+| `$k_s$` | Cuántas muestras tarda la salida en quedarse cerca (a un 5 %) del valor final. `$k_s=t_s/T$` |
+| `$k_p$` | En qué muestra llega el pico más alto. `$k_p=t_p/T$` |
+| `$M_p$` | Cuánto se pasa el pico respecto al valor final (0,25 es un 25 %) |
+| `$p$` | Polo del modelo. Decide la rapidez y si hay oscilación |
+| `$K_M$` | Numerador del modelo. Decide en qué valor termina la salida |
+
+El modelo tiene dos partes. El **denominador** decide *cómo* llega la salida (rapidez y oscilación). El **numerador** `$K_M$` decide *adónde* llega.
+
+| Qué se pide | Modelo | Cómo se calculan los polos |
 |---|---|---|
-| Sobreamortiguada (sin oscilar) | `$M(z)=\dfrac{K_M}{z-p}$` | `$p=e^{-\pi/k_s}$` (de `$k_s$` en muestras) |
-| Subamortiguada | `$M(z)=\dfrac{K_M}{z^2-2\lvert p\rvert\cos\varphi\,z+\lvert p\rvert^2}$` | `$\varphi=\pi/k_p$`, `$\lvert p\rvert=M_p^{1/k_p}$` |
+| Sin oscilación | `$M(z)=\dfrac{K_M}{z-p}$` | `$p=e^{-\pi/k_s}$` |
+| Con sobreimpulso y pico | `$M(z)=\dfrac{K_M}{z^2-2\lvert p\rvert\cos\varphi\,z+\lvert p\rvert^2}$` | `$\varphi=\pi/k_p$`, `$\lvert p\rvert=M_p^{1/k_p}$` |
 
-De las especificaciones dinámicas del tema 2 se deduce todo lo que hace falta: `$k_p=\pi/\varphi$` (muestra del pico), `$M_p=\lvert p\rvert^{\pi/\varphi}=\lvert p\rvert^{k_p}$` (sobreimpulso relativo) y `$k_s=-\pi/\ln\lvert p\rvert$` (con `$L(0{,}05)\approx-\pi$`). Si el enunciado da tiempos en segundos, se pasan a muestras con `$k=t/T$`.
+**Por qué `$p=e^{-\pi/k_s}$`.** En el modelo sin oscilación, la distancia al valor final se multiplica por `$p$` en cada muestra. Tras `$k_s$` muestras queda `$p^{k_s}$`. Se quiere que quede un 5 % o menos. El curso usa `$p^{k_s}=e^{-\pi}=0{,}043$`. Despejando sale la fórmula. Si el enunciado manda usar `$L(0{,}05)\approx-3$`, se escribe 3 en lugar de `$\pi$`.
 
-**La ganancia `$K_M$`** sale de la especificación estática. Para entrada escalón, el error en régimen permanente cumple `$e_{rp}=1-H(1)\,M(1)$` (con `$e=r-v$`), así que
+**Cuánto vale `$K_M$`.** Cuando todo se ha parado, la salida vale `$M(1)$` veces el escalón de entrada (poner `$z=1$` significa «esperar mucho»). Entonces:
 
-<p class="eq" data-tex>M(1)=\frac{1-e_{rp}}{H(1)}\;\Rightarrow\;K_M=M(1)\cdot D_M(1)</p>
-
-Con `$e_{rp}=0$` y `$H=1$`, `$M(1)=1$` y `$K_M=D_M(1)$`. Lee bien el enunciado: «`$c(\infty)=r(\infty)$`» pide `$M(1)=1$` aunque `$H\neq1$`, mientras que «error nulo» sobre `$e=r-v$` pide `$M(1)=1/H(1)$`.
+- Sin error (`$H=1$`): `$M(1)=1$`, es decir, `$K_M=D_M(1)$`. En primer orden, `$K_M=1-p$`.
+- Con error `$e_{rp}$` y sensor `$H$`: `$M(1)=(1-e_{rp})/H(1)$` y `$K_M=M(1)\cdot D_M(1)$`.
+- Si el enunciado pide `$c(\infty)=r(\infty)$`, pide `$M(1)=1$` aunque `$H\neq1$`.
 
 ## 3. Causalidad: cuántos retardos hay que añadir
 
-Un regulador realizable (causal) no puede necesitar muestras futuras: el grado de su denominador debe ser **al menos** el de su numerador. Traducido al modelo:
+**Causal** significa que el regulador solo usa lo que ya ha pasado o está pasando. No puede adivinar el futuro. Un `$F(z)$` es causal si el grado de su denominador es igual o mayor que el del numerador.
 
-> El retardo entrada-salida del modelo, `$\deg D_M-\deg N_M$`, no puede ser menor que el de la planta, `$\deg D_{BG}-\deg N_{BG}$`.
+El **grado relativo** es el grado de abajo menos el grado de arriba. Indica cuántas muestras tarda la salida en empezar a moverse. Ejemplos: `$0{,}4/(z-0{,}7)$` tiene `$1-0=1$`; `$0{,}4\,z/(z-0{,}6)$` tiene `$1-1=0$`.
 
-Si el modelo canónico no llega, `$F(z)$` sale **anticausal** y no se puede programar. La solución es **añadir polos en `$z=0$` al modelo**, es decir, retardos, que no modifican la forma de la respuesta, solo la desplazan. Hay que compensar ese desplazamiento al calcular los parámetros del modelo:
+La regla es:
 
-- Se añaden `$r=(\deg D_{BG}-\deg N_{BG})-n_0$` retardos, con `$n_0=1$` (modelo de 1.er orden) o `$n_0=2$` (de 2.º orden). Si sale negativo, no se añade ninguno.
-- Los tiempos medidos de la especificación incluyen esos retardos, así que el modelo se diseña con `$k_s'=k_s-r$` o `$k_p'=k_p-r$`.
-- El polinomio queda `$D_M(z)=z^r\,D_{M0}(z)$` y `$K_M$` se calcula con **este** `$D_M(1)$` (el factor `$z^r$` vale 1 en `$z=1$`).
+> El modelo no puede reaccionar antes que la planta: grado relativo del modelo `$\ge$` grado relativo de la planta.
+
+- Si se cumple, no se añade nada.
+- Si no se cumple, se añaden al modelo los retardos que falten (factores `$z$` en el denominador).
+
+Número de retardos: `$r=(\text{grado relativo de la planta})-n_0$`, con `$n_0=1$` (primer orden) o `$n_0=2$` (segundo orden). Si sale cero o negativo, `$r=0$`.
+
+Cuando se añaden retardos:
+
+- La salida empieza `$r$` muestras más tarde, así que se diseña con `$k_s'=k_s-r$` o `$k_p'=k_p-r$`.
+- `$D_M(z)=z^r\,D_{M0}(z)$`, donde `$D_{M0}$` es el denominador sin retardos. `$K_M$` no cambia por el factor `$z^r$`, porque vale 1 en `$z=1$`.
 
 ## 4. Procedimiento completo
 
@@ -67,16 +128,40 @@ Si el modelo canónico no llega, `$F(z)$` sale **anticausal** y no se puede prog
 
 ## Ejemplo A: primer orden con error nulo
 
-Planta `$BG(z)=\dfrac{0{,}4}{z-0{,}7}$`, `$T=0{,}2$` s, realimentación unitaria. Se pide error nulo ante escalón y `$t_s=1{,}6$` s sin oscilación.
+**Datos.** Planta `$BG(z)=\dfrac{0{,}4}{z-0{,}7}$`, `$T=0{,}2$` s, `$H=1$`.
 
-- Grado relativo de la planta: 1. Un modelo de primer orden también tiene 1: no hay que añadir retardos.
-- `$k_s=t_s/T=8$`, luego `$p=e^{-\pi/8}=0{,}6752$`.
-- Error nulo: `$M(1)=1$`, luego `$K_M=1-p=0{,}3248$` y `$M(z)=\dfrac{0{,}3248}{z-0{,}6752}$`.
-- `$D_M-N_M=(z-0{,}6752)-0{,}3248=z-1$`.
+**Objetivos.** (1) Terminar sin error ante un escalón. (2) Estar estabilizado en `$t_s=1{,}6$` s. (3) No oscilar.
 
-<p class="eq" data-tex>F(z)=\frac{0{,}3248\,(z-0{,}7)}{0{,}4\,(z-1)}=0{,}812\,\frac{z-0{,}7}{z-1}</p>
+**Paso 1. Elegir el tipo de modelo.** No se quiere oscilación, luego primer orden: `$M(z)=K_M/(z-p)$`. Esto cumple el objetivo 3: un polo real entre 0 y 1 hace que la salida suba sin pasarse.
 
-El integrador (`$z=1$`) ha aparecido solo y el cero en `$0{,}7$` cancela el polo de la planta. Como ecuación en diferencias: `$a[k]=a[k-1]+0{,}812\,e[k]-0{,}5684\,e[k-1]$`.
+**Paso 2. ¿Hay que añadir retardos?** No.
+
+- Planta: abajo grado 1, arriba grado 0. Grado relativo 1. La planta tarda una muestra en reaccionar.
+- Modelo: abajo grado 1, arriba grado 0. Grado relativo 1. El modelo también tarda una muestra.
+
+El modelo ya incluye ese retardo dentro de su propio `$z-p$`. `$r=1-1=0$`.
+
+**Paso 3. Rapidez (objetivo 2).** `$k_s=t_s/T=1{,}6/0{,}2=8$` muestras. Por tanto `$p=e^{-\pi/8}=0{,}6752$`.
+
+**Paso 4. Valor final (objetivo 1).** Se pide `$M(1)=K_M/(1-p)=1$`. Por tanto `$K_M=1-0{,}6752=0{,}3248$`.
+
+<p class="eq" data-tex>M(z)=\frac{0{,}3248}{z-0{,}6752}</p>
+
+**Paso 5. Comprobar que el modelo cumple.** Ante un escalón, `$c[k]=0{,}6752\,c[k-1]+0{,}3248$`:
+
+| Muestra `$k$` | 0 | 1 | 2 | 4 | 8 |
+|---|---|---|---|---|---|
+| Salida | 0 | 0,32 | 0,54 | 0,79 | 0,96 |
+
+La salida sube sin pasarse (objetivo 3), en la muestra 8 (1,6 s) está a menos del 5 % de 1 (objetivo 2) y termina en 1 (objetivo 1).
+
+**Paso 6. Sacar el regulador.** Con el modelo y la planta se calcula `$F$` (la planta no se calcula: es un dato). `$D_M-N_M=(z-0{,}6752)-0{,}3248=z-1$`:
+
+<p class="eq" data-tex>F(z)=\frac{N_M\,D_{BG}}{N_{BG}\,(D_M-N_M)}=\frac{0{,}3248\,(z-0{,}7)}{0{,}4\,(z-1)}=0{,}812\,\frac{z-0{,}7}{z-1}</p>
+
+El `$z-1$` de abajo es el integrador. El `$z-0{,}7$` de arriba anula el polo de la planta.
+
+**Paso 7. Programarlo.** `$a[k]=a[k-1]+0{,}812\,e[k]-0{,}5684\,e[k-1]$`.
 
 ## Ejemplo B: segundo orden, retardos y error distinto de cero
 
@@ -100,10 +185,10 @@ Al simular se obtiene `$c(\infty)=0{,}8$`, un máximo de 1,0 (sobreimpulso del 2
 
 ## Condiciones de aplicabilidad
 
-El método con modelos canónicos se usa con comodidad cuando:
+**Aplicabilidad** responde a la pregunta «¿puedo usar este método con esta planta y este enunciado?». Se comprueban dos cosas:
 
-- **El equivalente de la planta no tiene polos ni ceros fuera del círculo unidad.** Se cancelan con el regulador, y una cancelación imperfecta fuera del círculo deja un modo inestable. Si la planta tiene un cero fuera, no se cancela: se debe incluir en `$N_M$`, y el modelo ya no es canónico.
-- **La especificación estática es para entrada escalón.** Para otras entradas haría falta más de un parámetro en `$N_M$`.
+1. **Los polos y ceros de la planta están dentro del círculo unidad** (su valor absoluto es menor que 1). El regulador los anula. La anulación nunca es exacta, porque la planta real no es idéntica a la fórmula. Dentro del círculo, el resto que queda se apaga solo. Fuera, crece sin parar. Un cero fuera del círculo no se anula: se copia en `$N_M$` y el modelo deja de ser el canónico.
+2. **El error se especifica para una entrada escalón.** El modelo solo tiene un número libre en el numerador, `$K_M$`, y alcanza para ese caso.
 
 ## Errores típicos
 

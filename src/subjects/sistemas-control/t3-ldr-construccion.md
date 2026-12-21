@@ -81,7 +81,7 @@ Resultado: el polo de `$-5$` va hasta el cero en `$-3$`; los de `$0$` y `$-1$` s
 4. **Ángulo de salida del polo `$-1+2j$`.** Desde el polo en `$-1$` y desde el conjugado `$-1-2j$` llegan segmentos que forman `$90^\circ$` cada uno con ese polo: `$\theta=180^\circ-(90^\circ+90^\circ)=0^\circ$`. Las ramas complejas salen **horizontalmente hacia la derecha**.
 5. **Cruce con el eje imaginario.** `$s^3+3s^2+7s+5+K=0$`. De Routh, la fila `$s^1$` es `$(21-5-K)/3$`: se anula en `$K=16$`. La ecuación auxiliar `$3s^2+5+K=3s^2+21=0$` da `$s=\pm j\sqrt7=\pm2{,}646j$`.
 
-   El sistema es **estable para `$0<K<16$`** y oscila de forma permanente con `$\omega=2{,}646$ rad/s` en `$K=16$`.
+   El sistema es **estable para `$0<K<16$`** y oscila de forma permanente con `$\omega=2{,}646$` rad/s en `$K=16$`.
 6. **Regla de Grant.** En `$K=16$` los polos son `$\pm2{,}646j$` y uno real `$r$`. La suma debe valer `$-1-1-1=-3$`, luego `$r=-3$`. Comprobación: `$s^3+3s^2+7s+21=(s+3)(s^2+7)$`. ✓
 
 <div data-widget="figura" data-fig='{"tipo":"lugar","dominio":"s","alto":300,"titulo":"CA(s)=K/((s+1)(s²+2s+5)): sale horizontal de −1±2j y cruza el eje en K=16","num":[1],"den":[1,3,7,5],"Kmax":30,"marcas":[{"K":16,"txt":"K=16 · ±2,65j","c":"#c0392b"}]}'></div>

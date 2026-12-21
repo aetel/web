@@ -4,6 +4,7 @@
 //   ev34-truxal     diseño directo de Truxal con kₛ y convenio de retardo ajustables
 //   ev34-comprobar  comprobación numérica de los resultados del alumno
 import { C, el, slider, select, casilla, canvas, layout, plot, drawPlane, rows, roots, conv, padd, simDisc, measure, f2 } from "../../lib/core.js";
+import { setup } from "../../lib/dibujo.js";
 import { rastroLDR } from "../../lib/ldr.js";
 import { truxal, ecuacionDiferencias, textoPoli, coefPID, recorta } from "../../lib/t4.js";
 
@@ -11,6 +12,7 @@ const c4 = (x) => String(+x.toFixed(4)).replace(".", ",");
 const c3 = (x) => String(+x.toFixed(3)).replace(".", ",");
 const cx = (p) => (Math.abs(p[1]) < 1e-6 ? c3(p[0]) : `${c3(p[0])} ± ${c3(Math.abs(p[1]))}j`);
 const polosTxt = (L) => L.filter((p) => p[1] > -1e-6).map(cx).join(" · ");
+const bueno_ = (t) => `<b style='color:${C.green}'>${t}</b>`;
 const aviso = (t) => `<b class='wg-warn'>${t}</b>`;
 const modulo = (p) => Math.hypot(p[0], p[1]);
 const cfgDe = (root) => JSON.parse(root.dataset.cfg);
@@ -195,6 +197,213 @@ function truxalEv(root) {
 	return update;
 }
 
+
+// ---------------------------------------------------------------- Masa, muelle y amortiguador (planta 4/s² con regulador P, D o PD)
+// Planta G = 4/s² = 1/(m s²) con m = 1/4. P: muelle k = Kp. D: amortiguador c = Kd. PD: muelle k = Kp y amortiguador c = Kp·Td.
+// cfg: { modo0: "P"|"D"|"PD", Kp0, Td0, Kd0 }
+function masaMuelle(root) {
+	const cfg = cfgDe(root);
+	const M = 0.25;
+	const { controls, view } = layout(root);
+	const modo = select(controls, "Regulador", [["P", "P: solo muelle"], ["D", "D: solo amortiguador"], ["PD", "PD: muelle y amortiguador"]], cfg.modo0 || "P", () => {
+		reinicia();
+		muestra();
+	});
+	const skp = slider(controls, "Kp (rigidez del muelle k = Kp)", 0.2, 10, 0.05, cfg.Kp0 ?? 2.25, cambio);
+	const std = slider(controls, "Td [s] (amortiguamiento c = Kp·Td)", 0, 1, 0.01, cfg.Td0 ?? 0.33, cambio);
+	const skd = slider(controls, "Kd (amortiguamiento c = Kd)", 0.1, 3, 0.05, cfg.Kd0 ?? 1.5, cambio);
+	const fila = el("div", "wg-row", controls);
+	const bR = el("button", "wg-opt", fila);
+	bR.textContent = "Reiniciar (nuevo escalón de referencia)";
+	const bP = el("button", "wg-opt", fila);
+	bP.textContent = "Pausa";
+	const res = el("div", "wg-res", controls);
+	const cs = canvas(view, 150);
+	const cr = canvas(view, 210);
+	const cz = canvas(view, 230);
+	const W = 12;
+	let est, tr, pausa = false, visible = true, cuenta = 0, reposo = false, quieto = 0;
+	function reinicia() {
+		est = { t: 0, x: 0, v: 0 };
+		tr = { t: [0], x: [0] };
+		reposo = false;
+		quieto = 0;
+	}
+	function cambio() {
+		reposo = false;
+		quieto = 0;
+		informa();
+	}
+	function parametros() {
+		const m = modo.value;
+		return {
+			m,
+			k: m === "D" ? 0 : skp.value,
+			c: m === "P" ? 0 : m === "D" ? skd.value : skp.value * std.value
+		};
+	}
+	function muestra() {
+		skp.el.style.display = modo.value === "D" ? "none" : "";
+		std.el.style.display = modo.value === "PD" ? "" : "none";
+		skd.el.style.display = modo.value === "D" ? "" : "none";
+		informa();
+	}
+	function polos() {
+		const { k, c } = parametros();
+		const a = c / M, b = k / M;
+		const d = a * a - 4 * b;
+		if (d < 0) {
+			return [[-a / 2, Math.sqrt(-d) / 2], [-a / 2, -Math.sqrt(-d) / 2]];
+		}
+		return [[(-a + Math.sqrt(d)) / 2, 0], [(-a - Math.sqrt(d)) / 2, 0]];
+	}
+	function informa() {
+		const { m, k, c } = parametros();
+		const p = polos();
+		const lista = [["Masa equivalente (G = 4/s²)", "m = 0,25"], ["Muelle k · amortiguador c", `${c3(k)} · ${c3(c)}`]];
+		if (m === "D") {
+			lista.push(["Polos de lazo cerrado", `0 (sin cancelar) · ${c3(p[1][0])}`], ["Comportamiento", aviso("frena la masa, pero no la lleva a la referencia")]);
+		} else {
+			const wn = Math.sqrt(k / M);
+			const z = c === 0 ? 0 : c / (2 * Math.sqrt(k * M));
+			lista.push(["Polos de lazo cerrado", polosTxt(p)], ["ωₙ = 2√Kp [rad/s]", c3(wn)], ["Amortiguamiento ζ", c3(z)]);
+			let txt;
+			if (c === 0) {
+				txt = aviso("oscilación permanente: polos sobre el eje imaginario");
+			} else if (z < 0.999) {
+				txt = `subamortiguado; tₛ ≈ 3/${c3(-p[0][0])} = ${c3(3 / -p[0][0])} s`;
+			} else if (z <= 1.001) {
+				txt = `críticamente amortiguado; tₛ ≈ ${c3(4.74 / wn)} s`;
+			} else {
+				txt = `sobreamortiguado; tₛ ≈ ${c3(3 / -p[0][0])} s (polo lento ${c3(p[0][0])})`;
+			}
+			lista.push(["Comportamiento", txt]);
+		}
+		if (reposo) {
+			lista.push(["Estado", bueno_(m === "D" ? `en reposo en x = ${c3(est.x)} (no llega a la referencia)` : `en reposo en x = ${c3(est.x)} (animación detenida)`)]);
+		}
+		rows(res, lista);
+		dibuja();
+	}
+	function paso(dt) {
+		const { m, k, c } = parametros();
+		const n = Math.max(1, Math.ceil(dt / (1 / 600)));
+		const h = dt / n;
+		for (let i = 0; i < n; i++) {
+			const F = (m === "D" ? 0 : k * (1 - est.x)) - c * est.v;
+			est.v += (F / M) * h;
+			est.x += est.v * h;
+			est.t += h;
+		}
+		if (est.t > W) {
+			tr = { t: [], x: [] };
+			est.t = 0;
+		}
+		tr.t.push(est.t);
+		tr.x.push(est.x);
+		const { m: modoAct } = parametros();
+		if (Math.abs(est.v) < 0.004 && (modoAct === "D" || Math.abs(1 - est.x) < 0.004)) {
+			quieto += dt;
+			if (quieto > 0.6) {
+				reposo = true;
+				informa();
+			}
+		} else {
+			quieto = 0;
+		}
+	}
+	function escena() {
+		const { g, w, h } = setup(cs);
+		const { m, k, c } = parametros();
+		const ux = (w - 140) / 2.6;
+		const px = (x) => 70 + ux * (x + 0.2);
+		const suelo = h - 30, pared = 22, mw = 46, mh = 50;
+		g.strokeStyle = C.mut; g.fillStyle = C.mut; g.lineWidth = 2;
+		g.beginPath(); g.moveTo(10, suelo); g.lineTo(w - 10, suelo); g.stroke();
+		g.fillStyle = C.grid; g.fillRect(8, suelo - 74, 14, 74);
+		g.strokeStyle = C.mut; g.strokeRect(8, suelo - 74, 14, 74);
+		// referencia (posición de equilibrio) y origen
+		g.setLineDash([5, 4]); g.strokeStyle = C.green; g.lineWidth = 1.5;
+		g.beginPath(); g.moveTo(px(1), suelo - 92); g.lineTo(px(1), suelo); g.stroke(); g.setLineDash([]);
+		g.fillStyle = C.green; g.font = "11px sans-serif"; g.fillText("referencia r = 1", px(1) - 38, suelo - 96);
+		g.fillStyle = C.mut; g.fillText("x = 0", px(0) - 12, suelo + 16);
+		const xm = px(est.x), izq = xm - mw / 2;
+		// muelle (si hay acción P)
+		const yS = suelo - mh / 2 - 8;
+		if (m !== "D") {
+			g.strokeStyle = C.blue; g.lineWidth = 1.5 + Math.min(3, k * 0.25);
+			g.beginPath(); g.moveTo(pared, yS);
+			const L = izq - pared, a = Math.min(10, L / 6), n = 12, base = 10;
+			g.lineTo(pared + base, yS);
+			const tramo = Math.max(1, L - 2 * base) / n;
+			for (let i = 0; i < n; i++) {
+				g.lineTo(pared + base + tramo * (i + 0.5), yS + (i % 2 ? a : -a));
+			}
+			g.lineTo(izq - base, yS); g.lineTo(izq, yS); g.stroke();
+		}
+		// amortiguador (si hay acción D)
+		if (c > 0) {
+			const yA = suelo - mh / 2 + 14;
+			const grosor = 5 + Math.min(14, c * 5);
+			g.strokeStyle = C.orange; g.fillStyle = "rgba(230,126,34,0.25)"; g.lineWidth = 2;
+			const cil = pared + (izq - pared) * 0.5;
+			g.fillRect(pared, yA - grosor / 2, cil - pared, grosor);
+			g.strokeRect(pared, yA - grosor / 2, cil - pared, grosor);
+			g.beginPath(); g.moveTo(cil, yA); g.lineTo(izq, yA); g.stroke();
+			g.beginPath(); g.moveTo(cil - 3, yA - grosor / 2 + 2); g.lineTo(cil - 3, yA + grosor / 2 - 2); g.stroke();
+		}
+		// masa
+		g.fillStyle = C.main; g.strokeStyle = C.fg; g.lineWidth = 1.5;
+		g.fillRect(izq, suelo - mh, mw, mh); g.strokeRect(izq, suelo - mh, mw, mh);
+		g.fillStyle = "#fff"; g.font = "bold 12px sans-serif"; g.fillText("m", xm - 4, suelo - mh / 2 + 4);
+		g.lineWidth = 1;
+	}
+	function grafica() {
+		plot(cr, [{ x: tr.t, y: tr.x, c: C.main, name: "posición x(t)" }], { x1: W, y0: -0.5, y1: 2.5, hlines: [{ y: 1, c: C.green }] });
+	}
+	function plano() {
+		const p = parametros().m === "D" ? [[0, 0], [-4 * skd.value, 0]] : polos();
+		drawPlane(cz, "s", p, { x: 14, y: 8 }, {});
+	}
+	function dibuja() {
+		escena();
+		grafica();
+		plano();
+	}
+	let previo = performance.now();
+	function bucle(ahora) {
+		const dt = Math.min(0.05, (ahora - previo) / 1000);
+		previo = ahora;
+		if (visible && !pausa && !reposo && root.isConnected) {
+			paso(dt);
+			cuenta++;
+			escena();
+			if (cuenta % 3 === 0) {
+				grafica();
+			}
+		}
+		requestAnimationFrame(bucle);
+	}
+	bR.addEventListener("click", () => {
+		reinicia();
+		dibuja();
+	});
+	bP.addEventListener("click", () => {
+		pausa = !pausa;
+		bP.textContent = pausa ? "Continuar" : "Pausa";
+	});
+	if ("IntersectionObserver" in window) {
+		new IntersectionObserver((es) => {
+			visible = es[es.length - 1].isIntersecting;
+			previo = performance.now();
+		}).observe(root);
+	}
+	reinicia();
+	muestra();
+	requestAnimationFrame(bucle);
+	return dibuja;
+}
+
 // ---------------------------------------------------------------- Comprobación de resultados
 // cfg: { items: [{ etq, valor, tol (relativa, 0,02 por defecto), unidad }] }
 function comprobar(root) {
@@ -235,5 +444,6 @@ export const EV34_WIDGETS = {
 	"ev34-ldr": ldrK,
 	"ev34-pi": lazoPI,
 	"ev34-truxal": truxalEv,
-	"ev34-comprobar": comprobar
+	"ev34-comprobar": comprobar,
+	"ev34-masa": masaMuelle
 };

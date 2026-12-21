@@ -143,7 +143,7 @@ polos =
 
 Fila de `$K = 4{,}6$`: `$\omega = \pi/t_p = 4$`, `$t_s = \pi/\sigma = 785\,\text{ms}$` y `$M_p = e^{-\pi\sigma/\omega} = e^{-\pi} = 4{,}32 \%$`. La fila de `$K = 0{,}01$` es **inestable**: sus polos son `$-8{,}991$` y `$+0{,}991$` (reales, pero uno positivo). Con un sistema inestable no se habla de `$t_s$` ni de amortiguamiento.
 
-**Nota sobre `$t_s$` en la fila crítica.** Con polo doble la respuesta es `$1-(1+x)e^{-x}$`, con `$x=\sigma t$`, y `$\pi/\sigma$` (que sale de la envolvente de una oscilación) no se aplica. Entra en la banda del 5 % cuando `$x-\ln(1+x)=\pi$`, es decir `$x \approx 4{,}9$`: **unas 5 constantes de tiempo**, `$t_s \approx 5/\sigma = 1{,}25$ s` (con el 5 % exacto, `$x = 4{,}74$` y 1,19 s). Si el desplegable ofrece varios valores, elige el más cercano a 1,2 s, no 785 ms.
+**Nota sobre `$t_s$` en la fila crítica.** Con polo doble la respuesta es `$1-(1+x)e^{-x}$`, con `$x=\sigma t$`, y `$\pi/\sigma$` (que sale de la envolvente de una oscilación) no se aplica. Entra en la banda del 5 % cuando `$x-\ln(1+x)=\pi$`, es decir `$x \approx 4{,}9$`: **unas 5 constantes de tiempo**, `$t_s \approx 5/\sigma = 1{,}25$` s (con el 5 % exacto, `$x = 4{,}74$` y 1,19 s). Si el desplegable ofrece varios valores, elige el más cercano a 1,2 s, no 785 ms.
 
 Mueve `$K$` y comprueba la tabla fila a fila:
 

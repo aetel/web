@@ -1,0 +1,68 @@
+[
+	{
+		"pregunta": "Una matriz 4×6 tiene rango 3. ¿dim Nul?",
+		"opciones": [
+			"3",
+			"1",
+			"2",
+			"4"
+		],
+		"correcta": 0,
+		"explicacion": "6 columnas − rango 3 = 3."
+	},
+	{
+		"pregunta": "El determinante de una rotación en el plano es…",
+		"opciones": [
+			"1",
+			"0",
+			"−1",
+			"Depende del ángulo"
+		],
+		"correcta": 0,
+		"explicacion": "Conserva áreas y orientación: cos² + sen² = 1."
+	},
+	{
+		"pregunta": "Autovalores de [[3, 5], [0, 7]]",
+		"opciones": [
+			"3 y 7",
+			"5 y 7",
+			"0 y 10",
+			"3 y 5"
+		],
+		"correcta": 0,
+		"explicacion": "Triangular: están en la diagonal."
+	},
+	{
+		"pregunta": "Si λ = 0 es autovalor de A, entonces A…",
+		"opciones": [
+			"No es invertible",
+			"No es diagonalizable",
+			"Es la matriz nula",
+			"Es ortogonal"
+		],
+		"correcta": 0,
+		"explicacion": "Existe v ≠ 0 con Av = 0."
+	},
+	{
+		"pregunta": "Proyección de (3, 4) sobre (1, 0)",
+		"opciones": [
+			"(3, 0)",
+			"(0, 4)",
+			"(1, 0)",
+			"(4, 0)"
+		],
+		"correcta": 0,
+		"explicacion": "(v·u / ‖u‖²) u = 3 (1, 0)."
+	},
+	{
+		"pregunta": "Raíces de y'' + 4y = 0",
+		"opciones": [
+			"±2j",
+			"±2",
+			"0 y −4",
+			"−2 doble"
+		],
+		"correcta": 0,
+		"explicacion": "λ² + 4 = 0."
+	}
+]

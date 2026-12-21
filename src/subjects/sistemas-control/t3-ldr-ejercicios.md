@@ -39,12 +39,12 @@ Para `$CA(s)=\dfrac{K}{s\,(s+4)(s+10)}$` con realimentación unitaria, responde 
 <details>
 <summary>Ver solución</summary>
 
-Datos del LDR: `$n=3$`, `$m=0$`; asíntotas a `$\pm60^\circ$` y `$180^\circ$` con centroide `$-14/3=-4{,}67$`; en el eje real, `$[-4,0]$` y `$(-\infty,-10]$`. `$K(s)=-s(s+4)(s+10)$` tiene el extremo `$s=-1{,}76$` (con `$K=32{,}5$`): dispersión. La ecuación `$s^3+14s^2+40s+K=0$` da, con Routh, la ganancia crítica `$K=14\cdot40=560$` y `$\omega=\sqrt{40}=6{,}32$ rad/s`.
+Datos del LDR: `$n=3$`, `$m=0$`; asíntotas a `$\pm60^\circ$` y `$180^\circ$` con centroide `$-14/3=-4{,}67$`; en el eje real, `$[-4,0]$` y `$(-\infty,-10]$`. `$K(s)=-s(s+4)(s+10)$` tiene el extremo `$s=-1{,}76$` (con `$K=32{,}5$`): dispersión. La ecuación `$s^3+14s^2+40s+K=0$` da, con Routh, la ganancia crítica `$K=14\cdot40=560$` y `$\omega=\sqrt{40}=6{,}32$` rad/s.
 
 1. **Verdadero.** Hay un polo en el origen en la cadena abierta, con realimentación unitaria: tipo 1.
 2. **Verdadero.** Pasado el punto de dispersión, los polos dominantes son un par complejo cercano al origen y el tercer polo real está lejos (por Grant, en `$-14-2\cdot(-1{,}76)\approx-10{,}5$`), así que domina el par complejo.
 3. **Falso.** Por encima de `$K=560$` el sistema es inestable. Las ramas se van hacia asíntotas que pasan al semiplano derecho.
-4. **Verdadero.** Con `$K=100$` los polos son `$-1{,}38\pm2{,}64j$` y con `$K=300$` son `$-0{,}65\pm4{,}82j$`. La parte imaginaria es mayor (menor periodo), pero la parte real es más pequeña (más lento, `$t_s=\pi/\sigma$ pasa de 2,3 s a 4,9 s`).
+4. **Verdadero.** Con `$K=100$` los polos son `$-1{,}38\pm2{,}64j$` y con `$K=300$` son `$-0{,}65\pm4{,}82j$`. La parte imaginaria es mayor (menor periodo), pero la parte real es más pequeña (más lento, `$t_s=\pi/\sigma$` pasa de 2,3 s a 4,9 s).
 
 </details>
 

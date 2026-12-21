@@ -16,6 +16,15 @@ a) Calcule la FdeT `$G(z)$` de la planta.
 b) Calcule, si ha lugar, todos los puntos de bifurcación del LDR y su ganancia asociada.
 c) Obtenga el intervalo de valores positivos de `$K$` para el que el sistema es estable.
 
+**Conceptos que intervienen.**
+
+- *Qué se lee en un LDR.* Las ramas nacen en los polos de la cadena abierta y mueren en sus ceros, por lo que la figura permite deducir `$G(z)$`: cada aspa es un polo, cada círculo un cero, y el número de ramas que salen de un mismo punto indica su multiplicidad (aquí, dos ramas parten del origen: polo doble).
+- *Sensor y ganancia significativa.* Con un sensor `$H(z)=2$`, la cadena abierta es `$K\,H\,G$`, no `$K\,G$`; por eso la constante del LDR es el doble que la de la planta. La «ganancia significativa» de la planta es su valor estático, `$G(1)$`, y permite fijar la constante `$k$` que el dibujo no da.
+- *Qué es una bifurcación.* Es el punto donde dos raíces reales se encuentran y se hacen una sola (raíz doble, respuesta críticamente amortiguada); para una ganancia mayor pasan a ser complejas y la respuesta empieza a oscilar.
+- *Qué marca el límite de estabilidad.* En discreto, un polo con `$\lvert z\rvert=1$` produce una oscilación de amplitud constante, con `$\varphi$` radianes por muestra. El punto donde el LDR corta la circunferencia unidad da la ganancia crítica: con ganancias mayores los polos quedan fuera y el sistema es inestable.
+
+*Dónde repasarlo:* [concepto del LDR](/subjects/sistemas-control/t3-ldr-concepto/), [reglas de construcción](/subjects/sistemas-control/t3-ldr-construccion/), [interpretación del LDR](/subjects/sistemas-control/t3-ldr-interpretacion/) y [polos discretos](/subjects/sistemas-control/t2-polos-discretos/).
+
 **Compruebe sus resultados** antes de consultar la solución:
 
 <div data-widget="ev34-comprobar" data-cfg='{"items":[{"etq":"Constante k de G(z) = k(z+1)/(z²(z−0,5))","valor":0.25},{"etq":"Abscisa del punto de dispersión","valor":0.3187},{"etq":"Ganancia K en la dispersión","valor":0.0279},{"etq":"Ganancia máxima K para estabilidad","valor":1}]}'></div>

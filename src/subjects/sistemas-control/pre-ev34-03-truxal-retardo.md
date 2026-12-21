@@ -15,6 +15,15 @@ refs:
 a) Calcule la FdeT del regulador.
 b) Obtenga la ecuación en diferencias del regulador.
 
+**Conceptos que intervienen.**
+
+- *Retardo de la planta.* En `$BG(z)=\dfrac{0{,}1904}{z\,(z-0{,}9048)}$` hay dos polos y ningún cero, de modo que la salida tarda al menos dos muestras en reaccionar a la entrada. Ningún regulador causal puede conseguir un lazo cerrado más rápido que eso.
+- *Por qué se añade un polo en `$z=0$` al modelo.* Un modelo de primer orden tiene retardo 1, menos que la planta; el regulador resultante necesitaría información futura. Un polo en el origen equivale a un retardo de una muestra y hace el modelo realizable.
+- *Por qué se resta una muestra a `$k_s$`.* Ese retardo añadido consume una muestra del tiempo de establecimiento pedido; la dinámica del polo real debe ocupar las restantes (`$k_s'=k_s-1$`).
+- *Qué es la cancelación.* El regulador contiene el polo de la planta como cero (`$z-0{,}9048$`) y su retardo como polo en el origen, de modo que desaparecen del lazo cerrado.
+
+*Dónde repasarlo:* [método de Truxal](/subjects/sistemas-control/t4-truxal/) (sección 3, causalidad), [diseño directo](/subjects/sistemas-control/t4-metodo-directo/) y [ejercicios de Truxal](/subjects/sistemas-control/t4-truxal-ejercicios/).
+
 **Compruebe sus resultados** antes de consultar la solución:
 
 <div data-widget="ev34-comprobar" data-cfg='{"items":[{"etq":"Polo del modelo p","valor":0.9065,"tol":0.001},{"etq":"Constante K_M del modelo","valor":0.0935,"tol":0.01},{"etq":"Ganancia del regulador (coeficiente de z² en el numerador)","valor":0.4911,"tol":0.005},{"etq":"Coeficiente de a[k−2] en la ecuación en diferencias","valor":0.0935,"tol":0.01}]}'></div>

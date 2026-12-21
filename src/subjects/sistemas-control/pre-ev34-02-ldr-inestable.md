@@ -12,6 +12,15 @@ refs:
 
 **Enunciado.** Un sistema de control discreto realimentado unitariamente dispone de un regulador proporcional implementado con un amplificador de ganancia 3. La FdeT discretizada de la planta es `$G(z)=\dfrac{z^2+1}{z^2-2z}$` y la del sistema de control, con ese regulador, es `$M(z)=\dfrac{3z^2+3}{4z^2-2z+3}=0{,}75\,\dfrac{z^2+1}{(z-0{,}25)^2+0{,}83^2}$`. Se pretende hacer variable la ganancia del regulador para intentar mejorar el comportamiento. **Trace** el LDR directo aplicando todas las reglas de construcción que procedan e **indique** el rango positivo de ganancias para el que el sistema es estable y, dentro de él, aquel para el que la respuesta es sobreamortiguada.
 
+**Conceptos que intervienen.**
+
+- *Planta inestable.* La planta tiene un polo en `$z=2$`, fuera del círculo unidad: sola, su salida crece sin límite. La realimentación con ganancia `$K$` desplaza ese polo, y la cuestión es a partir de qué `$K$` entra en el círculo unidad. Por eso el rango estable aquí tiene un **mínimo** (`$K>0{,}5$`) en lugar del máximo habitual.
+- *Ceros sobre la circunferencia unidad.* Los ceros `$\pm j$` atraen las ramas cuando `$K$` crece, y las mantienen siempre dentro del círculo: no existe ganancia máxima.
+- *Punto de ruptura.* Entre los polos `$0$` y `$2$` el eje real pertenece al lugar. Las dos ramas se acercan, se encuentran en la dispersión y pasan al plano complejo.
+- *Qué es «sobreamortiguada».* Todas las raíces son reales, distintas y positivas: la salida se aproxima al valor final sin oscilar. Con raíces reales negativas habría alternancia de signo, y con complejas, oscilación.
+
+*Dónde repasarlo:* [reglas de construcción](/subjects/sistemas-control/t3-ldr-construccion/) (eje real, ruptura y ángulos), [interpretación del LDR](/subjects/sistemas-control/t3-ldr-interpretacion/) y [polos discretos](/subjects/sistemas-control/t2-polos-discretos/).
+
 **Compruebe sus resultados** antes de consultar la solución:
 
 <div data-widget="ev34-comprobar" data-cfg='{"items":[{"etq":"Abscisa del punto de dispersión","valor":0.618},{"etq":"Ganancia mínima para estabilidad","valor":0.5},{"etq":"Ganancia máxima de la respuesta sobreamortiguada","valor":0.618},{"etq":"Ángulo de llegada al cero z = j","valor":-26.6,"unidad":"grados"}]}'></div>

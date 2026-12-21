@@ -1,0 +1,11 @@
+{
+	"asignatura": "algebra",
+	"tags": ["recursos"],
+	"info": {
+		"orden": 3,
+		"nombre": "Álgebra Lineal",
+		"descripcion": "Subespacios, transformaciones, diagonalización, mínimos cuadrados y ecuaciones diferenciales, con animaciones.",
+		"apuntes": [],
+		"descargas": []
+	}
+}

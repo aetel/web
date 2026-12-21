@@ -51,7 +51,7 @@ La misma planta del ejercicio 1, ahora con error nulo ante escalón, `$t_s=0{,}3
 - Ángulos: `$\angle(s_r+2{,}5)=122{,}4^\circ$` y `$\angle(s_r)=129{,}8^\circ$`. El cero aporta `$\Phi=122{,}4+129{,}8-180=72{,}2^\circ$`.
 - `$c=-10{,}47-\dfrac{12{,}57}{\tan72{,}2^\circ}=-14{,}51$`.
 - Módulo: `$K=\dfrac{14{,}89\cdot16{,}36}{7{,}5\cdot13{,}20}=2{,}459$`. (Las distancias de `$s_r$` a `$-2{,}5$`, `$0$` y `$-14{,}51$`.)
-- Parámetros: `$K_p=K=2{,}459$` y `$T_i=-1/c=0{,}0689$ s`. El regulador es `$F(s)=2{,}459\,\dfrac{s+14{,}51}{s}$`.
+- Parámetros: `$K_p=K=2{,}459$` y `$T_i=-1/c=0{,}0689$` s. El regulador es `$F(s)=2{,}459\,\dfrac{s+14{,}51}{s}$`.
 
 Simulando: error nulo, `$t_s=0{,}27$` s y sobreimpulso del 19 % (más alto de lo que sugiere el polo, por el cero en `$-14{,}5$`).
 
@@ -59,7 +59,7 @@ Simulando: error nulo, `$t_s=0{,}27$` s y sobreimpulso del 19 % (más alto de lo
 
 ## Ejercicio 4: PD con planta con integrador
 
-Planta `$G(s)=\dfrac{10}{s(s+2)}$` en lazo cerrado unitario. Calcula el PD que da `$t_s=1$ s` y `$M_p=10\,\%$`.
+Planta `$G(s)=\dfrac{10}{s(s+2)}$` en lazo cerrado unitario. Calcula el PD que da `$t_s=1$` s y `$M_p=10\,\%$`.
 
 <details>
 <summary>Ver solución</summary>
@@ -69,7 +69,7 @@ Planta `$G(s)=\dfrac{10}{s(s+2)}$` en lazo cerrado unitario. Calcula el PD que d
 - Ángulos: `$\angle(s_r)=126{,}2^\circ$` y `$\angle(s_r+2)=104{,}9^\circ$`. `$\Phi=126{,}2+104{,}9-180=51{,}1^\circ$`.
 - `$c=-3{,}142-\dfrac{4{,}286}{\tan51{,}1^\circ}=-6{,}594$`.
 - Módulo: `$K=\dfrac{\lvert s_r\rvert\,\lvert s_r+2\rvert}{10\,\lvert s_r-c\rvert}=0{,}4283$`.
-- Parámetros: `$K_p=-Kc=2{,}824$` y `$T_d=-1/c=0{,}1517$ s`.
+- Parámetros: `$K_p=-Kc=2{,}824$` y `$T_d=-1/c=0{,}1517$` s.
 
 Comprobación: los dos polos de lazo cerrado salen exactamente en `$s_r$`. Simulando, `$M_p=16\,\%$` y `$t_s=0{,}86$` s: más rápido de lo pedido y algo más de sobreimpulso por el cero.
 
@@ -104,7 +104,7 @@ Un PI discreto se programa como `$a[k]=a[k-1]+2{,}2\,e[k]-1{,}8\,e[k-1]$` con `$
 Con `$q_0=K_p(1+\frac{T}{2T_i})$` y `$q_1=-K_p(1-\frac{T}{2T_i})$`:
 
 - `$q_0-q_1=2K_p=4$`, luego `$K_p=2$`.
-- `$q_0+q_1=K_p\dfrac{T}{T_i}=0{,}4$`, luego `$T_i=K_pT/0{,}4=0{,}5$ s`.
+- `$q_0+q_1=K_p\dfrac{T}{T_i}=0{,}4$`, luego `$T_i=K_pT/0{,}4=0{,}5$` s.
 - Cero: `$c=-q_1/q_0=0{,}818=\dfrac{2T_i-T}{2T_i+T}=\dfrac{0{,}9}{1{,}1}$`. ✓
 
 </details>

@@ -1,7 +1,7 @@
 // Monta todos los [data-widget] de la pagina y los redibuja al cambiar de ancho.
 import { REGISTRY } from "./widgets/index.js";
 import { typeset } from "./lib/rich.js";
-import { tablaContenidos } from "./lib/lateral.js";
+import { tablaContenidos } from "./lib/lateral.js?v=20261220b";
 
 document.querySelectorAll("[data-widget]").forEach((root) => {
 	const mount = REGISTRY[root.dataset.widget];
