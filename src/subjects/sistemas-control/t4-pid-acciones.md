@@ -52,12 +52,12 @@ Con los botones prueba cada estructura sobre las plantas. Algunas cosas que mere
 
 ## 3. Discretización
 
-Para programar el PID hay que pasar `$F(s)$` a `$F(z)$`. La elección habitual aproxima cada término con el método que da mejores resultados:
+Para programar el PID hay que pasar `$F(s)$` a `$F(z)$`, es decir, calcular la integral y la derivada a partir de muestras tomadas cada `$T$` segundos:
 
-- **Integral por Tustin (regla trapezoidal):** `$\dfrac{1}{s}\to\dfrac{T}{2}\,\dfrac{1+z^{-1}}{1-z^{-1}}$`.
+- **Integral por Tustin (trapecios):** `$\dfrac{1}{s}\to\dfrac{T}{2}\,\dfrac{1+z^{-1}}{1-z^{-1}}$`.
 - **Derivada por diferencia hacia atrás:** `$s\to\dfrac{1-z^{-1}}{T}$`.
 
-Sumando los tres términos y agrupando sobre el denominador `$1-z^{-1}$`:
+De dónde sale cada una y cómo se agrupan, en [Discretización del PID paso a paso](/subjects/sistemas-control/t4-discretizacion/). El resultado es:
 
 <p class="eq" data-tex>F(z)=\frac{q_0+q_1z^{-1}+q_2z^{-2}}{1-z^{-1}}</p>
 

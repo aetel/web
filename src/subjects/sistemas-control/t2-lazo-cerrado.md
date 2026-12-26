@@ -19,6 +19,7 @@ Sus **polos** son las raíces de `1 + F·A·G·H = 0`. Todo lo demás (estabilid
 
 - La planta y el actuador (continuos) se discretizan juntos con **ZOH** a periodo `T`. Es el mismo `B₀G(z)` que se calcula en los ejercicios.
 - El regulador se escribe directamente en z. El PI usa integración hacia atrás: `K·((1 + T/Tᵢ)·z − 1)/(z − 1)`.
+- De dónde sale esa fórmula y en qué se diferencia de Tustin: [Discretización del PID paso a paso](/subjects/sistemas-control/t4-discretizacion/).
 - El **retardo** de `d` muestras es `z⁻ᵈ`: añade `d` polos en `z = 0` al lazo.
 - En discreto, `t_s`, `t_p` y el resto se leen en muestras y se pasan a segundos con `·T`.
 

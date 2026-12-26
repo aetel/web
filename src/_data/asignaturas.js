@@ -19,6 +19,8 @@ export default function () {
 		const info = JSON.parse(readFileSync(fichero, "utf8")).info || {};
 		lista.push({
 			...info,
+			// 9 = sin curso ("Otros"), queda al final al agrupar
+			curso: info.curso ?? 9,
 			id,
 			apuntes: (info.apuntes || []).map((a) => ({ ...a, pdf: url(id, a.pdf), tex: url(id, a.tex) })),
 			descargas: (info.descargas || []).map((a) => ({ ...a, url: url(id, a.url) }))

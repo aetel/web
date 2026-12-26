@@ -47,7 +47,7 @@ que coincide con la ganancia de la planta, porque esta ya tenía ganancia estát
 
 Es un **PI**: un integrador, que proporciona el error nulo, y un cero que cancela el polo de la planta. La acción derivativa no es necesaria, y por eso se trata del PID más sencillo posible. Con este `$F$`, `$F\,BG=\dfrac{0{,}0952}{z-1}$` y `$M=\dfrac{0{,}0952}{z-0{,}9048}$`, justamente el modelo pedido.
 
-**(b) Parámetros.** Se identifica `$F(z)=K\,\dfrac{z-c}{z-1}$` con `$K=1$` y `$c=0{,}9048$`. Con Tustin, `$c=\dfrac{2T_i-T}{2T_i+T}$` y `$K=K_p\,\dfrac{2T_i+T}{2T_i}$`, luego:
+**(b) Parámetros.** Se identifica `$F(z)=K\,\dfrac{z-c}{z-1}$` con `$K=1$` y `$c=0{,}9048$`. Con [Tustin](/subjects/sistemas-control/t4-discretizacion/), `$c=\dfrac{2T_i-T}{2T_i+T}$` y `$K=K_p\,\dfrac{2T_i+T}{2T_i}$`, luego:
 
 <p class="eq" data-tex>T_i=\frac{T(1+c)}{2(1-c)}=\frac{0{,}05\cdot1{,}9048}{2\cdot0{,}0952}=0{,}5002\text{ s}\qquad K_p=\frac{2T_i}{2T_i+T}\,K=\frac{1{,}0004}{1{,}0504}=0{,}9524\qquad T_d=0</p>
 

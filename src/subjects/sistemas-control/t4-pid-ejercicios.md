@@ -79,6 +79,8 @@ Comprobación: los dos polos de lazo cerrado salen exactamente en `$s_r$`. Simul
 
 Un PID discreto tiene `$K_p=1{,}5$`, `$T_i=0{,}3$` s, `$T_d=0{,}02$` s y `$T=0{,}01$` s. Calcula los coeficientes y escribe la ecuación en diferencias.
 
+Repaso: [cómo se obtienen q₀, q₁ y q₂](/subjects/sistemas-control/t4-discretizacion/).
+
 <details>
 <summary>Ver solución</summary>
 

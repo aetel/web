@@ -57,7 +57,7 @@ Si `$\Phi$` sale fuera de `$(0,\pi)$` no existe un cero real que lo consiga con 
 | PI | `$K\dfrac{w-c}{w-\gamma}$` | `$K_p=K$` y `$T_i=-1/c$` | `$T_i=\dfrac{T(1+c)}{2(1-c)}$`, `$K_p=\dfrac{2T_i}{2T_i+T}K$` |
 | PD | `$K\,(w-c)$` en `$s$`; `$K\dfrac{z-c}{z}$` en `$z$` | `$K_p=-Kc$`, `$T_d=-1/c$` | `$T_d=\dfrac{cT}{1-c}$`, `$K_p=\dfrac{T}{T+T_d}K$` |
 
-(`$\gamma=0$` en `$s$` y `$\gamma=1$` en `$z$`.) Los valores salen de comparar `$F$` con las formas de la [página de acciones](/subjects/sistemas-control/t4-pid-acciones/).
+(`$\gamma=0$` en `$s$` y `$\gamma=1$` en `$z$`. Las columnas en `$z$` vienen de la [discretización del PID](/subjects/sistemas-control/t4-discretizacion/).) Los valores salen de comparar `$F$` con las formas de la [página de acciones](/subjects/sistemas-control/t4-pid-acciones/).
 
 Dos observaciones de sentido común que ahorran errores:
 

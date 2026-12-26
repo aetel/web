@@ -20,6 +20,7 @@ Una nota práctica: el enunciado suele decir *«considere siempre aplicables las
 | Posición de los polos y respuesta temporal (tiempo de establecimiento, oscilación, sobreimpulso), estabilidad y ganancia crítica | [Interpretación del lugar de las raíces](/subjects/sistemas-control/t3-ldr-interpretacion/) y [Polos continuos y respuesta transitoria](/subjects/sistemas-control/t2-polos-continuos/) |
 | Polos discretos: módulo, fase y su relación con la respuesta | [Polos discretos: módulo y fase](/subjects/sistemas-control/t2-polos-discretos/) |
 | Acciones P, I, D y sus combinaciones | [Acciones de control P, I y D](/subjects/sistemas-control/t4-pid-acciones/) |
+| Discretización del regulador (Tustin) | [Discretización del PID paso a paso](/subjects/sistemas-control/t4-discretizacion/) |
 | Sintonía por colocación de polos | [Sintonía del PID con el lugar de las raíces](/subjects/sistemas-control/t4-pid-sintonia/) |
 | Método de Truxal, modelo deseado y causalidad | [Método de Truxal](/subjects/sistemas-control/t4-truxal/) y [Ejercicios resueltos de Truxal](/subjects/sistemas-control/t4-truxal-ejercicios/) |
 | Error en régimen permanente y tipo de sistema | [Error en régimen permanente y tipo de sistema](/subjects/sistemas-control/t2-error-regimen-permanente/) |

@@ -1,0 +1,22 @@
+[
+	{
+		"id": "electronica",
+		"nombre": "Electrónica de Comunicaciones",
+		"url": "https://www.etsist.upm.es/estudios-ingenieria-sistemas-telecomunicaciones-madrid/grados-ingenieria-Madrid/Electronica_Comunicaciones.html"
+	},
+	{
+		"id": "sistemas",
+		"nombre": "Sistemas de Telecomunicación",
+		"url": "https://www.etsist.upm.es/estudios-ingenieria-sistemas-telecomunicaciones-madrid/grados-ingenieria-Madrid/Sistemas_Telecomunicacion.html"
+	},
+	{
+		"id": "sonido",
+		"nombre": "Sonido e Imagen",
+		"url": "https://www.etsist.upm.es/estudios-ingenieria-sistemas-telecomunicaciones-madrid/grados-ingenieria-Madrid/Sonido_Imagen.html"
+	},
+	{
+		"id": "telematica",
+		"nombre": "Telemática",
+		"url": "https://www.etsist.upm.es/estudios-ingenieria-sistemas-telecomunicaciones-madrid/grados-ingenieria-Madrid/telematica.html"
+	}
+]

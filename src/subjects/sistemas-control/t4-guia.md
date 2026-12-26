@@ -35,6 +35,7 @@ Lo que distingue a los dos métodos del tema es cómo se da el paso 3:
 | «Diseña por el método directo / Truxal el regulador que haga…» | [Método de Truxal](/subjects/sistemas-control/t4-truxal/) y sus [ejercicios](/subjects/sistemas-control/t4-truxal-ejercicios/) |
 | «Anula (cancela) el polo de la planta para conseguir una constante de tiempo…» | [Diseño por cancelación](/subjects/sistemas-control/t4-metodo-directo/) |
 | «Obtén los coeficientes del PID discreto / la ecuación en diferencias» | [Acciones P, I y D](/subjects/sistemas-control/t4-pid-acciones/) |
+| «¿De dónde salen Tustin, q₀, q₁ y q₂?» | [Discretización del PID paso a paso](/subjects/sistemas-control/t4-discretizacion/) |
 | «Sintoniza el PI / PD / PID para que tₛ = … y Mₚ = …» | [Sintonía con el LDR](/subjects/sistemas-control/t4-pid-sintonia/) y sus [ejercicios](/subjects/sistemas-control/t4-pid-ejercicios/) |
 | «La salida del actuador se satura…» | [Aspectos prácticos: saturación y windup](/subjects/sistemas-control/t4-pid-practico/) |
 | Una fórmula concreta | [Hoja de fórmulas](/subjects/sistemas-control/t4-formulas/) |

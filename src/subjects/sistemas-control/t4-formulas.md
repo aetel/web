@@ -31,6 +31,8 @@ keywords: [fórmulas, resumen, Truxal, PID, q0, q1, q2, condición angular, cond
 
 ## PID
 
+[Deducción paso a paso](/subjects/sistemas-control/t4-discretizacion/).
+
 | | |
 |---|---|
 | Forma continua | `$F(s)=K_p\left(1+\dfrac{1}{T_is}+T_ds\right)$` |

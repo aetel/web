@@ -3,12 +3,24 @@ const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u
 
 const q = document.getElementById("buscar-q");
 const fa = document.getElementById("buscar-asig");
+const fg = document.getElementById("buscar-tit");
 const ft = document.getElementById("buscar-tipo");
 const out = document.getElementById("buscar-res");
 const boxes = document.getElementById("subjects-boxes");
 // Etiquetas de tipo: salen de _data/tipos.json (la página las pasa en data-tipos).
 const TIPOS = Object.fromEntries(JSON.parse(q.closest(".buscador").dataset.tipos).map((t) => [t.id, t.singular]));
 let docs = [];
+const cards = [...document.querySelectorAll(".subject-card")];
+
+// Tarjeta sin data-tit = común a todas las titulaciones
+function filtrarTitulacion() {
+	for (const c of cards) {
+		c.hidden = fg.value !== "" && c.dataset.tit !== "" && !c.dataset.tit.split(" ").includes(fg.value);
+	}
+	for (const s of document.querySelectorAll(".curso")) {
+		s.hidden = !s.querySelector(".subject-card:not([hidden])");
+	}
+}
 
 function score(d, terms) {
 	const titulo = norm(d.titulo);
@@ -43,6 +55,8 @@ function snippet(d, terms) {
 }
 
 function render() {
+	filtrarTitulacion();
+	const visibles = new Set(cards.filter((c) => !c.hidden).map((c) => c.dataset.id));
 	const terms = norm(q.value).split(/\s+/).filter(Boolean);
 	const buscando = terms.length > 0 || fa.value !== "" || ft.value !== "";
 	boxes.hidden = buscando;
@@ -51,7 +65,7 @@ function render() {
 		out.textContent = "";
 		return;
 	}
-	let list = docs.filter((d) => (!fa.value || d.asignatura === fa.value) && (!ft.value || d.tipo === ft.value));
+	let list = docs.filter((d) => visibles.has(d.asignatura) && (!fa.value || d.asignatura === fa.value) && (!ft.value || d.tipo === ft.value));
 	if (terms.length) {
 		list = list.map((d) => ({ d, s: score(d, terms) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.d);
 	}
@@ -86,4 +100,4 @@ fetch("/subjects/indice.json").then((r) => r.json()).then((j) => {
 	}
 	render();
 });
-[q, fa, ft].forEach((e) => e.addEventListener("input", render));
+[q, fg, fa, ft].forEach((e) => e.addEventListener("input", render));

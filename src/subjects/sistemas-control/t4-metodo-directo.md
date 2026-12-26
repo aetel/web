@@ -40,6 +40,8 @@ Basta igualar: `$R_1C_1=0{,}2$` s (cero), `$R_2C_2=0{,}5$` s (polo) y `$R_2/R_1=
 
 Con el equivalente discreto de la planta (ZOH y periodo `$T=50$` ms):
 
+Si el regulador se parte de un `$F(s)$` continuo, mira [Discretización del PID](/subjects/sistemas-control/t4-discretizacion/).
+
 <p class="eq" data-tex>B_0G(z)=\frac{b}{z-a},\qquad a=e^{-T/\tau}=e^{-0{,}25}=0{,}7788,\quad b=4\,(1-a)=0{,}8848</p>
 
 El modelo deseado, con la misma constante de tiempo de 0,5 s, tiene el polo `$p_M=e^{-T/0{,}5}=0{,}9048$` y, para ganancia estática 1, `$K_M=1-p_M=0{,}0952$`:

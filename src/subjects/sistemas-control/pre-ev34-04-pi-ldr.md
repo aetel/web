@@ -53,7 +53,7 @@ La condición angular `$\Phi-\varphi_1-\varphi_2=-180^\circ$` exige que el cero 
 
 <p class="eq" data-tex>K=\frac{0{,}0736\cdot0{,}0863}{0{,}6173\cdot0{,}0773}=0{,}1331\qquad F(z)=0{,}1331\,\frac{z-0{,}9094}{z-1}</p>
 
-**5. Parámetros del PI con Tustin.** Para el PI discreto, `$c=\dfrac{2T_i-T}{2T_i+T}$` y `$K=K_p\left(1+\dfrac{T}{2T_i}\right)$`; despejando:
+**5. Parámetros del PI con [Tustin](/subjects/sistemas-control/t4-discretizacion/).** Para el PI discreto, `$c=\dfrac{2T_i-T}{2T_i+T}$` y `$K=K_p\left(1+\dfrac{T}{2T_i}\right)$`; despejando:
 
 <p class="eq" data-tex>T_i=\frac{T\,(1+c)}{2\,(1-c)}=\frac{0{,}1\cdot1{,}9094}{2\cdot0{,}0906}=1{,}054\text{ s}\qquad K_p=\frac{2T_i}{2T_i+T}\,K=\frac{2{,}108}{2{,}208}\cdot0{,}1331=0{,}1271</p>
 

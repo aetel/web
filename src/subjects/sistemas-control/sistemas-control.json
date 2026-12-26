@@ -3,6 +3,8 @@
 	"tags": ["recursos"],
 	"info": {
 		"orden": 1,
+		"curso": 3,
+		"titulaciones": ["electronica"],
 		"nombre": "Sistemas de Control",
 		"descripcion": "Análisis temporal de sistemas continuos y discretos: error en régimen permanente, polos dominantes, respuesta sobreamortiguada, crítica y subamortiguada, lugar de las raíces, diseño directo de controladores (Truxal) y regulación PID.",
 		"apuntes": [

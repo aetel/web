@@ -18,14 +18,23 @@ js:
 	<div class="container">
 		<div class="buscador" data-tipos='{{ tipos | dump | escape }}'>
 			<input id="buscar-q" type="search" placeholder="Buscar: polo dominante, error en rampa, tipo de sistema…" aria-label="Buscar">
+			<select id="buscar-tit" aria-label="Titulación">
+				<option value="">Todas las titulaciones</option>
+			{% for t in titulaciones %}
+				<option value="{{ t.id }}">{{ t.nombre }}</option>
+			{% endfor %}
+			</select>
 			<select id="buscar-asig" aria-label="Colección"><option value="">Todas las colecciones</option></select>
 			<select id="buscar-tipo" aria-label="Tipo"><option value="">Todo tipo</option></select>
 		</div>
 		<ul id="buscar-res" class="post-list" hidden></ul>
 		<div id="subjects-boxes">
+		{% for curso, lista in asignaturas | groupby("curso") %}
+			<div class="curso">
+			<h2>{% if curso == "9" %}Otros{% else %}{{ curso }}.º curso{% endif %}</h2>
 			<div class="grid subject-grid">
-			{% for a in asignaturas %}
-				<div class="card subject-card">
+			{% for a in lista %}
+				<div class="card subject-card" data-id="{{ a.id }}" data-tit="{{ a.titulaciones | default([], true) | join(' ') }}">
 					<h3><a href="/subjects/{{ a.id }}/">{{ a.nombre }}</a></h3>
 					<p>{{ a.descripcion }}</p>
 					<ul class="subject-chips">
@@ -36,6 +45,8 @@ js:
 				</div>
 			{% endfor %}
 			</div>
+			</div>
+		{% endfor %}
 			<p class="notice" style="margin-top:1.5rem">¿Tienes algo que añadir? Escríbenos desde <a href="/contacto">Contacto</a>.</p>
 		</div>
 	</div>

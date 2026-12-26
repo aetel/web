@@ -57,6 +57,8 @@ Con el actuador saturado, el error no se anula (la planta no llega a la consigna
 
 Un ejemplo de código del primer y del último, con la integral separada de P y D:
 
+El término `dI` es la [integral por Tustin](/subjects/sistemas-control/t4-discretizacion/).
+
 ```c
 double P = Kp*ek;
 double D = Kp*(Td/T)*(ek - ek1);

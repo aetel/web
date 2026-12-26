@@ -3,6 +3,8 @@
 	"tags": ["recursos"],
 	"info": {
 		"orden": 2,
+		"curso": 3,
+		"titulaciones": ["electronica"],
 		"nombre": "Sistemas Basados en Microprocesadores",
 		"descripcion": "Periféricos del STM32F429 en la placa Nucleo-144: reloj y PLL, timers, interrupciones, GPIO, USART, I2C, SPI y CMSIS-RTOS2.",
 		"apuntes": [],

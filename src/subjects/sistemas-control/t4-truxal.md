@@ -67,7 +67,7 @@ Para una planta de primer orden `$G(s)=K/(\tau s+1)$` basta con dos cuentas:
 
 El resultado es `$B_0G(z)=b/(z-a)$`. Con `$K=3$`, `$\tau=0{,}25$` s y `$T=0{,}05$` s: `$a=0{,}8187$`, `$b=0{,}5439$`.
 
-En Matlab: `BG = c2d(G, T, 'zoh')`. La explicación completa está en [Equivalente discreto, apartado 3](/subjects/sistemas-control/t1-muestreados/) y se puede probar en la [herramienta](/subjects/sistemas-control/t1-herramienta/).
+En Matlab: `BG = c2d(G, T, 'zoh')`. La explicación completa está en [Equivalente discreto, apartado 3](/subjects/sistemas-control/t1-muestreados/) y se puede probar en la [herramienta](/subjects/sistemas-control/t1-herramienta/). Esto es para la planta; el regulador PID se discretiza [de otra forma](/subjects/sistemas-control/t4-discretizacion/).
 
 ## 2. Cómo se fija el modelo M(z)
 
