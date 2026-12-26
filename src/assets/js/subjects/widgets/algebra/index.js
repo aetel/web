@@ -1,4 +1,6 @@
 import { el, slider, select, layout, canvas, setup, C } from "../../lib/core.js";
+import { lab } from "../lab/lab.js";
+import { tetris3d } from "./tetris.js";
 
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const n = (v) => v.toFixed(2).replace(".", ",");
@@ -178,5 +180,7 @@ function muelle(root) {
 export const ALGEBRA_WIDGETS = {
 	"alg-transformacion": transformacion,
 	"alg-regresion": regresion,
-	"alg-muelle": muelle
+	"alg-muelle": muelle,
+	"alg-tetris3d": tetris3d,
+	"alg-lab": lab
 };

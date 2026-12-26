@@ -1,0 +1,11 @@
+{
+	"asignatura": "calculo-1",
+	"tags": ["recursos"],
+	"info": {
+		"orden": 3,
+		"nombre": "Cálculo I",
+		"descripcion": "Límites, continuidad, derivabilidad y Taylor; integrales (partes, racionales, trigonométricas, TFC e impropias); ecuaciones diferenciales de primer orden; series numéricas, series de potencias y series de Fourier. Material elaborado a partir de los apuntes de la academia y de exámenes resueltos de 2010 a 2016.",
+		"apuntes": [],
+		"descargas": []
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"id": "algebra-lab-v1",
+	"title": "Álgebra",
+	"panels": ["explorer", "editor", "terminal", "view3d", "camera"],
+	"levels": "algebra",
+	"examples": ["rocket"],
+	"stubs": ["translate.m", "rotz.m", "rotx.m", "roty.m", "spin.m"],
+	"files": {
+		"column.m": "% Una columna: 8 puntos (uno por columna) y 12 aristas\nP = [0 1 1 0 0 1 1 0\n     0 0 1 1 0 0 1 1\n     0 0 0 0 3 3 3 3];\nE = [1 2 3 4 5 6 7 8 1 2 3 4\n     2 3 4 1 6 7 8 5 5 6 7 8];\nplot3d(P, E)"
+	}
+}

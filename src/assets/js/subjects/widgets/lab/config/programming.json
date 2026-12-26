@@ -1,0 +1,8 @@
+{
+	"id": "programming-lab-v1",
+	"title": "Programación",
+	"panels": ["explorer", "editor", "terminal"],
+	"files": {
+		"main.m": "total = 0;\nfor k = 1:5\n\ttotal = total + k;\nend\ntotal"
+	}
+}
