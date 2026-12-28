@@ -1,0 +1,62 @@
+[
+	{
+		"pregunta": "Una guía se comporta como un filtro…",
+		"opciones": [
+			"Paso alto",
+			"Paso bajo",
+			"Que deja pasar todo"
+		],
+		"correcta": 0,
+		"explicacion": "Solo pasan frecuencias sobre el corte."
+	},
+	{
+		"pregunta": "Si se separan más las placas, la frecuencia de corte…",
+		"opciones": [
+			"Baja",
+			"Sube",
+			"No cambia"
+		],
+		"correcta": 0,
+		"explicacion": "fc = nv/2d."
+	},
+	{
+		"pregunta": "En un modo TE, es perpendicular al avance…",
+		"opciones": [
+			"Solo E",
+			"Solo H",
+			"Ambos"
+		],
+		"correcta": 0,
+		"explicacion": "Transversal eléctrico."
+	},
+	{
+		"pregunta": "La velocidad de la energía es…",
+		"opciones": [
+			"Menor que la del medio",
+			"Mayor que c",
+			"Igual a la de fase"
+		],
+		"correcta": 0,
+		"explicacion": "v·sen θ."
+	},
+	{
+		"pregunta": "Con a > b, el modo dominante es…",
+		"opciones": [
+			"TE10",
+			"TE01",
+			"TE11"
+		],
+		"correcta": 0,
+		"explicacion": "Tiene el corte más bajo."
+	},
+	{
+		"pregunta": "Por debajo del corte, la onda…",
+		"opciones": [
+			"Se atenúa",
+			"Acelera",
+			"Cambia de frecuencia"
+		],
+		"correcta": 0,
+		"explicacion": "kg es imaginario."
+	}
+]

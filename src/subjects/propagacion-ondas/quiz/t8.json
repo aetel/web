@@ -1,0 +1,62 @@
+[
+	{
+		"pregunta": "En el ángulo de Brewster se anula la reflejada…",
+		"opciones": [
+			"Paralela",
+			"Perpendicular",
+			"Ambas"
+		],
+		"correcta": 0,
+		"explicacion": "r paralelo = 0."
+	},
+	{
+		"pregunta": "Hay reflexión total posible si…",
+		"opciones": [
+			"n1 > n2",
+			"n1 < n2",
+			"n1 = n2"
+		],
+		"correcta": 0,
+		"explicacion": "La transmitida se aleja de la normal."
+	},
+	{
+		"pregunta": "De n1 = 1 a n2 = 1,5 con incidencia normal, R vale…",
+		"opciones": [
+			"0,04",
+			"0,2",
+			"0,5"
+		],
+		"correcta": 0,
+		"explicacion": "((1 − 1,5)/2,5)² = 0,04."
+	},
+	{
+		"pregunta": "La frecuencia de la onda transmitida…",
+		"opciones": [
+			"No cambia",
+			"Disminuye",
+			"Aumenta"
+		],
+		"correcta": 0,
+		"explicacion": "La fija la fuente."
+	},
+	{
+		"pregunta": "Un buen conductor refleja…",
+		"opciones": [
+			"Casi todo",
+			"Nada",
+			"La mitad"
+		],
+		"correcta": 0,
+		"explicacion": "Su índice complejo es enorme."
+	},
+	{
+		"pregunta": "El plano de incidencia contiene…",
+		"opciones": [
+			"El rayo incidente y la normal",
+			"La frontera",
+			"Solo el campo E"
+		],
+		"correcta": 0,
+		"explicacion": "Ahí están también los otros rayos."
+	}
+]

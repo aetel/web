@@ -1,0 +1,62 @@
+[
+	{
+		"pregunta": "Un campo magnético variable crea…",
+		"opciones": [
+			"Campo eléctrico",
+			"Carga",
+			"Nada"
+		],
+		"correcta": 0,
+		"explicacion": "Ley de Faraday."
+	},
+	{
+		"pregunta": "La corriente de desplazamiento es…",
+		"opciones": [
+			"∂D/∂t",
+			"σE",
+			"∇·D"
+		],
+		"correcta": 0,
+		"explicacion": "El término que añadió Maxwell."
+	},
+	{
+		"pregunta": "∇·B = 0 significa que…",
+		"opciones": [
+			"No hay cargas magnéticas",
+			"No hay campo",
+			"B es constante"
+		],
+		"correcta": 0,
+		"explicacion": "Las líneas de B se cierran."
+	},
+	{
+		"pregunta": "El vector de Poynting es…",
+		"opciones": [
+			"E × H",
+			"E · H",
+			"H × E"
+		],
+		"correcta": 0,
+		"explicacion": "El orden importa."
+	},
+	{
+		"pregunta": "La velocidad de la onda es…",
+		"opciones": [
+			"1/√(με)",
+			"√(με)",
+			"ε/μ"
+		],
+		"correcta": 0,
+		"explicacion": "Sale de la ecuación de onda."
+	},
+	{
+		"pregunta": "La media de sen(ωt)·cos(ωt) es…",
+		"opciones": [
+			"0",
+			"1/2",
+			"1"
+		],
+		"correcta": 0,
+		"explicacion": "No hay flujo neto de energía."
+	}
+]

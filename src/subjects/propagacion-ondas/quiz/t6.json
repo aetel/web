@@ -1,0 +1,62 @@
+[
+	{
+		"pregunta": "En una onda plana en un dieléctrico, E y H…",
+		"opciones": [
+			"Son perpendiculares y van en fase",
+			"Son paralelos",
+			"Se desfasan π/2"
+		],
+		"correcta": 0,
+		"explicacion": "Z es real."
+	},
+	{
+		"pregunta": "Si εr = 9, el índice de refracción es…",
+		"opciones": [
+			"3",
+			"9",
+			"81"
+		],
+		"correcta": 0,
+		"explicacion": "n = √εr."
+	},
+	{
+		"pregunta": "La impedancia del vacío es…",
+		"opciones": [
+			"120π Ω",
+			"50 Ω",
+			"1 Ω"
+		],
+		"correcta": 0,
+		"explicacion": "Unos 377 Ω."
+	},
+	{
+		"pregunta": "Desfase π entre componentes da polarización…",
+		"opciones": [
+			"Lineal",
+			"Circular",
+			"Elíptica"
+		],
+		"correcta": 0,
+		"explicacion": "Siguen proporcionales."
+	},
+	{
+		"pregunta": "Desfase π/2 con amplitudes distintas da…",
+		"opciones": [
+			"Elíptica",
+			"Circular",
+			"Lineal"
+		],
+		"correcta": 0,
+		"explicacion": "Circular exige amplitudes iguales."
+	},
+	{
+		"pregunta": "Al entrar en un dieléctrico, λ respecto al vacío…",
+		"opciones": [
+			"Disminuye",
+			"Aumenta",
+			"No cambia"
+		],
+		"correcta": 0,
+		"explicacion": "λ = λ0/n."
+	}
+]

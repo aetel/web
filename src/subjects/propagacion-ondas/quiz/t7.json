@@ -1,0 +1,62 @@
+[
+	{
+		"pregunta": "La profundidad de penetración es…",
+		"opciones": [
+			"1/β",
+			"1/α",
+			"β"
+		],
+		"correcta": 0,
+		"explicacion": "Donde la amplitud cae a 1/e."
+	},
+	{
+		"pregunta": "En un buen conductor, el desfase entre E y H es…",
+		"opciones": [
+			"45°",
+			"0°",
+			"90°"
+		],
+		"correcta": 0,
+		"explicacion": "Porque α = β."
+	},
+	{
+		"pregunta": "Al subir la frecuencia, la penetración en un metal…",
+		"opciones": [
+			"Disminuye",
+			"Aumenta",
+			"No cambia"
+		],
+		"correcta": 0,
+		"explicacion": "δ es proporcional a 1/√f."
+	},
+	{
+		"pregunta": "La intensidad decae como…",
+		"opciones": [
+			"e^(−2βz)",
+			"e^(−βz)",
+			"1/z²"
+		],
+		"correcta": 0,
+		"explicacion": "Va con el cuadrado de la amplitud."
+	},
+	{
+		"pregunta": "La velocidad de fase es…",
+		"opciones": [
+			"ω/α",
+			"ω/β",
+			"c siempre"
+		],
+		"correcta": 0,
+		"explicacion": "α acompaña a z en la fase."
+	},
+	{
+		"pregunta": "H respecto a E va…",
+		"opciones": [
+			"Retrasado",
+			"Adelantado",
+			"En oposición"
+		],
+		"correcta": 0,
+		"explicacion": "Zc tiene fase positiva."
+	}
+]

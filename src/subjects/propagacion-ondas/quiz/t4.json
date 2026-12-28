@@ -1,0 +1,82 @@
+[
+	{
+		"pregunta": "Al cambiar de medio, la onda conserva…",
+		"opciones": [
+			"La frecuencia",
+			"La longitud de onda",
+			"La velocidad"
+		],
+		"correcta": 0,
+		"explicacion": "La impone el foco."
+	},
+	{
+		"pregunta": "Puede haber ángulo crítico si…",
+		"opciones": [
+			"v2 > v1",
+			"v2 < v1",
+			"Z1 = Z2"
+		],
+		"correcta": 0,
+		"explicacion": "La transmitida se aleja de la normal."
+	},
+	{
+		"pregunta": "Con incidencia normal y Z1 = Z2…",
+		"opciones": [
+			"No hay reflexión",
+			"Se refleja todo",
+			"Se refleja la mitad"
+		],
+		"correcta": 0,
+		"explicacion": "El numerador es cero."
+	},
+	{
+		"pregunta": "Sin pérdidas, R + T vale…",
+		"opciones": [
+			"1",
+			"0",
+			"2"
+		],
+		"correcta": 0,
+		"explicacion": "Se conserva la energía."
+	},
+	{
+		"pregunta": "La amplitud transmitida frente a la incidente puede ser…",
+		"opciones": [
+			"Mayor",
+			"Solo menor",
+			"Negativa"
+		],
+		"correcta": 0,
+		"explicacion": "Si Z2 > Z1 llega a ser mayor, sin violar la energía."
+	},
+	{
+		"pregunta": "Entre dos nodos consecutivos hay…",
+		"opciones": [
+			"λ/2",
+			"λ",
+			"λ/4"
+		],
+		"correcta": 0,
+		"explicacion": "Media longitud de onda."
+	},
+	{
+		"pregunta": "En una pared rígida, la presión tiene…",
+		"opciones": [
+			"Un vientre",
+			"Un nodo",
+			"Valor cero siempre"
+		],
+		"correcta": 0,
+		"explicacion": "La velocidad es la que se anula."
+	},
+	{
+		"pregunta": "La intensidad media de una onda estacionaria pura es…",
+		"opciones": [
+			"0",
+			"p0²/2Z",
+			"p0²/Z"
+		],
+		"correcta": 0,
+		"explicacion": "No transporta energía."
+	}
+]

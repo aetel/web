@@ -1,0 +1,82 @@
+[
+	{
+		"pregunta": "El gradiente de un campo escalar es…",
+		"opciones": [
+			"Un vector",
+			"Un número",
+			"Siempre cero"
+		],
+		"correcta": 0,
+		"explicacion": "Señala hacia donde más crece la función."
+	},
+	{
+		"pregunta": "Un campo es conservativo si…",
+		"opciones": [
+			"Su rotacional es cero",
+			"Su divergencia es cero",
+			"Es constante en módulo"
+		],
+		"correcta": 0,
+		"explicacion": "Sin remolinos existe función potencial."
+	},
+	{
+		"pregunta": "Un campo es solenoidal si…",
+		"opciones": [
+			"Su divergencia es cero",
+			"Su rotacional es cero",
+			"Su gradiente es cero"
+		],
+		"correcta": 0,
+		"explicacion": "No tiene fuentes ni sumideros."
+	},
+	{
+		"pregunta": "Divergencia de x·ux + y·uy + z·uz",
+		"opciones": [
+			"3",
+			"0",
+			"x + y + z"
+		],
+		"correcta": 0,
+		"explicacion": "Cada derivada vale 1."
+	},
+	{
+		"pregunta": "Rotacional de −y·ux + x·uy",
+		"opciones": [
+			"2·uz",
+			"0",
+			"−2·uz"
+		],
+		"correcta": 0,
+		"explicacion": "∂x/∂x − ∂(−y)/∂y = 2."
+	},
+	{
+		"pregunta": "Circulación de un campo conservativo en un camino cerrado",
+		"opciones": [
+			"0",
+			"El área encerrada",
+			"Depende del sentido"
+		],
+		"correcta": 0,
+		"explicacion": "Se vuelve al mismo potencial."
+	},
+	{
+		"pregunta": "El teorema de Gauss relaciona el flujo con la integral de…",
+		"opciones": [
+			"La divergencia",
+			"El rotacional",
+			"El gradiente"
+		],
+		"correcta": 0,
+		"explicacion": "Lo que sale por la superficie se genera dentro."
+	},
+	{
+		"pregunta": "La distancia ρ en cilíndricas es…",
+		"opciones": [
+			"√(x² + y²)",
+			"√(x² + y² + z²)",
+			"x + y"
+		],
+		"correcta": 0,
+		"explicacion": "Es la distancia al eje Z, no al origen."
+	}
+]

@@ -1,0 +1,82 @@
+[
+	{
+		"pregunta": "En el sonido, el aire oscila…",
+		"opciones": [
+			"En la dirección de avance",
+			"Perpendicular al avance",
+			"En círculos"
+		],
+		"correcta": 0,
+		"explicacion": "Es una onda longitudinal."
+	},
+	{
+		"pregunta": "En una onda plana que avanza, presión y velocidad de partícula están…",
+		"opciones": [
+			"En fase",
+			"Desfasadas π/2",
+			"En oposición"
+		],
+		"correcta": 0,
+		"explicacion": "Su cociente es Z = ρ0·vs, un número real."
+	},
+	{
+		"pregunta": "El desplazamiento respecto a la presión está…",
+		"opciones": [
+			"Retrasado π/2",
+			"Adelantado π/2",
+			"En fase"
+		],
+		"correcta": 0,
+		"explicacion": "Al integrar se divide entre i."
+	},
+	{
+		"pregunta": "Si p0 se duplica, la intensidad…",
+		"opciones": [
+			"Se multiplica por 4",
+			"Se duplica",
+			"No cambia"
+		],
+		"correcta": 0,
+		"explicacion": "I es proporcional a p0 al cuadrado."
+	},
+	{
+		"pregunta": "Si la intensidad se multiplica por 100, el nivel sube…",
+		"opciones": [
+			"20 dB",
+			"100 dB",
+			"2 dB"
+		],
+		"correcta": 0,
+		"explicacion": "10·log(100) = 20."
+	},
+	{
+		"pregunta": "Una onda con fase ωt + 3x avanza hacia…",
+		"opciones": [
+			"−x",
+			"+x",
+			"+y"
+		],
+		"correcta": 0,
+		"explicacion": "El signo más indica sentido negativo."
+	},
+	{
+		"pregunta": "Si k = 4π rad/m, la longitud de onda es…",
+		"opciones": [
+			"0,5 m",
+			"2 m",
+			"4 m"
+		],
+		"correcta": 0,
+		"explicacion": "λ = 2π/k."
+	},
+	{
+		"pregunta": "Las unidades de la impedancia acústica son…",
+		"opciones": [
+			"rayl",
+			"dB",
+			"W/m²"
+		],
+		"correcta": 0,
+		"explicacion": "1 rayl = 1 Pa·s/m."
+	}
+]

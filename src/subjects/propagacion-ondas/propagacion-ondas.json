@@ -1,0 +1,12 @@
+{
+	"asignatura": "propagacion-ondas",
+	"tags": ["recursos"],
+	"info": {
+		"orden": 1,
+		"curso": 2,
+		"nombre": "Propagación de Ondas",
+		"descripcion": "Operadores vectoriales, ondas acústicas, ecuaciones de Maxwell, ondas electromagnéticas y guías, explicado desde cero con ejercicios resueltos.",
+		"apuntes": [],
+		"descargas": []
+	}
+}

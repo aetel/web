@@ -1,0 +1,82 @@
+[
+	{
+		"pregunta": "Al triplicar la distancia al foco, la amplitud de presión…",
+		"opciones": [
+			"Se divide entre 3",
+			"Se divide entre 9",
+			"No cambia"
+		],
+		"correcta": 0,
+		"explicacion": "p0 = a/r."
+	},
+	{
+		"pregunta": "Al triplicar la distancia, la intensidad…",
+		"opciones": [
+			"Se divide entre 9",
+			"Se divide entre 3",
+			"No cambia"
+		],
+		"correcta": 0,
+		"explicacion": "La potencia se reparte en 4πr²."
+	},
+	{
+		"pregunta": "En kr = 1, el desfase entre presión y velocidad es…",
+		"opciones": [
+			"π/4",
+			"π/2",
+			"0"
+		],
+		"correcta": 0,
+		"explicacion": "tan θ = 1/(kr) = 1."
+	},
+	{
+		"pregunta": "Muy lejos del foco, la impedancia tiende a…",
+		"opciones": [
+			"ρ0·vs",
+			"0",
+			"Un número imaginario puro"
+		],
+		"correcta": 0,
+		"explicacion": "θ tiende a 0."
+	},
+	{
+		"pregunta": "La velocidad de partícula respecto a la presión va…",
+		"opciones": [
+			"Retrasada θ",
+			"Adelantada θ",
+			"En oposición"
+		],
+		"correcta": 0,
+		"explicacion": "Z = p/v tiene fase +θ."
+	},
+	{
+		"pregunta": "La potencia del foco, sin pérdidas, a mayor distancia…",
+		"opciones": [
+			"Es la misma",
+			"Disminuye",
+			"Aumenta"
+		],
+		"correcta": 0,
+		"explicacion": "Se conserva la energía."
+	},
+	{
+		"pregunta": "Dos ondas de igual amplitud que llegan en oposición dan…",
+		"opciones": [
+			"Presión nula",
+			"El doble de presión",
+			"Cuatro veces la intensidad"
+		],
+		"correcta": 0,
+		"explicacion": "Se cancelan."
+	},
+	{
+		"pregunta": "El módulo de la impedancia es…",
+		"opciones": [
+			"p0 / v0",
+			"p0 · v0",
+			"v0 / p0"
+		],
+		"correcta": 0,
+		"explicacion": "Cociente de amplitudes."
+	}
+]
