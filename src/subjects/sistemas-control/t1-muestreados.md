@@ -45,15 +45,31 @@ BoG = c2d(G, T, 'zoh');
 
 ### Ejemplo 1: primer orden
 
-`$G(s)=\dfrac{K}{\tau s+1}$` con `$K=3$`, `$\tau=0{,}25$` s y `$T=0{,}05$` s. La respuesta al escalón es `$K(1-e^{-t/\tau})$`; muestreada, `$K(1-a^k)$` con `$a=e^{-T/\tau}$`. Resulta
+**Idea.** El equivalente discreto `$B_0G(z)$` debe dar, en cada instante `$kT$`, la misma salida que la planta real con su bloqueador. Se obtiene siempre igual:
 
-<p class="eq" data-tex>B_0G(z)=\frac{K(1-a)}{z-a}\qquad a=e^{-0{,}05/0{,}25}=0{,}8187,\quad b=3(1-a)=0{,}5439</p>
+1. Se aplica un escalón. El ZOH lo deja intacto, así que la planta continua recibe también un escalón.
+2. Se calcula la salida continua `$c(t)$` y se toman sus muestras `$c[k]=c(kT)$`.
+3. Se divide la transformada Z de la salida entre la de la entrada: `$B_0G(z)=C(z)/E(z)$`, con `$E(z)=\dfrac{z}{z-1}$`.
 
-`$B_0G(z)=\dfrac{0{,}5439}{z-0{,}8187}$`. Observa que la **ganancia estática se conserva**: `$B_0G(1)=0{,}5439/0{,}1813=3=K$`, y el polo `$s=-1/\tau$` pasa a `$z=e^{-T/\tau}$`.
+**Aplicación** a `$G(s)=\dfrac{K}{\tau s+1}$`, con `$K=3$`, `$\tau=0{,}25$` s y `$T=0{,}05$` s.
+
+**De dónde sale `$K(1-e^{-t/\tau})$`.** La salida es `$C(s)=G(s)\cdot\frac1s$`. En fracciones simples, `$C(s)=K\left(\frac1s-\frac{1}{s+1/\tau}\right)$`, y su antitransformada es `$c(t)=K(1-e^{-t/\tau})$`: parte de 0 y tiende a `$K$`.
+
+**Muestreo.** Con `$t=kT$` y llamando `$a=e^{-T/\tau}$`, queda `$c[k]=K(1-a^k)$`.
+
+**Cociente.**
+
+<p class="eq" data-tex>C(z)=K\left(\frac{z}{z-1}-\frac{z}{z-a}\right)\;\Rightarrow\; B_0G(z)=\frac{C(z)}{E(z)}=K\left(1-\frac{z-1}{z-a}\right)=\frac{K(1-a)}{z-a}</p>
+
+Con los datos, `$a=e^{-0{,}2}=0{,}8187$` y `$B_0G(z)=\dfrac{0{,}5439}{z-0{,}8187}$`. Comprobación: `$B_0G(1)=3=K$`, se conserva la ganancia estática.
 
 ### Ejemplo 2: integrador
 
-`$G(s)=\dfrac{K}{s}$` con ZOH da `$B_0G(z)=\dfrac{KT}{z-1}$`. El polo en `$s=0$` pasa a `$z=1$`.
+Se siguen los mismos tres pasos; solo cambia la respuesta al escalón. Un integrador `$G(s)=\dfrac{K}{s}$` acumula la entrada, de modo que `$C(s)=K/s^2$` y `$c(t)=Kt$` (una rampa). Sus muestras son `$c[k]=KTk$`, con `$C(z)=\dfrac{KTz}{(z-1)^2}$`. Al dividir entre `$E(z)$`:
+
+<p class="eq" data-tex>B_0G(z)=\frac{KT}{z-1}</p>
+
+Es decir, en cada periodo la salida aumenta `$KT$` veces la entrada: `$c[k]=c[k-1]+KT\,a[k-1]$`.
 
 ## 4. Relación entre los planos s y z
 

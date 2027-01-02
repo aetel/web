@@ -9,6 +9,12 @@ keywords: [preparación, ejercicios completos, guía de onda, frecuencia de cort
 
 Resuelve en papel antes de abrir la solución.
 
+## Practica con datos nuevos
+
+<div data-widget="po-examen" data-tipo="placas"></div>
+
+## Ejercicios resueltos
+
 ## 1. Modos entre placas
 
 `$d=3$` cm, vacío, 12 GHz. **a)** Modos que pasan. **b)** `$\lambda_g$` de cada uno. **c)** Velocidades de la energía.

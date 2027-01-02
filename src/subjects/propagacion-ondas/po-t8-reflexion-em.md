@@ -11,6 +11,13 @@ keywords: [Snell, Fresnel, Brewster, ángulo crítico, reflectancia, transmitanc
 
 Igual que con el sonido: `$\theta_r=\theta_i$` y `$n_1\,\mathrm{sen}\,\theta_i=n_2\,\mathrm{sen}\,\theta_t$`.
 
+<figure class="fig">
+<svg viewBox="0 0 400 145" role="img" aria-label="Plano de incidencia con las componentes paralela y perpendicular"><path d="M40 100H360"/><path stroke-dasharray="4 4" d="M200 15V135"/><path class="f1" d="M100 30L200 100L300 30"/><path class="f2" d="M140 58l22-31m-10 4l10-4l-1 11"/><circle class="f2" cx="140" cy="58" r="8"/><circle class="f2" cx="140" cy="58" r="1.5"/><text x="168" y="28">E ∥</text><text x="108" y="70">E ⊥</text><text x="44" y="93">n₁</text><text x="44" y="120">n₂</text></svg>
+<figcaption>E⊥ sale del papel; E∥ está contenida en él.</figcaption>
+</figure>
+
+Se separa en dos porque cada componente cumple condiciones de frontera distintas y se refleja en distinta proporción. Por eso la luz reflejada en un charco o en un cristal sale parcialmente polarizada.
+
 ## 2. Separa la onda en dos
 
 El **plano de incidencia** contiene el rayo y la normal. Divide `$\vec E$` en:
@@ -39,6 +46,15 @@ El signo de `$r_\parallel$` depende de cómo dibujes `$\vec E_r$`: acompaña sie
 `$r_\parallel=0$` exige `$n_1\cos\theta_t=n_2\cos\theta_i$`. Con Snell se llega a `$\mathrm{sen}\,2\theta_t=\mathrm{sen}\,2\theta_i$`. Como los ángulos son distintos, `$\theta_i+\theta_t=90^\circ$`, y entonces `$\tan\theta_i=n_2/n_1$`.
 
 </details>
+
+<details class="calc">
+<summary>Ejemplo: aire y vidrio</summary>
+
+Con `$n_1=1$` y `$n_2=1{,}5$`, en incidencia normal `$r=-0{,}2$` y `$R=4\,\%$`. El ángulo de Brewster es `$\arctan1{,}5=56{,}3^\circ$`. Del vidrio al aire, el ángulo crítico es `$\arcsin(1/1{,}5)=41{,}8^\circ$`.
+
+</details>
+
+La **reflexión total** es la base de la fibra óptica: la luz rebota en el interior del núcleo sin escapar. Al otro lado queda un campo evanescente que decae muy deprisa y no transporta potencia media a través de la frontera.
 
 ## 5. Contra un conductor (incidencia normal)
 

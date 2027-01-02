@@ -31,6 +31,21 @@ La divergencia de un rotacional es cero. Aplicada a Ampère-Maxwell: `$0=\nabla\
 
 </details>
 
+### Cómo leer cada ley
+
+Las dos leyes con **divergencia** hablan de fuentes: las líneas de `$\vec D$` nacen en cargas positivas y mueren en negativas, mientras que las de `$\vec B$` se cierran sobre sí mismas. Las dos leyes con **rotacional** hablan de giro y acoplan los campos: cada uno, al variar, rodea de campo al otro. Ese relevo es lo que permite a la onda viajar sin medio material.
+
+<figure class="fig">
+<svg viewBox="0 0 400 140" role="img" aria-label="Condensador en un circuito: corriente de conducción en los cables y de desplazamiento entre placas"><path d="M20 70H170M230 70H380"/><path stroke-width="4" d="M170 25V115M230 25V115"/><path class="f2" stroke-dasharray="6 5" d="M175 50H225M175 70H225M175 90H225"/><text x="60" y="60">I (conducción)</text><text x="172" y="134">∂D/∂t</text></svg>
+<figcaption>Entre las placas no pasan cargas, pero el campo eléctrico cambia y crea campo magnético igual que una corriente.</figcaption>
+</figure>
+
+**Por qué hizo falta el término de Maxwell:** mientras un condensador se carga, hay corriente en los cables pero no entre las placas. Sin `$\partial\vec D/\partial t$`, la ley de Ampère daría resultados distintos según la superficie elegida.
+
+### Condiciones en una frontera
+
+Al cambiar de material, las componentes **tangenciales** de `$\vec E$` son continuas, y las de `$\vec H$` también si no hay corriente superficial. La componente **normal** de `$\vec B$` es continua, y la de `$\vec D$` salta si hay carga superficial. De aquí salen las fórmulas de reflexión del tema 8.
+
 ## 3. Potenciales
 
 Como `$\nabla\cdot\vec B=0$`, se puede escribir `$\vec B=\nabla\times\vec A$`. Y entonces `$\vec E=-\nabla V-\partial\vec A/\partial t$`.
@@ -51,6 +66,19 @@ Es una onda con velocidad `$v=1/\sqrt{\mu\varepsilon}$`. En el vacío, `$c=3\cdo
 ## 5. Energía
 
 El **vector de Poynting** `$\vec S=\vec E\times\vec H$` (W/m²) dice hacia dónde va la energía y cuánta. La intensidad es la media de su módulo. Las densidades de energía son `$\frac12\varepsilon E^2$` y `$\frac12\mu H^2$`.
+
+<details class="calc">
+<summary>Ejemplo: onda plana en el vacío</summary>
+
+Sea `$\vec E=377\cos(\omega t-kz)\,\vec u_x$` V/m.
+
+**Paso 1.** La impedancia del vacío es `$120\pi\approx377\ \Omega$`, así que `$H_0=1$` A/m.
+
+**Paso 2.** La dirección cumple `$\vec u_E\times\vec u_H=\vec u_z$`, luego `$\vec H$` apunta según `$\vec u_y$`.
+
+**Paso 3.** `$I=\tfrac12E_0H_0=188{,}5$` W/m².
+
+</details>
 
 ## 6. Radiación
 

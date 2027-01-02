@@ -140,19 +140,20 @@
 /* Botón para apagar o encender */
 .luces-boton {
 	position: fixed;
-	right: 14px;
-	bottom: 30px;
+	right: 16px;
+	bottom: 84px; /* encima de Report a Gremling (16px + 56px + 12px) */
 	z-index: 10001;
-	width: 36px;
-	height: 36px;
+	width: 56px;
+	height: 56px;
+	padding: 0;
 	border: 1px solid var(--color-border);
 	border-radius: 50%;
 	background: var(--color-base);
-	font-size: 1.1rem;
+	font-size: 1.6rem;
 	line-height: 1;
 	cursor: pointer;
 }
-.luces-boton.apagado { filter: grayscale(1); opacity: 0.6; bottom: 14px; }
+.luces-boton.apagado { filter: grayscale(1); opacity: 0.6; }
 
 .luces-vivo {
 	position: absolute;

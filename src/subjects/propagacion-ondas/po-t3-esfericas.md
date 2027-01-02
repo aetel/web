@@ -11,6 +11,13 @@ keywords: [onda esférica, foco puntual, potencia, impedancia compleja, desfase,
 
 Una fuente muy pequeña (un **foco puntual**) emite por igual en todas direcciones. La onda forma esferas que crecen. `$r$` es la distancia al foco.
 
+Es un modelo: sirve para fuentes **mucho más pequeñas que la longitud de onda**, como un altavoz pequeño reproduciendo graves, lejos de paredes que reflejen.
+
+<figure class="fig">
+<svg viewBox="0 0 400 170" role="img" aria-label="Frentes de onda circulares alrededor de un foco"><circle class="f1" cx="130" cy="85" r="25"/><circle class="f1" cx="130" cy="85" r="50"/><circle class="f1" cx="130" cy="85" r="75"/><circle cx="130" cy="85" r="3"/><path class="f2" d="M130 85H290m-8-5l8 5l-8 5"/><text x="300" y="89">r, dirección de avance</text></svg>
+<figcaption>La misma potencia se reparte sobre esferas cada vez más grandes.</figcaption>
+</figure>
+
 ## 2. La presión
 
 <p class="eq" data-tex>p(r,t)=\frac{a}{r}\cos(\omega t-kr+\varphi)</p>
@@ -55,6 +62,17 @@ El número `$1-i/(kr)$` tiene fase `$-\theta$` con `$\tan\theta=1/(kr)$`.
 
 <p class="eq" data-tex>I=\tfrac12p_0v_0\cos\theta=\frac{p_0^2}{2Z_m},\qquad P=4\pi r^2I=\frac{2\pi a^2}{Z_m}</p>
 
+<details class="calc">
+<summary>Ejemplo completo: foco de 1 W en aire</summary>
+
+**Paso 1.** A 2 m: `$I=P/(4\pi r^2)=1/(16\pi)=0{,}020$` W/m², es decir, unos 103 dB.
+
+**Paso 2.** Presión: `$p_0=\sqrt{2\cdot415\cdot0{,}020}=4{,}1$` Pa.
+
+**Paso 3.** Al doble de distancia (4 m), la intensidad se divide por 4 y el nivel baja 6 dB: unos 97 dB.
+
+</details>
+
 ## 5. Dos focos a la vez
 
 Las presiones **se suman**. Importa la diferencia de fase al llegar, `$\Delta=k(r_1-r_2)+\varphi_2-\varphi_1$`:
@@ -62,6 +80,12 @@ Las presiones **se suman**. Importa la diferencia de fase al llegar, `$\Delta=k(
 <p class="eq" data-tex>p_{tot}^2=p_1^2+p_2^2+2p_1p_2\cos\Delta</p>
 
 Máximo si `$\Delta=2\pi n$`; mínimo si `$\Delta=(2n+1)\pi$` (aquí `$p_1,p_2$` son amplitudes).
+
+Con dos focos iguales **en fase**, donde llegan coincidiendo la presión se duplica (+6 dB respecto a uno solo) y donde llegan opuestos casi se anula. Si los focos fueran independientes (incoherentes), se sumarían las intensidades: +3 dB.
+
+El mapa muestra la amplitud total. Separa los focos o acorta `$\lambda$` y aparecerán más franjas de mínimos:
+
+<div data-widget="po-interferencia"></div>
 
 ## 6. ¿Plana o esférica?
 

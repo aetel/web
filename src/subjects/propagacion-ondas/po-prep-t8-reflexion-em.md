@@ -9,6 +9,12 @@ keywords: [preparación, ejercicios completos, Fresnel, Brewster, reflexión tot
 
 Dibuja siempre el plano de incidencia y separa `$\perp$` y `$\parallel$`. Recuerda que `$T$` lleva los cosenos.
 
+## Practica con datos nuevos
+
+<div data-widget="po-examen" data-tipo="fresnel"></div>
+
+## Ejercicios resueltos
+
 ## 1. Incidencia normal
 
 Del aire a `$n_2=1{,}5$`, `$\vec E_i=100\cos(\omega t-kz)\,\vec u_x$` V/m. **a)** `$\vec E_r$` y `$\vec E_t$` (amplitudes y fases). **b)** `$R$` y `$T$`. **c)** Intensidades.

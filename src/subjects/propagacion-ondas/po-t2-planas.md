@@ -11,6 +11,13 @@ keywords: [onda plana, sonido, número de onda, impedancia, intensidad, decibeli
 
 Un altavoz empuja el aire. Cada trozo de aire oscila en su sitio y empuja al siguiente. **Viaja la perturbación, no el aire.** Es **longitudinal**: el aire se mueve en la misma dirección en que avanza la onda. En una onda **plana** los puntos con igual estado forman planos.
 
+El sonido necesita un **medio material** (gas, líquido o sólido): en el vacío no hay nada que comprimir. En el aire, las zonas donde las partículas se juntan se llaman **compresiones** (presión por encima de la normal) y las zonas donde se separan, **rarefacciones**.
+
+<figure class="fig">
+<svg viewBox="0 0 400 90" role="img" aria-label="Partículas de aire agrupadas y separadas alternativamente"><path class="f1" stroke-width="3" d="M20 20v40M27 20v40M34 20v40M48 20v40M70 20v40M100 20v40M130 20v40M152 20v40M166 20v40M173 20v40M180 20v40M187 20v40M194 20v40M208 20v40M230 20v40M260 20v40M290 20v40M312 20v40M326 20v40M333 20v40M340 20v40"/><path d="M27 72H187M27 66v12M187 66v12"/><text x="107" y="87" text-anchor="middle">λ</text><text x="27" y="14" text-anchor="middle">compresión</text><text x="100" y="14" text-anchor="middle">rarefacción</text></svg>
+<figcaption>La longitud de onda λ es la distancia entre dos compresiones consecutivas.</figcaption>
+</figure>
+
 ## 2. Cómo se escribe
 
 <p class="eq" data-tex>p(x,t)=p_0\cos(\omega t-kx+\varphi)</p>
@@ -25,6 +32,12 @@ Un altavoz empuja el aire. Cada trozo de aire oscila en su sitio y empuja al sig
 `$f$` son las oscilaciones por segundo (Hz), `$\lambda$` la distancia que se repite y `$v_s=\lambda f$` la velocidad del sonido.
 
 Con signo `$-kx$` avanza hacia `$+x$`; con `$+kx$`, hacia `$-x$`. En otra dirección se usa `$\vec k\cdot\vec r=k_xx+k_yy+k_zz$`, donde `$\vec k$` apunta hacia donde va la onda y mide `$k$`.
+
+### Periodo y longitud de onda
+
+Si te quedas **quieto en un punto**, ves repetirse la señal cada `$T=1/f$` segundos (periodo). Si haces una **foto** en un instante, ves repetirse el dibujo cada `$\lambda$` metros. En un periodo la onda avanza justo una longitud de onda, por eso `$v_s=\lambda/T=\lambda f$`.
+
+La velocidad la fija el **medio**, no la fuente: en el aire a 20 °C son unos 343 m/s, en el agua unos 1480 m/s y en el acero más de 5000 m/s. Al cambiar de medio se conserva `$f$` y cambia `$\lambda$`.
 
 ## 3. Las tres magnitudes
 
@@ -75,6 +88,29 @@ La **intensidad** es la energía media por segundo y por metro cuadrado (W/m²).
 `$\cos^2\theta=\frac12+\frac12\cos2\theta$`. En un periodo completo `$\cos2\theta$` promedia cero, así que `$\langle\cos^2\theta\rangle=\frac12$`.
 
 </details>
+
+La escala es **logarítmica** porque el oído abarca muchísimos órdenes de magnitud. Multiplicar la intensidad por 10 suma 10 dB; duplicarla suma unos 3 dB; duplicar la amplitud de presión suma unos 6 dB.
+
+<details class="calc">
+<summary>Ejemplo completo: tono de 1 kHz a 94 dB en aire</summary>
+
+Tomamos `$Z=415$` rayl y `$v_s=343$` m/s.
+
+**Paso 1.** Intensidad: `$I=10^{-12}\cdot10^{9{,}4}=2{,}5\cdot10^{-3}$` W/m².
+
+**Paso 2.** Presión: `$p_0=\sqrt{2ZI}=1{,}44$` Pa.
+
+**Paso 3.** Velocidad de partícula: `$v_0=p_0/Z=3{,}5\cdot10^{-3}$` m/s.
+
+**Paso 4.** Desplazamiento: `$\xi_0=v_0/(2\pi\cdot1000)=5{,}5\cdot10^{-7}$` m, menos de una milésima de milímetro.
+
+**Paso 5.** Longitud de onda: `$\lambda=343/1000=34$` cm.
+
+</details>
+
+Cambia el nivel y la frecuencia y observa qué magnitudes dependen de `$f$`:
+
+<div data-widget="po-decibelios"></div>
 
 ## 8. Míralo moverse
 

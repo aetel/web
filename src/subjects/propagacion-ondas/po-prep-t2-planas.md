@@ -9,6 +9,12 @@ keywords: [preparación, ejercicios completos, onda plana, interferencia, decibe
 
 Resuelve en papel antes de abrir la solución.
 
+## Practica con datos nuevos
+
+<div data-widget="po-examen" data-tipo="planas"></div>
+
+## Ejercicios resueltos
+
 ## 1. Dos fuentes enfrentadas
 
 Dos focos en `$x=0$` y `$x=10$` m emiten en fase ondas planas, uno hacia el otro, de 6 Pa y 320 Hz. `$v_s=320$` m/s, `$Z=400$` rayl. **a)** `$p_1$`, `$p_2$` y la suma. **b)** Máximos y mínimos. **c)** Intensidad neta.

@@ -11,6 +11,11 @@ keywords: [conductor, atenuación, profundidad de penetración, impedancia compl
 
 En un conductor (`$\sigma\gt0$`) la onda mueve cargas, que calientan el material. La onda **pierde energía** y se apaga. La carga libre acumulada desaparece enseguida, `$\rho=\rho_0e^{-\sigma t/\varepsilon}$`, así que la onda sigue siendo transversal.
 
+<figure class="fig">
+<svg viewBox="0 0 400 140" role="img" aria-label="Onda que se amortigua al entrar en un conductor"><path d="M60 10V130M60 70H390"/><path class="f1" d="M60 30Q80 30 95 70T135 95T180 70T225 57T270 70T315 76T370 70"/><path class="f2" stroke-dasharray="5 4" d="M60 30C110 55 190 68 370 70"/><text x="8" y="50">aire</text><text x="70" y="18">conductor</text><text x="150" y="40">envolvente</text><text x="378" y="88">z</text></svg>
+<figcaption>La amplitud decae exponencialmente bajo la superficie.</figcaption>
+</figure>
+
 ## 2. La onda amortiguada
 
 <p class="eq" data-tex>E=E_0e^{-\beta z}\cos(\omega t-\alpha z+\varphi),\qquad k_c=\alpha-i\beta</p>
@@ -41,6 +46,19 @@ Depende también de la frecuencia. Mira `$\sigma/\omega\varepsilon$`:
 |---|---|---|
 | Buen conductor | `$\sigma/\omega\varepsilon\ge50$` | `$\alpha=\beta=\sqrt{\omega\mu\sigma/2}$`, `$\theta=45^\circ$` |
 | Dieléctrico con pérdidas | menor | `$\alpha\gt\beta$`, `$\theta\lt45^\circ$` |
+
+### Efecto pelicular
+
+En un buen conductor `$\delta=\sqrt{2/(\omega\mu\sigma)}$`: al subir la frecuencia, la onda (y la corriente) se concentran en una capa cada vez más fina junto a la superficie. Por eso la resistencia de un cable crece con la frecuencia, y una lámina metálica delgada sirve de blindaje.
+
+<details class="calc">
+<summary>Ejemplo: cobre y agua de mar</summary>
+
+En cobre (`$\sigma=5{,}8\cdot10^7$` S/m), `$\delta$` vale unos 9,3 mm a 50 Hz, 66 µm a 1 MHz y 2,1 µm a 1 GHz. En agua de mar (`$\sigma\approx4$` S/m) a 10 kHz vale unos 2,5 m: para comunicar con submarinos hay que usar frecuencias muy bajas.
+
+</details>
+
+<div data-widget="po-penetracion"></div>
 
 ## 5. Intensidad y decibelios
 

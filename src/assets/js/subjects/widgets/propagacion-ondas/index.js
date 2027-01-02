@@ -1,7 +1,10 @@
-// Propagación de Ondas: campo vectorial 2D con su divergencia y rotacional.
+// Propagación de Ondas: widgets de la asignatura.
 import { select as selectBase, layout, canvas, setup, C, el, slider as sliderBase } from "../../lib/core.js";
 
 import { examen } from "./examen.js";
+import { OPERADORES_WIDGETS } from "./operadores.js";
+import { ACUSTICA_WIDGETS } from "./acustica.js";
+import { CONDUCTORES_WIDGETS } from "./conductores.js";
 
 // La libreria no pasa el valor al callback: estas envolturas lo leen del control.
 function slider(parent, label, min, max, step, value, fn) {
@@ -13,49 +16,6 @@ function select(parent, label, options, value, fn) {
 	const s = selectBase(parent, label, options, value, () => fn(s.value));
 	return s;
 }
-
-const CAMPOS = {
-	fuente: { txt: "x ux + y uy", f: (x, y) => [x, y], info: "Divergencia 2, rotacional 0: sale campo, no gira." },
-	giro: { txt: "−y ux + x uy", f: (x, y) => [-y, x], info: "Divergencia 0, rotacional 2 uz: gira, no sale." },
-	silla: { txt: "y ux + x uy", f: (x, y) => [y, x], info: "Divergencia 0, rotacional 0: solenoidal y conservativo." },
-	mezcla: { txt: "(x − y) ux + (x + y) uy", f: (x, y) => [x - y, x + y], info: "Divergencia 2, rotacional 2 uz: sale y gira." }
-};
-
-function campo(root) {
-	const { controls, view } = layout(root);
-	let actual = "fuente";
-	let cv, nota;
-	function pinta() {
-		const { g, w, h } = setup(cv);
-		g.strokeStyle = C.main;
-		g.fillStyle = C.main;
-		const paso = Math.min(w, h) / 9;
-		for (let i = -4; i <= 4; i++) {
-			for (let j = -4; j <= 4; j++) {
-				const [u, v] = CAMPOS[actual].f(i, j);
-				const x = w / 2 + i * paso, y = h / 2 - j * paso, k = paso / 7;
-				const x2 = x + u * k, y2 = y - v * k;
-				g.beginPath();
-				g.moveTo(x, y);
-				g.lineTo(x2, y2);
-				g.stroke();
-				g.beginPath();
-				g.arc(x2, y2, 2.5, 0, 2 * Math.PI);
-				g.fill();
-			}
-		}
-		nota.textContent = CAMPOS[actual].info + " El punto marca el extremo de cada flecha.";
-	}
-	select(controls, "Campo", Object.entries(CAMPOS).map(([k, c]) => [k, c.txt]), actual, (v) => {
-		actual = v;
-		pinta();
-	});
-	cv = canvas(view, 340);
-	nota = el("p", "", view);
-	pinta();
-	return pinta;
-}
-
 
 // Onda plana: partículas de aire (desplazamiento) y curva de presión.
 function onda(root) {
@@ -251,4 +211,4 @@ function guia(root) {
 	return pinta;
 }
 
-export const PROPAGACION_WIDGETS = { "po-campo": campo, "po-onda": onda, "po-esferica": esferica, "po-frontera": frontera, "po-polarizacion": polarizacion, "po-fresnel": fresnel, "po-guia": guia, "po-examen": examen };
+export const PROPAGACION_WIDGETS = { ...OPERADORES_WIDGETS, ...ACUSTICA_WIDGETS, ...CONDUCTORES_WIDGETS, "po-onda": onda, "po-esferica": esferica, "po-frontera": frontera, "po-polarizacion": polarizacion, "po-fresnel": fresnel, "po-guia": guia, "po-examen": examen };

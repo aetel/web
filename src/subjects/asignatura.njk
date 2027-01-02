@@ -12,17 +12,27 @@ eleventyComputed:
   title: "{{ a.nombre }}"
 ---
 <section class="hero">
-	<div class="container">
+	<div class="container asig-ancha">
 		<p class="breadcrumb"><a href="/subjects/">Material para el estudio</a></p>
 		<h1>{{ a.nombre }}</h1>
 		<p class="lede">{{ a.descripcion }}</p>
 	</div>
 </section>
 <section class="section">
-	<div class="container">
-		<div class="grid tema-grid" style="margin-top:1.5rem">
-		{% for g in collections.recursos | deAsignatura(a.id) | agruparTemas(tipos) %}
-			<div class="card tema-card">
+	<div class="container asig-ancha">
+		{% set temas = collections.recursos | deAsignatura(a.id) | agruparTemas(tipos) %}
+		<div class="asig-barra">
+			<input type="search" id="asig-buscar" placeholder="Buscar en la asignatura…" aria-label="Buscar en la asignatura">
+			<nav aria-label="Temas">
+			{% for g in temas %}
+				<a href="#tema-{{ loop.index }}">{{ g.nombre }}</a>
+			{% endfor %}
+			</nav>
+		</div>
+		<p id="asig-nada" role="status" hidden>No hay resultados.</p>
+		<div class="tema-columnas">
+		{% for g in temas %}
+			<div class="card tema-card" id="tema-{{ loop.index }}">
 				<h3>{{ g.nombre }}</h3>
 				{% for t in g.tipos %}
 				<h4>{{ t.titulo }}</h4>
@@ -55,3 +65,34 @@ eleventyComputed:
 		{% endif %}
 	</div>
 </section>
+<script>
+(function(){
+	var caja = document.getElementById('asig-buscar');
+	var limpia = function(t) {
+		return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+	};
+	caja.addEventListener('input', function() {
+		var q = limpia(caja.value.trim());
+		var total = 0;
+		document.querySelectorAll('.tema-card').forEach(function(card) {
+			var tema = limpia(card.querySelector('h3').textContent).indexOf(q) >= 0;
+			var enCard = 0;
+			card.querySelectorAll('ul').forEach(function(ul) {
+				var enLista = 0;
+				ul.querySelectorAll('li').forEach(function(li) {
+					var a = li.querySelector('a');
+					var ver = tema || limpia(li.textContent + ' ' + a.title).indexOf(q) >= 0;
+					li.hidden = !ver;
+					enLista += ver ? 1 : 0;
+				});
+				ul.hidden = !enLista;
+				ul.previousElementSibling.hidden = !enLista;
+				enCard += enLista;
+			});
+			card.hidden = !enCard;
+			total += enCard;
+		});
+		document.getElementById('asig-nada').hidden = total > 0;
+	});
+})();
+</script>

@@ -9,6 +9,12 @@ keywords: [preparación, ejercicios completos, Faraday, inducción, corriente de
 
 Resuelve en papel antes de abrir la solución.
 
+## Practica con datos nuevos
+
+<div data-widget="po-examen" data-tipo="solenoide"></div>
+
+## Ejercicios resueltos
+
 ## 1. Espira alrededor de un solenoide
 
 Solenoide de radio 2 cm, 1000 espiras/m, `$I=3\,\mathrm{sen}\,100\pi t$` A. Lo rodea una espira coaxial de radio 5 cm y 2 Ω. **a)** Flujo. **b)** Corriente inducida. **c)** ¿Y si el radio de la espira es 10 cm?
